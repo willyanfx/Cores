@@ -158,3 +158,37 @@ export function mutedFor(text: string, bg: string): string {
   }
   return text;
 }
+
+export const SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
+// OKLCH lightness for each step, light to dark.
+const SCALE_L = [0.975, 0.935, 0.87, 0.79, 0.71, 0.63, 0.55, 0.47, 0.39, 0.31, 0.235];
+// Share of the peak chroma a step carries: full through the middle, easing off
+// toward white and black where sRGB has little room for color.
+const taper = (l: number) => Math.min(1, Math.max(0.3, Math.min((1 - l) / 0.2, l / 0.3)));
+
+export interface ScaleStep {
+  step: (typeof SCALE_STEPS)[number];
+  hex: string;
+  /** The source color, placed on the step nearest its lightness. */
+  base: boolean;
+}
+
+/**
+ * A single-hue tonal scale from 50 to 950 in OKLCH. Hue stays fixed, lightness
+ * walks a fixed curve and chroma follows the source, so every scale in a
+ * palette lines up step for step. The source color replaces the step nearest
+ * its own lightness. Colors under 0.02 chroma give a neutral scale that keeps
+ * their slight tint instead of inventing one.
+ */
+export function tonalScale(hex: string): { steps: ScaleStep[]; hue: number | null } {
+  const src = oklch(hex);
+  const neutral = src.c < 0.02;
+  const peak = neutral ? src.c : Math.min(0.3, src.c / taper(src.l));
+  const at = SCALE_L.reduce((best, l, i) => (Math.abs(l - src.l) < Math.abs(SCALE_L[best] - src.l) ? i : best), 0);
+  const steps = SCALE_L.map((l, i) => ({
+    step: SCALE_STEPS[i],
+    hex: i === at ? hex.toUpperCase() : oklchToHex(l, peak * taper(l), src.h),
+    base: i === at,
+  }));
+  return { steps, hue: neutral ? null : Math.round(src.h) };
+}
