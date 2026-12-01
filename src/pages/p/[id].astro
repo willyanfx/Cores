@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
+import App from '../../layouts/App.astro';
 import ScaleCards from '../../components/ScaleCards.astro';
 import { contrast, formatOklch, formatRgb, inkOn, mix, slugify, wcagLevel } from '../../lib/color';
 import { scaleCards } from '../../lib/scales';
@@ -25,6 +25,7 @@ const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const varName = (c: (typeof colors)[number], i: number) => slugify(c.name ?? '') || `color-${i + 1}`;
 const names = colors.map(varName).map((n, i, all) => (all.indexOf(n) === i ? n : `${n}-${i + 1}`));
 const prefix = slugify(title);
+const use = JSON.stringify({ id: info.palette.id, title, colors: [...new Set(colors.map((c) => c.hex))] });
 
 const grads = paletteGradients(colors, gradients);
 const sweep = conic(colors);
@@ -117,9 +118,9 @@ const pairs = colors.flatMap((a, i) =>
 pairs.sort((x, y) => y.ratio - x.ratio);
 ---
 
-<Base title={`${title} · Cores`} description={`${title}: ${colors.map((c) => c.hex).join(' ')}`}>
+<App title={`${title} · Cores`} description={`${title}: ${colors.map((c) => c.hex).join(' ')}`}>
   <nav class="wrap top">
-    <a href={home}>Cores</a>
+    <a href={home}><span aria-hidden="true">←</span> Library</a>
     <div class="pager">
       <a href={href(prev.id)} rel="prev">Previous</a>
       <a href={href(next.id)} rel="next">Next</a>
@@ -127,7 +128,16 @@ pairs.sort((x, y) => y.ratio - x.ratio);
   </nav>
 
   <header class="wrap head">
-    <h1>{title}</h1>
+    <div class="title">
+      <h1>{title}</h1>
+      <div class="actions">
+        <button type="button" class="use" data-use={use} aria-pressed="false">
+          <span class="off">Use as working palette</span><span class="on">Working palette</span>
+        </button>
+        <a href={`${home}brand/?p=${info.palette.id}`}>Open in brand lab</a>
+        <a href={`${home}studio/?p=${info.palette.id}`}>Open in studio</a>
+      </div>
+    </div>
     <dl class="facts">
       {code && (<div><dt>Code</dt><dd>{code}</dd></div>)}
       {credit && (<div><dt>Credit</dt><dd>{credit}</dd></div>)}
@@ -347,7 +357,7 @@ pairs.sort((x, y) => y.ratio - x.ratio);
       )
     }
   </main>
-</Base>
+</App>
 
 <script>
   // Stripes / square layout, remembered per browser
@@ -398,9 +408,63 @@ pairs.sort((x, y) => y.ratio - x.ratio);
   }
 
   .top > a {
-    font-weight: 800;
-    font-size: var(--step-1);
-    letter-spacing: -0.04em;
+    color: var(--muted);
+  }
+
+  .title {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .actions > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.95rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .actions > *:hover {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  .actions .use {
+    background: var(--ink);
+    color: var(--ground);
+    box-shadow: none;
+  }
+
+  .use .on,
+  .use[aria-pressed='true'] .off {
+    display: none;
+  }
+
+  .use[aria-pressed='true'] .on {
+    display: inline;
+  }
+
+  .use[aria-pressed='true'] {
+    background: var(--raised);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  .use[aria-pressed='true']::before {
+    content: '✓';
   }
 
   .pager {
@@ -647,6 +711,8 @@ pairs.sort((x, y) => y.ratio - x.ratio);
     display: flex;
     flex-wrap: wrap;
     min-height: max(clamp(22rem, 58vh, 36rem), calc(var(--rows, 1) * 14rem));
+    /* With many colors the last label can run past the edge; keep it from scrolling the page. */
+    overflow-x: clip;
   }
 
   .swatch {

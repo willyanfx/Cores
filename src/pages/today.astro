@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
+import App from '../layouts/App.astro';
 import { inkOn } from '../lib/color';
 import { formatDay, needsEdge, pickForDate, POST, startOfDay, valueRows } from '../lib/daily';
 import { getDailyColors } from '../lib/palettes';
@@ -14,17 +14,13 @@ const site = `${new URL(Astro.site ?? 'http://localhost').host}${base}`;
 const { chip, name } = POST;
 ---
 
-<Base title="Color of the day · Cores" description="One color from the collection each day, with its values and a card to share.">
+<App title="Color of the day · Cores" description="One color from the collection each day, with its values and a card to share.">
   <link
     slot="head"
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap"
   />
 
-  <nav class="wrap top">
-    <a href={`${base}/`}>Cores</a>
-    <span>Color of the day</span>
-  </nav>
 
   <main class="wrap today">
     <figure class="post" id="post" role="img" aria-label={`${color.name}, ${color.hex}`}>
@@ -82,7 +78,7 @@ const { chip, name } = POST;
   </main>
 
   <script id="daily-data" type="application/json" set:html={JSON.stringify({ colors, site })} />
-</Base>
+</App>
 
 <script>
   import { formatOklch, formatRgb, hsl, inkOn } from '../lib/color';
@@ -244,7 +240,7 @@ const { chip, name } = POST;
     justify-content: center;
     align-items: start;
     gap: clamp(1.5rem, 4vw, 4rem);
-    padding-block: clamp(0.5rem, 3vw, 2.5rem) 5rem;
+    padding-block: clamp(1.5rem, 4vw, 2.75rem) 5rem;
   }
 
   @media (max-width: 860px) {

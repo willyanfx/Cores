@@ -1,8 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import { mix, mutedFor, oklch } from '../lib/color';
+import App from '../layouts/App.astro';
 import { BANDS as LOGO_BANDS, MONO, SHAPE, SIZE } from '../lib/logo';
-import { assignRoles, getPalettes } from '../lib/palettes';
+import { getPalettes } from '../lib/palettes';
+import { labColors } from '../lib/roles';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -26,19 +26,12 @@ const BANDS = ROLES.map(([role, label], i) => {
 
 // Every palette in the collection, mapped onto the six UI roles.
 const starters = (await getPalettes())
-  .map(({ palette }) => {
-    const { colors, title } = palette.data;
-    const { background, surface, text, accent } = assignRoles(colors);
-    const taken = [background, surface, text, accent];
-    const accent2 =
-      [...new Set(colors.map((c) => c.hex))]
-        .filter((h) => !taken.includes(h))
-        .sort((a, b) => oklch(b).c - oklch(a).c)[0] ?? mix(accent, background, 0.5);
-    return {
-      title,
-      colors: { bg: background, surface, text, muted: mutedFor(text, background), accent, accent2 },
-    };
-  })
+  .map(({ palette }) => ({
+    id: palette.id,
+    title: palette.data.title,
+    hexes: [...new Set(palette.data.colors.map((c) => c.hex))],
+    colors: labColors(palette.data.colors),
+  }))
   .sort((a, b) => a.title.localeCompare(b.title));
 
 const MARKS = ['petals', 'arcs', 'blocks'] as const;
@@ -85,28 +78,25 @@ const PAIRINGS = [
 ];
 ---
 
-<Base title="Brand lab · Cores" description="Try a palette and a type pairing on a live brand mock, with Google Fonts or your own font files.">
-  <nav class="wrap top">
-    <a class="home" href={`${base}/`}>
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
-        <defs><clipPath id="home-clip"><path d={SHAPE} /></clipPath></defs>
-        <g clip-path="url(#home-clip)">
-          <rect class="tone" width={SIZE} height={SIZE} style={`fill:${MONO.ground}`} />
-          {LOGO_BANDS.map((points, i) => <polygon class="tone" points={points} style={`fill:${MONO.bands[i]}`} />)}
-        </g>
-      </svg>
-      Cores
-    </a>
-    <span>Brand lab</span>
-  </nav>
+<App title="Brand lab · Cores" description="Try a palette and a type pairing on a live brand mock, with Google Fonts or your own font files.">
 
   <header class="wrap head">
     <h1>Brand lab</h1>
-    <p>Set six colors and two typefaces and the brand on the right takes them on as you go. Click a band to change that color, or press <kbd>Space</kbd> for a new palette.</p>
+    <p>Set six colors and two typefaces and the brand on the right takes them on as you go. Click a band to change that color, or press <kbd>Space</kbd> for a new palette. <kbd data-mod>⌘</kbd><kbd>Z</kbd> steps back.</p>
   </header>
 
   <div class="wrap lab">
     <aside class="panel" aria-label="Brand settings">
+      <div class="panel-bar">
+        <button type="button" class="chip-btn icon" id="undo" disabled aria-keyshortcuts="Meta+Z Control+Z">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 2.5 7 6 10.5" /><path d="M2.5 7h7a3.5 3.5 0 0 1 0 7H8" /></svg>
+          Undo
+        </button>
+        <button type="button" class="chip-btn icon" id="redo" disabled aria-keyshortcuts="Meta+Shift+Z Control+Y">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 13.5 7 10 10.5" /><path d="M13.5 7h-7a3.5 3.5 0 0 0 0 7H8" /></svg>
+          Redo
+        </button>
+      </div>
       <section class="group">
         <label class="field">
           <span>Brand name</span>
@@ -123,12 +113,16 @@ const PAIRINGS = [
               ))
             }
             <button type="button" data-logo="upload" aria-pressed="false" aria-label="Use your logo" hidden>
-              <img alt="" />
+              <i class="thumb"></i>
             </button>
             <label class="logo-file">
               <input type="file" accept="image/svg+xml,image/png,image/webp,image/jpeg" />
               <span>Upload logo</span>
             </label>
+          </div>
+          <div class="seg tone" id="logo-tone" role="group" aria-label="Logo color" hidden>
+            <button type="button" data-tone="mono" aria-pressed="true">One color</button>
+            <button type="button" data-tone="original" aria-pressed="false">Original colors</button>
           </div>
         </fieldset>
       </section>
@@ -169,6 +163,10 @@ const PAIRINGS = [
             ))
           }
         </ul>
+        <div class="recent" id="recent-wrap" hidden>
+          <span class="recent-label">Recent palettes</span>
+          <div class="recent-list" id="recent" />
+        </div>
       </section>
 
       <section class="group" aria-labelledby="type-h">
@@ -297,14 +295,16 @@ const PAIRINGS = [
       </section>
 
       <div class="tile lockup s7">
-        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use data-mark-use href="#mark-petals" /><image data-mark-img width="48" height="48" /></svg>
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use data-mark-use href="#mark-petals" /></svg><span class="art" aria-hidden="true"></span>
         <b data-brand-name></b>
       </div>
 
-      <div class="tile build s5" aria-hidden="true">
+      <div class="tile build s5" id="build" data-for="petals" aria-hidden="true">
         <svg viewBox="0 0 100 100">
-          <svg x="10" y="10" width="80" height="80" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /><image data-mark-img width="48" height="48" /></svg>
-          <g class="guides">
+          <svg class="build-mark" x="10" y="10" width="80" height="80" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /></svg>
+          <g class="build-art" id="build-art"></g>
+          {/* Each built-in mark shows the geometry it is drawn from, in the tile's 100-unit frame (mark at 10–90). */}
+          <g class="guides" data-for="petals">
             <circle cx="50" cy="50" r="40" />
             <circle cx="30" cy="30" r="20" />
             <circle cx="70" cy="30" r="20" />
@@ -312,7 +312,21 @@ const PAIRINGS = [
             <circle cx="70" cy="70" r="20" />
             <path d="M0 50H100M50 0V100M0 10H100M0 90H100M10 0V100M90 0V100" />
           </g>
+          <g class="guides" data-for="arcs">
+            <circle cx="16.67" cy="83.33" r="60" />
+            <circle cx="16.67" cy="83.33" r="43.33" />
+            <circle cx="16.67" cy="83.33" r="23.33" />
+            <circle cx="73.33" cy="26.67" r="11.67" />
+            <path d="M16.67 0V100M0 83.33H100M76.67 0V100M0 23.33H100M73.33 0V100M0 26.67H100" />
+          </g>
+          <g class="guides" data-for="blocks">
+            <circle cx="68.33" cy="31.67" r="15" />
+            <circle cx="46.67" cy="53.33" r="30" />
+            <path d="M16.67 0V100M46.67 0V100M53.33 0V100M83.33 0V100M0 16.67H100M0 46.67H100M0 53.33H100M0 83.33H100" />
+          </g>
+          <g class="guides" data-for="upload" id="build-guides"></g>
         </svg>
+        <p class="build-note" id="build-note">Four quarter circles</p>
       </div>
 
       <div class="tile scene s7" aria-hidden="true">
@@ -320,7 +334,7 @@ const PAIRINGS = [
         <i class="wall-ring"></i>
         <i class="wall-slab"></i>
         <div class="menubar">
-          <span class="menubar-brand"><svg class="mark" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /><image data-mark-img width="48" height="48" /></svg><b data-brand-name></b></span>
+          <span class="menubar-brand"><svg class="mark" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /></svg><span class="art"></span><b data-brand-name></b></span>
           <span class="menubar-items"><span>File</span><span>Edit</span><span>View</span><span>Window</span></span>
           <span class="menubar-clock">Tue 9:41</span>
         </div>
@@ -377,7 +391,7 @@ const PAIRINGS = [
         <div class="phone">
           <div class="screen">
             <div class="ph-top">
-              <span class="ph-logo"><svg class="mark" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /><image data-mark-img width="48" height="48" /></svg><b data-brand-name></b></span>
+              <span class="ph-logo"><svg class="mark" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /></svg><span class="art"></span><b data-brand-name></b></span>
               <i class="ph-menu"></i>
             </div>
             <p class="ph-title">Plan less, do&nbsp;more.</p>
@@ -430,7 +444,7 @@ const PAIRINGS = [
         <div class="board">
           <div class="board-lights"><i></i><i></i><i></i><i></i></div>
           <div class="board-face">
-            <div class="bf-a"><svg class="mark" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /><image data-mark-img width="48" height="48" /></svg></div>
+            <div class="bf-a"><svg class="mark" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /></svg><span class="art"></span></div>
             <div class="bf-b">
               <span>Quiet hours</span>
               <span>Focus mode</span>
@@ -450,7 +464,7 @@ const PAIRINGS = [
         <i class="strap"></i>
         <div class="badge">
           <div class="badge-top">
-            <svg class="mark" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /><image data-mark-img width="48" height="48" /></svg>
+            <svg class="mark" viewBox="0 0 48 48"><use data-mark-use href="#mark-petals" /></svg><span class="art"></span>
             <span class="qr">{[1,1,1,0,1, 1,0,1,1,0, 1,1,1,0,1, 0,1,0,1,1, 1,0,1,1,1].map((on) => <i class={on ? 'on' : undefined} />)}</span>
           </div>
           <div class="badge-name"><b>Ana Moreno</b><span>Head of Design</span></div>
@@ -513,11 +527,14 @@ const PAIRINGS = [
   <script type="application/json" id="starters" set:html={JSON.stringify(starters)} />
   <script type="application/json" id="default-brand" set:html={JSON.stringify(defaultBrand)} />
   <script type="application/json" id="pairings" set:html={JSON.stringify(PAIRINGS)} />
-</Base>
+</App>
 
 <script>
   import { contrast, inkOn, mix, mutedFor, oklch, oklchToHex, slugify, wcagLevel } from '../lib/color';
   import { logoRamp } from '../lib/logo';
+  import { readArt, type Art } from '../lib/art';
+  import { labColors } from '../lib/roles';
+  import { SCRATCH_TITLE, editedTitle, getWorking, sameColors, setWorking, type Working } from '../lib/working';
 
   type Role = 'bg' | 'surface' | 'text' | 'muted' | 'accent' | 'accent2';
   type Slot = 'head' | 'body';
@@ -535,6 +552,8 @@ const PAIRINGS = [
     weight: number;
     tracking: number;
     radius: number;
+    /** How an uploaded logo is shown: in one brand color, or as uploaded. */
+    tone: 'mono' | 'original';
   }
 
   const ROLES: Role[] = ['bg', 'surface', 'text', 'muted', 'accent', 'accent2'];
@@ -544,13 +563,14 @@ const PAIRINGS = [
 
   const json = <T,>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
   const DEFAULT = json<Brand>('default-brand');
-  const starters = json<{ title: string; colors: Record<Role, string> }[]>('starters');
+  const starters = json<{ id: string; title: string; hexes: string[]; colors: Record<Role, string> }[]>('starters');
   const pairings = json<[string, string][]>('pairings');
 
   const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
     root.querySelector<T>(sel)!;
   const preview = $('#preview');
-  const homeTones = [...document.querySelectorAll<SVGElement>('.home .tone')];
+  // The sidebar mark (ground, then bands) takes on the brand's colors while the lab is open.
+  const homeTones = [...document.querySelectorAll<SVGElement>('.app-mark [data-ground], .app-mark [data-band]')];
   const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9A-F]{6}$/.test(v);
 
   /** Fill gaps in a stored or shared brand from the default. */
@@ -572,6 +592,7 @@ const PAIRINGS = [
       weight: num(b?.weight, DEFAULT.weight),
       tracking: num(b?.tracking, DEFAULT.tracking),
       radius: num(b?.radius, DEFAULT.radius),
+      tone: b?.tone === 'original' ? 'original' : 'mono',
     };
   }
 
@@ -601,6 +622,7 @@ const PAIRINGS = [
     return valid(DEFAULT);
   }
 
+  const sharedLink = location.hash.startsWith('#b=');
   let state = initial();
   const locked = new Set<Role>();
 
@@ -742,7 +764,8 @@ const PAIRINGS = [
     }
   }
 
-  async function setFont(slot: Slot, font: Font) {
+  async function setFont(slot: Slot, font: Font, label = slot === 'head' ? 'Headings font' : 'Body font', key?: string) {
+    if (JSON.stringify(font) !== JSON.stringify(state[slot])) checkpoint(label, key);
     state[slot] = font;
     syncFontControls(slot);
     render();
@@ -764,32 +787,120 @@ const PAIRINGS = [
 
   // ---- Logo --------------------------------------------------------------
 
-  let logoUrl = '';
+  // An uploaded logo is trimmed to its own bounds and has any solid background knocked out
+  // (readArt), so the board can measure it, size it by its shape and tint it with the brand.
+  let logoArt: Art | null = null;
+  /** Wider than this reads as a wordmark, which stands in for the brand name. */
+  const WIDE = 1.6;
 
   function showLogoOption() {
     const opt = $<HTMLButtonElement>('[data-logo=upload]');
-    opt.hidden = !logoUrl;
-    $<HTMLImageElement>('img', opt).src = logoUrl;
+    opt.hidden = !logoArt;
+    // Shown in the panel's ink, so a dark logo still reads on a dark panel.
+    if (logoArt) opt.style.setProperty('--thumb', `url("${logoArt.mask}")`);
+  }
+
+  async function saveLogo(art: Art) {
+    try {
+      await done((await fontStore('readwrite', 'logos')).put(JSON.stringify(art), 'logo'));
+    } catch {}
   }
 
   async function restoreLogo() {
     try {
-      logoUrl = (await done((await fontStore('readonly', 'logos')).get('logo') as IDBRequest<string | undefined>)) ?? '';
+      const kept = await done((await fontStore('readonly', 'logos')).get('logo') as IDBRequest<string | undefined>);
+      if (kept?.startsWith('data:')) {
+        // Kept by an earlier version as the raw upload: process it once and keep the result.
+        const blob = await (await fetch(kept)).blob();
+        logoArt = await readArt(new File([blob], blob.type === 'image/svg+xml' ? 'logo.svg' : 'logo', { type: blob.type }));
+        saveLogo(logoArt);
+      } else if (kept) {
+        const art = JSON.parse(kept);
+        if (typeof art?.src === 'string' && typeof art.ratio === 'number' && art.ratio > 0) logoArt = art;
+      }
     } catch {}
     showLogoOption();
   }
 
-  function addLogo(file: File) {
-    const reader = new FileReader();
-    reader.onload = async () => {
-      logoUrl = String(reader.result);
-      showLogoOption();
-      update(() => (state.logo = 'upload'));
-      try {
-        await done((await fontStore('readwrite', 'logos')).put(logoUrl, 'logo'));
-      } catch {}
+  async function addLogo(file: File) {
+    let art: Art;
+    try {
+      art = await readArt(file);
+    } catch {
+      notify("That file couldn't be read as an image");
+      return;
+    }
+    logoArt = art;
+    showLogoOption();
+    update(() => (state.logo = 'upload'), 'Logo');
+    saveLogo(art);
+  }
+
+  /**
+   * The construction tile for an uploaded logo: its measured bounds, extended across the tile,
+   * and the clear space around it, where x is half the logo's shorter side.
+   */
+  function drawBuild(art: Art) {
+    const r = art.ratio;
+    const [W, H] = [r, 1];
+    const u0 = 0.5 * Math.min(W, H);
+    const s = 84 / Math.max(W + 2 * u0, H + 2 * u0);
+    const [w, h, u] = [W * s, H * s, u0 * s];
+    const [x, y] = [50 - w / 2, 50 - h / 2];
+    const f = (n: number) => +n.toFixed(2);
+    const ns = 'http://www.w3.org/2000/svg';
+    const el = (tag: string, attrs: Record<string, string | number>, text?: string) => {
+      const e = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(typeof v === 'number' ? f(v) : v));
+      if (text) e.textContent = text;
+      return e;
     };
-    reader.readAsDataURL(file);
+
+    const guides = $('#build-guides');
+    const lines = [
+      `M0 ${f(y)}H100M0 ${f(y + h)}H100M${f(x)} 0V100M${f(x + w)} 0V100`,
+      'M50 0V100M0 50H100',
+    ];
+    const parts: Element[] = [el('path', { d: lines[0] }), el('path', { d: lines[1], class: 'axis' })];
+    if (r >= WIDE) {
+      // A wordmark: count off its length in units of its height.
+      const steps = [];
+      for (let k = 1; k * h < w - 0.5; k++) steps.push(`M${f(x + k * h)} ${f(y)}V${f(y + h)}`);
+      if (steps.length) parts.push(el('path', { d: steps.join(''), class: 'axis' }));
+    } else {
+      // A symbol: its diagonals and the largest circle it holds.
+      parts.push(
+        el('path', { d: `M${f(x)} ${f(y)}L${f(x + w)} ${f(y + h)}M${f(x + w)} ${f(y)}L${f(x)} ${f(y + h)}`, class: 'axis' }),
+        el('circle', { cx: 50, cy: 50, r: Math.min(w, h) / 2, class: 'axis' }),
+      );
+    }
+    parts.push(el('rect', { x: x - u, y: y - u, width: w + 2 * u, height: h + 2 * u, class: 'clear' }));
+    // One x on each side, to show what the clear space is measured in.
+    const size = Math.min(u * 0.55, 6);
+    for (const [cx, cy] of [
+      [x - u / 2, 50],
+      [x + w + u / 2, 50],
+      [50, y - u / 2],
+      [50, y + h + u / 2],
+    ]) {
+      parts.push(el('rect', { x: cx - u / 2, y: cy - u / 2, width: u, height: u, class: 'unit' }));
+      parts.push(el('text', { x: cx, y: cy, 'font-size': size, class: 'unit-x' }, 'x'));
+    }
+    guides.replaceChildren(...parts);
+    // Crop the frame to the drawing, so a wordmark fills the tile's width instead of a thin strip.
+    const top = Math.max(0, y - u - 9);
+    $('#build > svg').setAttribute('viewBox', `0 ${f(top)} 100 ${f(Math.min(100, y + h + u + 9) - top)}`);
+
+    // The artwork itself: one color through a mask, or as uploaded.
+    const holder = $('#build-art');
+    const box = { x, y, width: w, height: h, preserveAspectRatio: 'none' };
+    if (state.tone === 'original') {
+      holder.replaceChildren(el('image', { ...box, href: art.src }));
+    } else {
+      const mask = el('mask', { id: 'build-mask', style: 'mask-type:alpha', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 100, height: 100 });
+      mask.append(el('image', { ...box, href: art.mask }));
+      holder.replaceChildren(mask, el('rect', { x, y, width: w, height: h, mask: 'url(#build-mask)', class: 'art-ink' }));
+    }
   }
 
   // ---- Colors ------------------------------------------------------------
@@ -932,14 +1043,32 @@ const PAIRINGS = [
 
     // The Cores mark in the nav wears the palette being tested.
     const ramp = logoRamp(ROLES.map((r) => colors[r]));
-    [ramp.ground, ...ramp.bands].forEach((fill, i) => (homeTones[i].style.fill = fill));
+    [ramp.ground, ...ramp.bands].forEach((fill, i) => homeTones[i]?.style.setProperty('fill', fill));
 
-    const uploadedLogo = state.logo === 'upload' && logoUrl;
-    preview.dataset.logo = uploadedLogo ? 'upload' : 'mark';
+    const art = state.logo === 'upload' ? logoArt : null;
+    preview.dataset.logo = art ? 'upload' : 'mark';
+    preview.dataset.shape = art && art.ratio >= WIDE ? 'wide' : 'square';
+    preview.dataset.tone = state.tone;
     const symbol = `#mark-${state.logo === 'upload' ? DEFAULT.logo : state.logo}`;
     document.querySelectorAll('[data-mark-use]').forEach((u) => u.setAttribute('href', symbol));
-    if (uploadedLogo) document.querySelectorAll('[data-mark-img]').forEach((img) => img.setAttribute('href', logoUrl));
-    document.querySelectorAll('[data-logo]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-logo') === (uploadedLogo ? 'upload' : symbol.slice(6)))));
+    if (art) {
+      preview.style.setProperty('--art', `url("${art.mask}")`);
+      preview.style.setProperty('--art-src', `url("${art.src}")`);
+      preview.style.setProperty('--art-ratio', String(art.ratio));
+    }
+    const build = $('#build');
+    build.dataset.for = art ? 'upload' : symbol.slice(6);
+    $('#build-note').textContent = art
+      ? `Keep x clear on every side. x is half the logo's ${art.ratio >= 1 ? 'height' : 'width'}.`
+      : { petals: 'Four quarter circles on a square', arcs: 'Three arcs from one corner, and a dot', blocks: 'Four cells on a two by two grid' }[symbol.slice(6)]!;
+    if (art) drawBuild(art);
+    else $('#build > svg').setAttribute('viewBox', '0 0 100 100');
+    const toneGroup = $('#logo-tone');
+    toneGroup.hidden = !art;
+    toneGroup.querySelectorAll('[data-tone]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-tone') === state.tone)));
+    document
+      .querySelectorAll('#logo-pick [data-logo]')
+      .forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-logo') === (art ? 'upload' : symbol.slice(6)))));
     const pick = $('#logo-pick');
     pick.style.setProperty('--accent', colors.accent);
     pick.style.setProperty('--accent2', colors.accent2);
@@ -961,6 +1090,7 @@ const PAIRINGS = [
     try {
       localStorage.setItem(CURRENT, JSON.stringify(state));
     } catch {}
+    markRecent();
   }
 
   function syncFontControls(slot: Slot) {
@@ -1032,8 +1162,11 @@ const PAIRINGS = [
         $('.saved-name', li).textContent = b.name || 'Untitled';
         $('.saved-fonts', li).textContent = `${b.head.family} / ${b.body.family}`;
         $('.saved-load', li).addEventListener('click', () => {
+          checkpoint('Saved brand');
           wipe();
           useBrand(b);
+          syncWorking({ id: '', title: b.name ? `${b.name} colors` : SCRATCH_TITLE });
+          record();
           notify(`Loaded ${b.name || 'Untitled'}`);
         });
         const del = $('.saved-del', li);
@@ -1047,13 +1180,217 @@ const PAIRINGS = [
 
   // ---- Events ------------------------------------------------------------
 
-  const update = (fn: () => void) => {
+  /** Apply a change and redraw. A `label` makes it a step that Undo can take back. */
+  const update = (fn: () => void, label?: string, key?: string) => {
+    if (label) checkpoint(label, key);
     fn();
     render();
   };
 
-  document.querySelectorAll<HTMLButtonElement>('[data-logo]').forEach((b) =>
-    b.addEventListener('click', () => update(() => (state.logo = b.dataset.logo as Logo))),
+  /** Where the lab's colors came from: a library palette, or '' for colors made here. */
+  let origin = { id: '', title: SCRATCH_TITLE };
+
+  /**
+   * After the visitor changes colors, make them the working palette, so the sidebar and the studio
+   * follow. Pass `from` when the change also gives the colors a new origin (Generate, a saved brand).
+   * Opening the lab, or changing anything but colors, leaves the working palette alone.
+   */
+  function syncWorking(from = origin) {
+    origin = from;
+    remember(FROM, null);
+    const colors = [...new Set(ROLES.map((r) => state.colors[r]))];
+    setWorking({ id: from.id, title: editedTitle(from), colors, edited: true });
+  }
+
+  // ---- History -----------------------------------------------------------
+
+  /** The lab as it was before a change, with what Undo should call that change. */
+  interface Snapshot {
+    brand: Brand;
+    origin: { id: string; title: string };
+    working: Working | null;
+    label: string;
+  }
+  const past: Snapshot[] = [];
+  const future: Snapshot[] = [];
+  const LIMIT = 100;
+  let ready = false; // nothing the page does while starting up counts as a step
+  let lastKey = '';
+  let lastAt = 0;
+  let seq = 0;
+  const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+  const undoBtn = $<HTMLButtonElement>('#undo');
+  const redoBtn = $<HTMLButtonElement>('#redo');
+  const snap = (label: string): Snapshot => ({
+    brand: structuredClone(state),
+    origin: { ...origin },
+    working: getWorking(),
+    label,
+  });
+  const sameBrand = (a: Brand, b: Brand) => JSON.stringify(a) === JSON.stringify(b);
+
+  /**
+   * Call just before a change. Changes to one control in quick succession (dragging a color picker
+   * or a slider, typing a name) share a `key` and make a single step.
+   */
+  function checkpoint(label: string, key = `${label}-${++seq}`) {
+    if (!ready) return;
+    const now = performance.now();
+    const ongoing = key === lastKey && now - lastAt < 1200;
+    lastKey = key;
+    lastAt = now;
+    if (ongoing) return;
+    future.length = 0;
+    const top = past[past.length - 1];
+    if (top && sameBrand(top.brand, state)) top.label = label;
+    else past.push(snap(label));
+    if (past.length > LIMIT) past.shift();
+    syncHistory();
+  }
+
+  function restore(s: Snapshot) {
+    lastKey = '';
+    wipe();
+    useBrand(s.brand);
+    origin = { ...s.origin };
+    const i = starters.findIndex((st) => st.id === origin.id);
+    starterSelect.value = i >= 0 ? String(i) : '';
+    remember(FROM, null);
+    if (s.working) setWorking(s.working);
+    syncHistory();
+  }
+
+  function step(from: Snapshot[], to: Snapshot[], verb: string) {
+    // Skip steps that wouldn't change anything on screen.
+    while (from.length && sameBrand(from[from.length - 1].brand, state)) from.pop();
+    const s = from.pop();
+    if (!s) return syncHistory();
+    to.push(snap(s.label));
+    restore(s);
+    notify(`${verb} ${s.label.toLowerCase()}`);
+  }
+  const undo = () => step(past, future, 'Undid');
+  const redo = () => step(future, past, 'Redid');
+
+  function syncHistory() {
+    const u = past[past.length - 1];
+    const r = future[future.length - 1];
+    undoBtn.disabled = !u;
+    redoBtn.disabled = !r;
+    undoBtn.title = u ? `Undo ${u.label.toLowerCase()} (${MAC ? '⌘Z' : 'Ctrl+Z'})` : 'Nothing to undo';
+    redoBtn.title = r ? `Redo ${r.label.toLowerCase()} (${MAC ? '⇧⌘Z' : 'Ctrl+Y'})` : 'Nothing to redo';
+  }
+
+  undoBtn.addEventListener('click', undo);
+  redoBtn.addEventListener('click', redo);
+  if (!MAC) document.querySelectorAll('kbd[data-mod]').forEach((k) => (k.textContent = 'Ctrl'));
+  document.addEventListener('keydown', (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+    const k = e.key.toLowerCase();
+    const isRedo = (k === 'z' && e.shiftKey) || (k === 'y' && e.ctrlKey && !e.shiftKey);
+    const isUndo = k === 'z' && !e.shiftKey;
+    if (!isUndo && !isRedo) return;
+    // Text fields keep their own undo for typing.
+    const t = e.target;
+    if (
+      t instanceof HTMLTextAreaElement ||
+      (t instanceof HTMLInputElement && !['color', 'range', 'file', 'button', 'checkbox', 'radio'].includes(t.type)) ||
+      (t instanceof HTMLElement && t.isContentEditable)
+    )
+      return;
+    e.preventDefault();
+    if (isRedo) redo();
+    else undo();
+  });
+
+  // ---- Recent palettes ---------------------------------------------------
+
+  /** Palettes the lab has shown, newest first, so a good one is never more than a click away. */
+  interface Recent {
+    colors: Record<Role, string>;
+    origin: { id: string; title: string };
+    working: Working | null;
+  }
+  const RECENT = 'cores-brand-recent';
+  const RECENT_MAX = 12;
+  const recentWrap = $('#recent-wrap');
+  const recentList = $('#recent');
+  const colorKey = (c: Record<Role, string>) => ROLES.map((r) => c[r]).join();
+
+  function readRecent(): Recent[] {
+    try {
+      const list = JSON.parse(localStorage.getItem(RECENT) ?? '[]');
+      if (!Array.isArray(list)) return [];
+      return list.filter(
+        (r): r is Recent =>
+          !!r && ROLES.every((role) => isHex(r.colors?.[role])) && typeof r.origin?.id === 'string' && typeof r.origin?.title === 'string',
+      );
+    } catch {
+      return [];
+    }
+  }
+
+  /** Add the colors on show to the front of the list. */
+  function record() {
+    if (!ready) return;
+    const entry: Recent = { colors: { ...state.colors }, origin: { ...origin }, working: getWorking() };
+    const list = readRecent().filter((r) => colorKey(r.colors) !== colorKey(entry.colors));
+    try {
+      localStorage.setItem(RECENT, JSON.stringify([entry, ...list].slice(0, RECENT_MAX)));
+    } catch {}
+    renderRecent();
+  }
+
+  function renderRecent() {
+    const list = readRecent();
+    recentWrap.hidden = list.length === 0;
+    recentList.replaceChildren(
+      ...list.map((r) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'recent-item';
+        b.dataset.colors = colorKey(r.colors);
+        const name = r.origin.id ? editedTitle(r.origin).replace(/, edited$/, '') : r.origin.title;
+        b.title = name;
+        b.setAttribute('aria-label', `Use ${name}: ${ROLES.map((role) => r.colors[role]).join(', ')}`);
+        b.append(
+          ...ROLES.map((role) => {
+            const i = document.createElement('i');
+            i.style.background = r.colors[role];
+            return i;
+          }),
+        );
+        b.addEventListener('click', () => {
+          checkpoint('Recent palette');
+          wipe();
+          update(() => (state.colors = { ...r.colors }));
+          origin = { ...r.origin };
+          const i = starters.findIndex((st) => st.id === origin.id);
+          starterSelect.value = i >= 0 ? String(i) : '';
+          remember(FROM, null);
+          // Bring back the working palette as it was with these colors, if it belonged to them.
+          if (r.working && r.working.id === r.origin.id) setWorking(r.working);
+          else syncWorking();
+        });
+        return b;
+      }),
+    );
+    markRecent();
+  }
+
+  /** Highlight the recent palette that matches the colors on show. */
+  function markRecent() {
+    const now = ROLES.map((r) => state.colors[r]).join();
+    document
+      .querySelectorAll<HTMLElement>('#recent .recent-item')
+      .forEach((b) => b.setAttribute('aria-current', String(b.dataset.colors === now)));
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('#logo-pick [data-logo]').forEach((b) =>
+    b.addEventListener('click', () => update(() => (state.logo = b.dataset.logo as Logo), 'Logo')),
+  );
+  document.querySelectorAll<HTMLButtonElement>('#logo-tone [data-tone]').forEach((b) =>
+    b.addEventListener('click', () => update(() => (state.tone = b.dataset.tone as Brand['tone']), 'Logo color')),
   );
   $<HTMLInputElement>('.logo-file input').addEventListener('change', (e) => {
     const input = e.target as HTMLInputElement;
@@ -1062,21 +1399,29 @@ const PAIRINGS = [
     input.value = '';
   });
 
-  $('#name').addEventListener('input', (e) => update(() => (state.name = (e.target as HTMLInputElement).value)));
+  $('#name').addEventListener('input', (e) =>
+    update(() => (state.name = (e.target as HTMLInputElement).value), 'Brand name', 'name'),
+  );
 
   for (const role of ROLES) {
     const row = $(`.role[data-role=${role}]`);
-    $('input[type=color]', row).addEventListener('input', (e) =>
-      update(() => (state.colors[role] = (e.target as HTMLInputElement).value.toUpperCase())),
-    );
+    const roleLabel = `${$('.role-name', row).textContent} color`;
+    $('input[type=color]', row).addEventListener('input', (e) => {
+      update(() => (state.colors[role] = (e.target as HTMLInputElement).value.toUpperCase()), roleLabel, `color-${role}`);
+      syncWorking();
+    });
+    $('input[type=color]', row).addEventListener('change', record);
     const hex = $<HTMLInputElement>('.hex-in', row);
     hex.addEventListener('input', () => {
       let v = hex.value.trim().replace(/^#?/, '#').toUpperCase();
       if (/^#[0-9A-F]{3}$/.test(v)) v = `#${[...v.slice(1)].map((c) => c + c).join('')}`;
-      if (isHex(v)) update(() => (state.colors[role] = v));
-      else hex.setAttribute('aria-invalid', 'true');
+      if (isHex(v)) {
+        update(() => (state.colors[role] = v), roleLabel, `color-${role}`);
+        syncWorking();
+      } else hex.setAttribute('aria-invalid', 'true');
     });
     hex.addEventListener('blur', render);
+    hex.addEventListener('change', record);
     $('.lock', row).addEventListener('click', () =>
       update(() => (locked.has(role) ? locked.delete(role) : locked.add(role))),
     );
@@ -1098,20 +1443,71 @@ const PAIRINGS = [
   starterSelect.addEventListener('change', () => {
     const s = starters[Number(starterSelect.value)];
     if (!s) return;
+    checkpoint('Palette');
     wipe();
     update(() => (state.colors = { ...s.colors }));
+    origin = { id: s.id, title: s.title };
+    setWorking({ id: s.id, title: s.title, colors: s.hexes });
+    remember(FROM, s.id);
+    record();
   });
+
+  // ?p=<id> (from the sidebar or a palette page) starts the lab from that palette, unless the lab
+  // already started from it, so coming back keeps any colors edited since.
+  const FROM = 'cores-brand-from';
+  function remember(key: string, value: string | null) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch {}
+  }
+  const askedId = new URLSearchParams(location.search).get('p');
+  const asked = starters.findIndex((s) => s.id === askedId);
+  let from: string | null = null;
+  try {
+    from = localStorage.getItem(FROM);
+  } catch {}
+  if (asked >= 0) {
+    starterSelect.value = String(asked);
+    origin = { id: starters[asked].id, title: starters[asked].title };
+    if (from !== askedId) starterSelect.dispatchEvent(new Event('change'));
+  }
+  // Opened without ?p, the lab picks up a working palette edited elsewhere (in the studio, say).
+  // Only when its colors aren't already the lab's own, since re-deriving roles would undo an Invert.
+  const working = getWorking();
+  const labHexes = () => ROLES.map((r) => state.colors[r]);
+  if (askedId === null && !sharedLink && working?.edited && !sameColors(working.colors, labHexes())) {
+    starterSelect.value = '';
+    const next = labColors(working.colors.map((hex) => ({ hex: hex.toUpperCase() })));
+    update(() => (state.colors = Object.fromEntries(ROLES.map((r) => [r, next[r].toUpperCase()])) as Record<Role, string>));
+    origin = working;
+  }
+  // Otherwise the colors on show still belong to the working palette when they match it (edited),
+  // or when the lab last applied it as a starter and nothing has changed since.
+  else if (asked < 0 && working && (working.edited ? sameColors(working.colors, labHexes()) : from === working.id))
+    origin = working;
+  if (askedId !== null) {
+    const url = new URL(location.href);
+    url.searchParams.delete('p');
+    history.replaceState(null, '', url);
+  }
 
   const regenerate = () => {
     starterSelect.value = '';
+    checkpoint('Generate');
     wipe();
     update(generate);
+    syncWorking({ id: '', title: SCRATCH_TITLE });
+    record();
   };
   $('#generate').addEventListener('click', regenerate);
   $('#invert').addEventListener('click', () => {
     starterSelect.value = '';
+    checkpoint('Invert');
     wipe();
     update(invert);
+    syncWorking();
+    record();
   });
   document.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;
@@ -1156,8 +1552,9 @@ const PAIRINGS = [
   pairingSelect.addEventListener('change', () => {
     const p = pairings[Number(pairingSelect.value)];
     if (!p) return;
-    setFont('head', { source: 'google', family: p[0] });
-    setFont('body', { source: 'google', family: p[1] });
+    const key = `pairing-${Date.now()}`;
+    setFont('head', { source: 'google', family: p[0] }, 'Font pairing', key);
+    setFont('body', { source: 'google', family: p[1] }, 'Font pairing', key);
   });
 
   for (const [id, key] of [
@@ -1165,7 +1562,10 @@ const PAIRINGS = [
     ['tracking', 'tracking'],
     ['radius', 'radius'],
   ] as const) {
-    $(`#${id}`).addEventListener('input', (e) => update(() => (state[key] = Number((e.target as HTMLInputElement).value))));
+    const label = { weight: 'Heading weight', tracking: 'Tracking', radius: 'Corner radius' }[key];
+    $(`#${id}`).addEventListener('input', (e) =>
+      update(() => (state[key] = Number((e.target as HTMLInputElement).value)), label, id),
+    );
   }
 
   $('#save').addEventListener('click', () => {
@@ -1178,6 +1578,9 @@ const PAIRINGS = [
   syncControls();
   render();
   renderSaved();
+  ready = true;
+  record();
+  syncHistory();
   restoreUploads().then(() => SLOTS.forEach((s) => setFont(s, state[s])));
   restoreLogo().then(render);
 </script>
@@ -1222,7 +1625,7 @@ const PAIRINGS = [
   .head {
     display: grid;
     gap: 0.5rem;
-    padding-block: clamp(0.5rem, 2vw, 1.25rem) clamp(1rem, 2vw, 1.5rem);
+    padding-block: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 2vw, 1.5rem);
   }
 
   h1 {
@@ -1314,6 +1717,87 @@ const PAIRINGS = [
 
   .chip-btn:active {
     scale: 0.97;
+  }
+
+  .chip-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+    scale: none;
+  }
+
+  .chip-btn:disabled:hover {
+    border-color: var(--rule);
+  }
+
+  .chip-btn.icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-inline: 0.65rem 0.8rem;
+  }
+
+  .chip-btn.icon svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Undo and redo stay in reach however far the panel scrolls. */
+  .panel-bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.6rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--raised);
+  }
+
+  .recent {
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--step--1);
+  }
+
+  .recent-label {
+    color: var(--muted);
+  }
+
+  .recent-list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.35rem;
+  }
+
+  /* Built by the script, so outside the scoped styles. */
+  .recent-list :global(.recent-item) {
+    display: flex;
+    height: 1.6rem;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: none;
+    cursor: pointer;
+    transition: transform 120ms ease;
+  }
+
+  .recent-list :global(.recent-item i) {
+    flex: 1;
+  }
+
+  .recent-list :global(.recent-item:hover) {
+    transform: translateY(-1px);
+  }
+
+  .recent-list :global(.recent-item[aria-current='true']) {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
   }
 
   .chip-btn.solid {
@@ -1408,10 +1892,14 @@ const PAIRINGS = [
   }
 
   .logo-opts svg,
-  .logo-opts img {
+  .logo-opts .thumb {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+  }
+
+  .logo-opts .thumb {
+    background: currentColor;
+    mask: var(--thumb) center / contain no-repeat;
   }
 
   .logo-file {
@@ -1587,6 +2075,14 @@ const PAIRINGS = [
     font-size: var(--step--1);
     color: var(--muted);
     cursor: pointer;
+  }
+
+  .tone {
+    margin-top: 0.4rem;
+  }
+
+  .tone[hidden] {
+    display: none;
   }
 
   .seg button[aria-pressed='true'] {
@@ -1800,17 +2296,75 @@ const PAIRINGS = [
     overflow: visible;
   }
 
-  .mark image,
-  .build image {
+  /* An uploaded logo takes the mark's place: in one color (the tile's --m1, else the text around it),
+     or as uploaded. Its size follows its shape, set per tile below. */
+  .art {
+    display: none;
+    flex: none;
+    max-width: 100%;
+    aspect-ratio: var(--art-ratio, 1);
+    background: var(--m1, currentColor);
+    mask: var(--art) center / contain no-repeat;
+  }
+
+  .preview[data-tone='original'] .art {
+    background: var(--art-src) center / contain no-repeat;
+    mask: none;
+  }
+
+  .preview[data-logo='upload'] .mark {
     display: none;
   }
 
-  .preview[data-logo='upload'] [data-mark-use] {
+  .preview[data-logo='upload'] .art {
+    display: block;
+  }
+
+  /* A wordmark already spells the name, so the name beside it steps aside. */
+  .preview[data-logo='upload'][data-shape='wide'] :is(.lockup, .menubar-brand, .ph-logo) b {
     display: none;
   }
 
-  .preview[data-logo='upload'] [data-mark-img] {
-    display: inline;
+  .lockup .art {
+    height: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .preview[data-shape='wide'] .lockup .art {
+    height: auto;
+    width: min(85%, 30rem);
+  }
+
+  .menubar-brand .art {
+    height: 0.95rem;
+  }
+
+  .preview[data-shape='wide'] .menubar-brand .art {
+    height: 0.8rem;
+  }
+
+  .ph-logo .art {
+    height: 0.9rem;
+  }
+
+  .preview[data-shape='wide'] .ph-logo .art {
+    height: 0.75rem;
+  }
+
+  .bf-a .art {
+    width: 55%;
+    max-height: 80%;
+  }
+
+  .preview[data-shape='wide'] .bf-a .art {
+    width: 80%;
+  }
+
+  .badge-top .art {
+    width: 42%;
+  }
+
+  .preview[data-shape='wide'] .badge-top .art {
+    width: 62%;
   }
 
   .tc-mark,
@@ -1990,12 +2544,65 @@ const PAIRINGS = [
     overflow: visible;
   }
 
+  .build[data-for='upload'] > svg {
+    width: 100%;
+    overflow: hidden;
+  }
+
   .guides {
     fill: none;
     stroke: var(--text);
     stroke-width: 0.4;
     stroke-dasharray: 1.6 1.6;
     opacity: 0.55;
+  }
+
+  /* Only the guides for the logo on show. */
+  .build:not([data-for='petals']) .guides[data-for='petals'],
+  .build:not([data-for='arcs']) .guides[data-for='arcs'],
+  .build:not([data-for='blocks']) .guides[data-for='blocks'],
+  .build:not([data-for='upload']) :is(.guides[data-for='upload'], .build-art),
+  .build[data-for='upload'] .build-mark {
+    display: none;
+  }
+
+  /* Drawn by the script, so outside the scoped styles. */
+  .guides :global(.axis) {
+    stroke-dasharray: 0.6 1.4;
+  }
+
+  .guides :global(.clear) {
+    stroke: var(--accent);
+    stroke-width: 0.5;
+    stroke-dasharray: none;
+  }
+
+  .guides :global(.unit) {
+    fill: var(--accent);
+    fill-opacity: 0.16;
+    stroke: none;
+  }
+
+  .guides :global(.unit-x) {
+    fill: var(--text);
+    stroke: none;
+    font-family: var(--body);
+    font-style: italic;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .build-art :global(.art-ink) {
+    fill: var(--m1, var(--text));
+  }
+
+  .build-note {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: calc(var(--pad) * 0.6);
+    font-size: 0.75rem;
+    color: var(--muted);
   }
 
   /* OS scene */

@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
+import App from '../layouts/App.astro';
 import Logo from '../components/Logo.astro';
 import PaletteCard from '../components/PaletteCard.astro';
 import SystemPlay from '../components/SystemPlay.astro';
@@ -168,7 +168,7 @@ const nav = NAV.map((g) => ({ ...g, items: g.items.map(([id, label]) => ({ id, l
 const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.num])));
 ---
 
-<Base title="Design system · Cores" description="The tokens, type, components and rules behind Cores.">
+<App title="Design system · Cores" description="The tokens, type, components and rules behind Cores.">
   <link
     slot="head"
     rel="stylesheet"
@@ -222,7 +222,6 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           ))
         }
       </nav>
-      <a class="cta" href={`${base}/`}>Browse the palettes</a>
     </aside>
 
     <main class="doc">
@@ -938,7 +937,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
     light={Object.fromEntries(['ground', 'raised', 'ink', 'muted', 'rule'].map((k) => [k, light[k].toUpperCase()])) as Tokens}
     dark={Object.fromEntries(['ground', 'raised', 'ink', 'muted', 'rule'].map((k) => [k, dark[k].toUpperCase()])) as Tokens}
   />
-</Base>
+</App>
 
 <script>
   // Scroll-spy: mark the rail link for the section nearest the top.
@@ -2386,7 +2385,8 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
     }
   }
 
-  @media (max-width: 900px) {
+  /* 900px of content, plus the app sidebar. */
+  @media (max-width: 1150px) {
     .shell {
       grid-template-columns: minmax(0, 1fr);
     }

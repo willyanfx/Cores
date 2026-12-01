@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
+import App from '../layouts/App.astro';
 import BrandLockup from '../components/BrandLockup.astro';
 import BrandSlide from '../components/BrandSlide.astro';
 import { BANNER_GROW, BANNER_RAMP, bannerT, brandTokens, brandVars, logoContrast } from '../lib/brand';
@@ -118,7 +118,7 @@ const tileText = (k: number) => {
 };
 ---
 
-<Base title="Brand studio · Cores" description="Try your logo on every palette in the collection, with a guidelines board that redraws as the colors change.">
+<App title="Brand studio · Cores" description="Try your logo on every palette in the collection, with a guidelines board that redraws as the colors change.">
   <Fragment slot="head">
     <style is:inline set:html={registry + bannerCss}></style>
     <link
@@ -127,13 +127,6 @@ const tileText = (k: number) => {
     />
   </Fragment>
 
-  <nav class="wrap top">
-    <a href={home}>Cores</a>
-    <span class="top-links">
-      <a href={`${home}brand/`}>Brand lab</a>
-      <a href={`${home}today/`}>Color of the day</a>
-    </span>
-  </nav>
 
   <div
     class="studio"
@@ -181,6 +174,12 @@ const tileText = (k: number) => {
                 <button type="button" class="clear" data-clear={slot} aria-label={`Remove ${label.toLowerCase()}`} hidden>
                   Remove
                 </button>
+                {slot === 'sym' && (
+                  <label class="skip">
+                    <input type="checkbox" data-skip-sym />
+                    <span>No symbol, use the logo</span>
+                  </label>
+                )}
               </div>
             ))
           }
@@ -527,7 +526,7 @@ const tileText = (k: number) => {
               <BrandLockup />
             </div>
             <div class="poster p3" style="background:var(--deep);color:var(--on-deep)">
-              <p class="p-head big" data-name>{name}</p>
+              <p class="p-head big"><span data-name>{name}</span><i class="lock poster-lock" /></p>
               <svg class="arches" viewBox="0 0 240 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
                 {arches.map((d, i) => <path d={d} pathLength="1" style={`--n:${i}`} />)}
               </svg>
@@ -632,12 +631,13 @@ const tileText = (k: number) => {
       </BrandSlide>
     </main>
   </div>
-</Base>
+</App>
 
 <script>
   import { brandRoles, brandTokens, brandVars, logoContrast } from '../lib/brand';
   import { slugify } from '../lib/color';
   import { readArt, type Art } from '../lib/art';
+  import { editedTitle, getWorking, setWorking, type Working } from '../lib/working';
   import { cssFamily, loadGoogle, loaded, type Pairing } from '../lib/fonts';
 
   type Color = { hex: string; name: string | null };
@@ -675,7 +675,15 @@ const tileText = (k: number) => {
     },
   };
 
-  const state = { index: +studio.dataset.start!, colors: [] as Color[], shift: 0, edited: false };
+  const state = {
+    index: +studio.dataset.start!,
+    colors: [] as Color[],
+    shift: 0,
+    edited: false,
+    // Where the colors came from: the palette on show, or the working palette when picked up from it
+    // ('' for colors made in the brand lab).
+    source: { id: '', title: '' },
+  };
 
   const all = <T extends Element = HTMLElement>(sel: string) => studio.querySelectorAll<T>(sel);
   const setText = (sel: string, text: string) => all(sel).forEach((el) => (el.textContent = text));
@@ -699,10 +707,10 @@ const tileText = (k: number) => {
       `${nameOf(roles.primary)} leads and carries a page on its own. ${nameOf(roles.accent)} is the signal, used once. ${nameOf(roles.paper)} is the paper and ${nameOf(roles.deep)} the ink.`,
     );
 
-    const title = state.edited ? `${p.title}, edited` : p.title;
+    const title = state.edited ? editedTitle(state.source) : p.title;
     setText('[data-ptitle]', title);
     pname.textContent = title;
-    pname.href = p.url;
+    pname.href = state.source.id ? p.url : `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand/`;
 
     all('[data-k]').forEach((el) => {
       const k = +el.dataset.k!;
@@ -728,15 +736,18 @@ const tileText = (k: number) => {
       if (input && document.activeElement !== input) input.value = c.hex.toLowerCase();
     });
     tokens.dataset.copy = brandTokens(state.colors, state.shift);
-    studio.querySelector<HTMLElement>('[data-act=reset]')!.hidden = !state.edited;
+    // Colors from the brand lab have no library original to go back to.
+    studio.querySelector<HTMLElement>('[data-act=reset]')!.hidden = !state.edited || !state.source.id;
   }
 
-  function select(i: number, { scroll = true } = {}) {
+  /** `pin` makes the pick the app-wide working palette; autoplay and the first load leave it alone. */
+  function select(i: number, { scroll = true, pin = true } = {}) {
     state.index = (i + palettes.length) % palettes.length;
     const p = palettes[state.index];
     state.colors = p.colors.map((c) => ({ ...c }));
     state.shift = 0;
     state.edited = false;
+    state.source = { id: p.id, title: p.title };
     render();
     minis.forEach((m, j) => m.setAttribute('aria-selected', String(j === state.index)));
     if (scroll) {
@@ -747,6 +758,7 @@ const tileText = (k: number) => {
       });
     }
     store.set('palette', p.id);
+    if (pin) setWorking({ id: p.id, title: p.title, colors: p.colors.map((c) => c.hex) });
     const url = new URL(location.href);
     url.searchParams.set('p', p.id);
     history.replaceState(null, '', url);
@@ -814,6 +826,10 @@ const tileText = (k: number) => {
   // Symbol and logo artwork, kept in its original colors and also used as a one-color mask
   // (readArt in src/lib/art.ts knocks out an opaque background first).
   const toneGroup = studio.querySelector<HTMLElement>('[data-tone-group]')!;
+  const skipSym = studio.querySelector<HTMLInputElement>('[data-skip-sym]')!;
+  const symHint = studio.querySelector<HTMLElement>('[data-drop=sym] [data-hint]')!;
+  const hasArt: Record<Slot, boolean> = { sym: false, lock: false };
+
   function setArt(slot: Slot, art: Art | null) {
     const s = studio.style;
     if (art) {
@@ -821,10 +837,28 @@ const tileText = (k: number) => {
       s.setProperty(`--${slot}-src`, `url("${art.src}")`);
       s.setProperty(`--${slot}-ratio`, String(art.ratio));
     } else ['mask', 'src', 'ratio'].forEach((p) => s.removeProperty(`--${slot}-${p}`));
-    studio.dataset[slot] = art ? 'img' : slot === 'sym' ? 'default' : 'none';
+    hasArt[slot] = !!art;
     studio.querySelector<HTMLElement>(`[data-clear=${slot}]`)!.hidden = !art;
-    toneGroup.hidden = studio.dataset.sym !== 'img' && studio.dataset.lock !== 'img';
+    syncArt();
   }
+
+  /**
+   * data-sym: 'img' (uploaded symbol), 'default' (the Cores chevrons), 'logo' (no symbol: the logo
+   * stands in wherever the symbol goes) or 'none' (no symbol and no logo to stand in, so it's left out).
+   */
+  function syncArt() {
+    const skip = skipSym.checked;
+    studio.dataset.sym = skip ? (hasArt.lock ? 'logo' : 'none') : hasArt.sym ? 'img' : 'default';
+    studio.dataset.lock = hasArt.lock ? 'img' : 'none';
+    studio.querySelector('[data-drop=sym]')!.toggleAttribute('data-skipped', skip);
+    symHint.textContent = !skip ? 'Square mark, SVG or PNG' : hasArt.lock ? 'Using the logo instead' : 'Left out until there is a logo';
+    toneGroup.hidden = !hasArt.sym && !hasArt.lock;
+  }
+
+  skipSym.addEventListener('change', () => {
+    store.set('no-sym', skipSym.checked ? '1' : null);
+    syncArt();
+  });
 
   async function upload(slot: Slot, file: File | undefined) {
     if (!file || !file.type.startsWith('image/')) return;
@@ -1107,8 +1141,8 @@ const tileText = (k: number) => {
       if (playing) return stop();
       playButton.setAttribute('aria-pressed', 'true');
       playButton.querySelector('span')!.textContent = 'Pause';
-      select(state.index + 1);
-      playing = window.setInterval(() => !document.hidden && select(state.index + 1), 3200);
+      select(state.index + 1, { pin: false });
+      playing = window.setInterval(() => !document.hidden && select(state.index + 1, { pin: false }), 3200);
     }
   });
 
@@ -1123,6 +1157,13 @@ const tileText = (k: number) => {
     state.colors[k] = { hex: input.value.toUpperCase(), name: null };
     state.edited = true;
     render();
+    // The edit becomes the working palette, so the sidebar and the brand lab follow.
+    setWorking({
+      id: state.source.id,
+      title: editedTitle(state.source),
+      colors: [...new Set(state.colors.map((c) => c.hex))],
+      edited: true,
+    });
   });
   studio.addEventListener('change', (e) => {
     if ((e.target as HTMLElement).dataset.edit !== undefined) delete studio.dataset.instant;
@@ -1155,12 +1196,14 @@ const tileText = (k: number) => {
   tagInput.value = store.get('tagline') ?? tagInput.value;
   applyName();
   applyTagline();
+  skipSym.checked = store.get('no-sym') === '1';
   for (const slot of ['sym', 'lock'] as Slot[]) {
     try {
       const art = JSON.parse(store.get(slot) ?? 'null');
       if (art) setArt(slot, art);
     } catch {}
   }
+  syncArt();
   setTone(store.get('tone') ?? 'mono');
   try {
     const saved = JSON.parse(store.get('type') ?? 'null') as TypeState | null;
@@ -1186,9 +1229,26 @@ const tileText = (k: number) => {
       applyType();
     });
   }
-  const wanted = new URLSearchParams(location.search).get('p') ?? store.get('palette');
+  /** Show a working palette edited in the brand lab or here, on top of the palette it came from. */
+  function adopt(w: Working) {
+    const names = new Map(palettes[state.index].colors.map((c) => [c.hex.toUpperCase(), c.name]));
+    state.colors = w.colors.map((hex) => ({ hex: hex.toUpperCase(), name: names.get(hex.toUpperCase()) ?? null }));
+    state.source = { id: w.id, title: w.title };
+    state.edited = true;
+    render();
+  }
+
+  const asked = new URLSearchParams(location.search).get('p');
+  const working = getWorking();
+  const wanted = asked ?? (working?.id || store.get('palette'));
   const found = palettes.findIndex((p) => p.id === wanted);
-  select(found >= 0 ? found : state.index);
+  select(found >= 0 ? found : state.index, { pin: false });
+  // With ?p too, since the studio keeps ?p in the URL: a reload should still show the edits.
+  if (working?.edited && (working.id ? working.id === palettes[state.index].id : asked === null)) {
+    adopt(working);
+    // Colors made in the lab aren't any library palette, so don't name one in the URL.
+    if (!working.id) history.replaceState(null, '', location.pathname);
+  }
   studio.dataset.ready = '';
 </script>
 
@@ -1275,6 +1335,32 @@ const tileText = (k: number) => {
     aspect-ratio: var(--lock-ratio);
   }
 
+  /* No symbol: the logo takes its place, sized a little wider than the square symbol it replaces. */
+  .studio[data-sym='logo'] {
+    --sym-mask: var(--lock-mask);
+    --sym-src: var(--lock-src);
+  }
+
+  .studio[data-sym='logo'] .sym {
+    width: 1.6em;
+    height: auto;
+    aspect-ratio: var(--lock-ratio);
+  }
+
+  .studio[data-sym='none'] .sym {
+    display: none;
+  }
+
+  /* Where the symbol is drawn large, a wide logo shrinks to fit its pane. */
+  .studio[data-sym='logo'] .hero-sym {
+    width: min(1.6em, 100%);
+  }
+
+  .studio[data-sym='logo'] .sizes span {
+    font-size: min(48px, 19cqi);
+  }
+
+  .studio[data-tone='original'][data-sym='logo'] .sym,
   .studio[data-tone='original'][data-sym='img'] .sym {
     background: var(--sym-src) center / contain no-repeat;
     mask: none;
@@ -1422,6 +1508,25 @@ const tileText = (k: number) => {
   .drop-text small {
     color: var(--muted);
     font-size: 0.75rem;
+  }
+
+  .skip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+    padding-left: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .skip input {
+    accent-color: var(--ink);
+  }
+
+  .drop[data-skipped] label {
+    opacity: 0.55;
   }
 
   .clear {
@@ -2469,6 +2574,20 @@ const tileText = (k: number) => {
     max-width: none;
     overflow-wrap: anywhere;
   }
+  /* The poster's headline is the logo once there is one, and the typed name until then. */
+  .poster-lock {
+    display: none;
+    width: calc(1.2em * var(--lock-ratio));
+  }
+
+  .studio[data-lock='img'] .p-head.big .poster-lock {
+    display: block;
+  }
+
+  .studio[data-lock='img'] .p-head.big [data-name] {
+    display: none;
+  }
+
 
   .p-head.small {
     align-self: end;
