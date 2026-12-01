@@ -13734,6 +13734,813 @@
     "source": "x.com/aecyydesign/status/2127416232051613829"
   },
   {
+    "id": "gesso-cobalt-cinnabar",
+    "title": "Gesso Cobalt Cinnabar",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F9F8F5",
+        "name": "Gesso",
+        "role": "background"
+      },
+      {
+        "hex": "#F4EEE3",
+        "name": "Linen",
+        "role": "surface"
+      },
+      {
+        "hex": "#6D6862",
+        "name": "Pumice",
+        "role": "muted"
+      },
+      {
+        "hex": "#201D1A",
+        "name": "Carbon",
+        "role": "text"
+      },
+      {
+        "hex": "#175AE4",
+        "name": "Cobalt",
+        "role": "primary"
+      },
+      {
+        "hex": "#D4B9FD",
+        "name": "Lilac",
+        "role": "accent"
+      },
+      {
+        "hex": "#2695BD",
+        "name": "Cerulean",
+        "role": "info"
+      },
+      {
+        "hex": "#007C59",
+        "name": "Viridian",
+        "role": "success"
+      },
+      {
+        "hex": "#BD7607",
+        "name": "Ochre",
+        "role": "warning"
+      },
+      {
+        "hex": "#BA2D1D",
+        "name": "Cinnabar",
+        "role": "danger"
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "brand",
+      "neutral",
+      "minimal",
+      "blue",
+      "red"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "gesso-ramp",
+    "title": "Gesso Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F9F8F5",
+        "name": "Gesso 50",
+        "role": "background"
+      },
+      {
+        "hex": "#F0EEEB",
+        "name": "Gesso 100",
+        "role": null
+      },
+      {
+        "hex": "#E0DEDA",
+        "name": "Gesso 200",
+        "role": null
+      },
+      {
+        "hex": "#CAC8C3",
+        "name": "Gesso 300",
+        "role": null
+      },
+      {
+        "hex": "#AAA7A2",
+        "name": "Gesso 400",
+        "role": null
+      },
+      {
+        "hex": "#8B8883",
+        "name": "Gesso 500",
+        "role": null
+      },
+      {
+        "hex": "#6B6864",
+        "name": "Gesso 600",
+        "role": null
+      },
+      {
+        "hex": "#56534F",
+        "name": "Gesso 700",
+        "role": null
+      },
+      {
+        "hex": "#43413D",
+        "name": "Gesso 800",
+        "role": null
+      },
+      {
+        "hex": "#322F2C",
+        "name": "Gesso 900",
+        "role": null
+      },
+      {
+        "hex": "#1F1D1A",
+        "name": "Gesso 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "neutral",
+      "warm",
+      "gray"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "linen-ramp",
+    "title": "Linen Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FCF7EE",
+        "name": "Linen 50",
+        "role": null
+      },
+      {
+        "hex": "#F4EEE3",
+        "name": "Linen 100",
+        "role": "surface"
+      },
+      {
+        "hex": "#E5DED2",
+        "name": "Linen 200",
+        "role": null
+      },
+      {
+        "hex": "#CFC7BA",
+        "name": "Linen 300",
+        "role": null
+      },
+      {
+        "hex": "#B0A699",
+        "name": "Linen 400",
+        "role": null
+      },
+      {
+        "hex": "#918779",
+        "name": "Linen 500",
+        "role": null
+      },
+      {
+        "hex": "#71675A",
+        "name": "Linen 600",
+        "role": null
+      },
+      {
+        "hex": "#5C5246",
+        "name": "Linen 700",
+        "role": null
+      },
+      {
+        "hex": "#493F34",
+        "name": "Linen 800",
+        "role": null
+      },
+      {
+        "hex": "#372E25",
+        "name": "Linen 900",
+        "role": null
+      },
+      {
+        "hex": "#231C14",
+        "name": "Linen 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "neutral",
+      "warm",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "pumice-ramp",
+    "title": "Pumice Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F9F8F4",
+        "name": "Pumice 50",
+        "role": null
+      },
+      {
+        "hex": "#F0EEEA",
+        "name": "Pumice 100",
+        "role": null
+      },
+      {
+        "hex": "#E1DED9",
+        "name": "Pumice 200",
+        "role": null
+      },
+      {
+        "hex": "#CBC7C1",
+        "name": "Pumice 300",
+        "role": null
+      },
+      {
+        "hex": "#ABA7A1",
+        "name": "Pumice 400",
+        "role": null
+      },
+      {
+        "hex": "#8C8781",
+        "name": "Pumice 500",
+        "role": null
+      },
+      {
+        "hex": "#6D6862",
+        "name": "Pumice 600",
+        "role": "muted"
+      },
+      {
+        "hex": "#58534E",
+        "name": "Pumice 700",
+        "role": null
+      },
+      {
+        "hex": "#44403B",
+        "name": "Pumice 800",
+        "role": null
+      },
+      {
+        "hex": "#332F2B",
+        "name": "Pumice 900",
+        "role": null
+      },
+      {
+        "hex": "#201D19",
+        "name": "Pumice 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "neutral",
+      "gray"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "carbon-ramp",
+    "title": "Carbon Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F9F8F4",
+        "name": "Carbon 50",
+        "role": null
+      },
+      {
+        "hex": "#F0EEEA",
+        "name": "Carbon 100",
+        "role": null
+      },
+      {
+        "hex": "#E1DEDA",
+        "name": "Carbon 200",
+        "role": null
+      },
+      {
+        "hex": "#CBC7C2",
+        "name": "Carbon 300",
+        "role": null
+      },
+      {
+        "hex": "#ABA7A2",
+        "name": "Carbon 400",
+        "role": null
+      },
+      {
+        "hex": "#8B8882",
+        "name": "Carbon 500",
+        "role": null
+      },
+      {
+        "hex": "#6C6863",
+        "name": "Carbon 600",
+        "role": null
+      },
+      {
+        "hex": "#57534F",
+        "name": "Carbon 700",
+        "role": null
+      },
+      {
+        "hex": "#44403D",
+        "name": "Carbon 800",
+        "role": null
+      },
+      {
+        "hex": "#332F2C",
+        "name": "Carbon 900",
+        "role": null
+      },
+      {
+        "hex": "#201D1A",
+        "name": "Carbon 950",
+        "role": "text"
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "neutral",
+      "dark",
+      "gray"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "cobalt-ramp",
+    "title": "Cobalt Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F3F8FF",
+        "name": "Cobalt 50",
+        "role": null
+      },
+      {
+        "hex": "#E5EFFF",
+        "name": "Cobalt 100",
+        "role": null
+      },
+      {
+        "hex": "#CCE0FF",
+        "name": "Cobalt 200",
+        "role": null
+      },
+      {
+        "hex": "#A8C9FF",
+        "name": "Cobalt 300",
+        "role": null
+      },
+      {
+        "hex": "#74A7FF",
+        "name": "Cobalt 400",
+        "role": null
+      },
+      {
+        "hex": "#3D81FF",
+        "name": "Cobalt 500",
+        "role": null
+      },
+      {
+        "hex": "#175AE4",
+        "name": "Cobalt 600",
+        "role": "primary"
+      },
+      {
+        "hex": "#0E43C2",
+        "name": "Cobalt 700",
+        "role": null
+      },
+      {
+        "hex": "#0B319E",
+        "name": "Cobalt 800",
+        "role": null
+      },
+      {
+        "hex": "#08217C",
+        "name": "Cobalt 900",
+        "role": null
+      },
+      {
+        "hex": "#041156",
+        "name": "Cobalt 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "blue",
+      "vibrant"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "lilac-ramp",
+    "title": "Lilac Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F9F6FF",
+        "name": "Lilac 50",
+        "role": null
+      },
+      {
+        "hex": "#F1EBFF",
+        "name": "Lilac 100",
+        "role": null
+      },
+      {
+        "hex": "#E5D7FF",
+        "name": "Lilac 200",
+        "role": null
+      },
+      {
+        "hex": "#D4B9FD",
+        "name": "Lilac 300",
+        "role": "accent"
+      },
+      {
+        "hex": "#B893E9",
+        "name": "Lilac 400",
+        "role": null
+      },
+      {
+        "hex": "#9B70CE",
+        "name": "Lilac 500",
+        "role": null
+      },
+      {
+        "hex": "#7D4EAC",
+        "name": "Lilac 600",
+        "role": null
+      },
+      {
+        "hex": "#673A8F",
+        "name": "Lilac 700",
+        "role": null
+      },
+      {
+        "hex": "#522A72",
+        "name": "Lilac 800",
+        "role": null
+      },
+      {
+        "hex": "#3E1D57",
+        "name": "Lilac 900",
+        "role": null
+      },
+      {
+        "hex": "#290E3A",
+        "name": "Lilac 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "purple",
+      "lavender",
+      "pastel"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "cerulean-ramp",
+    "title": "Cerulean Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F0FAFD",
+        "name": "Cerulean 50",
+        "role": null
+      },
+      {
+        "hex": "#DDF3FB",
+        "name": "Cerulean 100",
+        "role": null
+      },
+      {
+        "hex": "#BDE6F7",
+        "name": "Cerulean 200",
+        "role": null
+      },
+      {
+        "hex": "#92D3EE",
+        "name": "Cerulean 300",
+        "role": null
+      },
+      {
+        "hex": "#5CB4D8",
+        "name": "Cerulean 400",
+        "role": null
+      },
+      {
+        "hex": "#2695BD",
+        "name": "Cerulean 500",
+        "role": "info"
+      },
+      {
+        "hex": "#007398",
+        "name": "Cerulean 600",
+        "role": null
+      },
+      {
+        "hex": "#005C7C",
+        "name": "Cerulean 700",
+        "role": null
+      },
+      {
+        "hex": "#004762",
+        "name": "Cerulean 800",
+        "role": null
+      },
+      {
+        "hex": "#00354A",
+        "name": "Cerulean 900",
+        "role": null
+      },
+      {
+        "hex": "#002131",
+        "name": "Cerulean 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "blue",
+      "teal",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "viridian-ramp",
+    "title": "Viridian Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F2FAF4",
+        "name": "Viridian 50",
+        "role": null
+      },
+      {
+        "hex": "#E2F4E7",
+        "name": "Viridian 100",
+        "role": null
+      },
+      {
+        "hex": "#C6E9D2",
+        "name": "Viridian 200",
+        "role": null
+      },
+      {
+        "hex": "#9ED8B6",
+        "name": "Viridian 300",
+        "role": null
+      },
+      {
+        "hex": "#6BBB93",
+        "name": "Viridian 400",
+        "role": null
+      },
+      {
+        "hex": "#3A9D75",
+        "name": "Viridian 500",
+        "role": null
+      },
+      {
+        "hex": "#007C59",
+        "name": "Viridian 600",
+        "role": "success"
+      },
+      {
+        "hex": "#006449",
+        "name": "Viridian 700",
+        "role": null
+      },
+      {
+        "hex": "#004D3A",
+        "name": "Viridian 800",
+        "role": null
+      },
+      {
+        "hex": "#00392C",
+        "name": "Viridian 900",
+        "role": null
+      },
+      {
+        "hex": "#00241B",
+        "name": "Viridian 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "green",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "ochre-ramp",
+    "title": "Ochre Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FCF7ED",
+        "name": "Ochre 50",
+        "role": null
+      },
+      {
+        "hex": "#FAEDD8",
+        "name": "Ochre 100",
+        "role": null
+      },
+      {
+        "hex": "#F5DAB4",
+        "name": "Ochre 200",
+        "role": null
+      },
+      {
+        "hex": "#ECBF83",
+        "name": "Ochre 300",
+        "role": null
+      },
+      {
+        "hex": "#D79A4A",
+        "name": "Ochre 400",
+        "role": null
+      },
+      {
+        "hex": "#BD7607",
+        "name": "Ochre 500",
+        "role": "warning"
+      },
+      {
+        "hex": "#965800",
+        "name": "Ochre 600",
+        "role": null
+      },
+      {
+        "hex": "#7B4400",
+        "name": "Ochre 700",
+        "role": null
+      },
+      {
+        "hex": "#633300",
+        "name": "Ochre 800",
+        "role": null
+      },
+      {
+        "hex": "#4C2400",
+        "name": "Ochre 900",
+        "role": null
+      },
+      {
+        "hex": "#321400",
+        "name": "Ochre 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "yellow",
+      "orange",
+      "warm",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
+    "id": "cinnabar-ramp",
+    "title": "Cinnabar Ramp",
+    "code": null,
+    "credit": "@isaacdsign",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFF5F2",
+        "name": "Cinnabar 50",
+        "role": null
+      },
+      {
+        "hex": "#FFE9E2",
+        "name": "Cinnabar 100",
+        "role": null
+      },
+      {
+        "hex": "#FFD3C7",
+        "name": "Cinnabar 200",
+        "role": null
+      },
+      {
+        "hex": "#FFB29E",
+        "name": "Cinnabar 300",
+        "role": null
+      },
+      {
+        "hex": "#F97F64",
+        "name": "Cinnabar 400",
+        "role": null
+      },
+      {
+        "hex": "#DD563E",
+        "name": "Cinnabar 500",
+        "role": null
+      },
+      {
+        "hex": "#BA2D1D",
+        "name": "Cinnabar 600",
+        "role": "danger"
+      },
+      {
+        "hex": "#9C1711",
+        "name": "Cinnabar 700",
+        "role": null
+      },
+      {
+        "hex": "#7D070C",
+        "name": "Cinnabar 800",
+        "role": null
+      },
+      {
+        "hex": "#600008",
+        "name": "Cinnabar 900",
+        "role": null
+      },
+      {
+        "hex": "#3F0005",
+        "name": "Cinnabar 950",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "red",
+      "warm",
+      "bold"
+    ],
+    "confidence": "printed",
+    "source": "x.com/isaacdsign/status/2127450445303935467"
+  },
+  {
     "id": "origin-to-void",
     "title": "Origin to Void",
     "code": null,
@@ -14328,6 +15135,468 @@
     ],
     "confidence": "printed",
     "source": "x.com/UltraLinx/status/2127328228058820945"
+  },
+  {
+    "id": "ivory-teal-terracotta",
+    "title": "Ivory Teal Terracotta",
+    "code": null,
+    "credit": "@UxDamini_",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F9F2E9",
+        "name": "Ivory",
+        "role": null
+      },
+      {
+        "hex": "#CFBDF2",
+        "name": "Lavender",
+        "role": null
+      },
+      {
+        "hex": "#016469",
+        "name": "Teal",
+        "role": null
+      },
+      {
+        "hex": "#D26040",
+        "name": "Terracotta",
+        "role": null
+      },
+      {
+        "hex": "#6E7D4F",
+        "name": "Olive",
+        "role": null
+      },
+      {
+        "hex": "#0B1E3C",
+        "name": "Midnight",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "earthy",
+      "muted",
+      "warm",
+      "brand"
+    ],
+    "confidence": "printed",
+    "source": "x.com/UxDamini_/status/2127330890678477252"
+  },
+  {
+    "id": "primary-ivory-ramp",
+    "title": "Primary Ivory Ramp",
+    "code": null,
+    "credit": "@UxDamini_",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FEF9F4",
+        "name": "Ivory 50",
+        "role": null
+      },
+      {
+        "hex": "#F9F4ED",
+        "name": "Ivory 100",
+        "role": null
+      },
+      {
+        "hex": "#F6EEE3",
+        "name": "Ivory 200",
+        "role": null
+      },
+      {
+        "hex": "#F0E5D3",
+        "name": "Ivory 300",
+        "role": null
+      },
+      {
+        "hex": "#EBDBC3",
+        "name": "Ivory 400",
+        "role": null
+      },
+      {
+        "hex": "#E5D0B0",
+        "name": "Ivory 500",
+        "role": null
+      },
+      {
+        "hex": "#DAC199",
+        "name": "Ivory 600",
+        "role": null
+      },
+      {
+        "hex": "#CAAA7C",
+        "name": "Ivory 700",
+        "role": null
+      },
+      {
+        "hex": "#AD8C5F",
+        "name": "Ivory 800",
+        "role": null
+      },
+      {
+        "hex": "#775D3C",
+        "name": "Ivory 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "neutral",
+      "warm",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/UxDamini_/status/2127330890678477252"
+  },
+  {
+    "id": "calm-lavender-ramp",
+    "title": "Calm Lavender Ramp",
+    "code": null,
+    "credit": "@UxDamini_",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F7F5FE",
+        "name": "Lavender 50",
+        "role": null
+      },
+      {
+        "hex": "#F2EDFC",
+        "name": "Lavender 100",
+        "role": null
+      },
+      {
+        "hex": "#E8DFF9",
+        "name": "Lavender 200",
+        "role": null
+      },
+      {
+        "hex": "#D9CBF5",
+        "name": "Lavender 300",
+        "role": null
+      },
+      {
+        "hex": "#C8B6F0",
+        "name": "Lavender 400",
+        "role": null
+      },
+      {
+        "hex": "#B7A2EB",
+        "name": "Lavender 500",
+        "role": null
+      },
+      {
+        "hex": "#9981DD",
+        "name": "Lavender 600",
+        "role": null
+      },
+      {
+        "hex": "#7660C7",
+        "name": "Lavender 700",
+        "role": null
+      },
+      {
+        "hex": "#513FA2",
+        "name": "Lavender 800",
+        "role": null
+      },
+      {
+        "hex": "#302767",
+        "name": "Lavender 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "purple",
+      "pastel",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/UxDamini_/status/2127330890678477252"
+  },
+  {
+    "id": "ocean-teal-ramp",
+    "title": "Ocean Teal Ramp",
+    "code": null,
+    "credit": "@UxDamini_",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EDFBFC",
+        "name": "Teal 50",
+        "role": null
+      },
+      {
+        "hex": "#DBF7F7",
+        "name": "Teal 100",
+        "role": null
+      },
+      {
+        "hex": "#B9EDEE",
+        "name": "Teal 200",
+        "role": null
+      },
+      {
+        "hex": "#90E0E1",
+        "name": "Teal 300",
+        "role": null
+      },
+      {
+        "hex": "#6BD2D2",
+        "name": "Teal 400",
+        "role": null
+      },
+      {
+        "hex": "#0A8082",
+        "name": "Teal 500",
+        "role": null
+      },
+      {
+        "hex": "#026669",
+        "name": "Teal 600",
+        "role": null
+      },
+      {
+        "hex": "#015256",
+        "name": "Teal 700",
+        "role": null
+      },
+      {
+        "hex": "#014144",
+        "name": "Teal 800",
+        "role": null
+      },
+      {
+        "hex": "#002426",
+        "name": "Teal 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "teal",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/UxDamini_/status/2127330890678477252"
+  },
+  {
+    "id": "terracotta-ramp",
+    "title": "Terracotta Ramp",
+    "code": null,
+    "credit": "@UxDamini_",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FEF0EB",
+        "name": "Terracotta 50",
+        "role": null
+      },
+      {
+        "hex": "#FDE6DE",
+        "name": "Terracotta 100",
+        "role": null
+      },
+      {
+        "hex": "#FBD1C2",
+        "name": "Terracotta 200",
+        "role": null
+      },
+      {
+        "hex": "#F7B8A0",
+        "name": "Terracotta 300",
+        "role": null
+      },
+      {
+        "hex": "#E98260",
+        "name": "Terracotta 400",
+        "role": null
+      },
+      {
+        "hex": "#CE5C3C",
+        "name": "Terracotta 500",
+        "role": null
+      },
+      {
+        "hex": "#B64B30",
+        "name": "Terracotta 600",
+        "role": null
+      },
+      {
+        "hex": "#953A27",
+        "name": "Terracotta 700",
+        "role": null
+      },
+      {
+        "hex": "#722D1E",
+        "name": "Terracotta 800",
+        "role": null
+      },
+      {
+        "hex": "#431A11",
+        "name": "Terracotta 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "terracotta",
+      "orange",
+      "warm",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/UxDamini_/status/2127330890678477252"
+  },
+  {
+    "id": "moss-olive-ramp",
+    "title": "Moss Olive Ramp",
+    "code": null,
+    "credit": "@UxDamini_",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F4F7EB",
+        "name": "Olive 50",
+        "role": null
+      },
+      {
+        "hex": "#EEF2DD",
+        "name": "Olive 100",
+        "role": null
+      },
+      {
+        "hex": "#DEE4C0",
+        "name": "Olive 200",
+        "role": null
+      },
+      {
+        "hex": "#C8D2A5",
+        "name": "Olive 300",
+        "role": null
+      },
+      {
+        "hex": "#B0BD88",
+        "name": "Olive 400",
+        "role": null
+      },
+      {
+        "hex": "#778654",
+        "name": "Olive 500",
+        "role": null
+      },
+      {
+        "hex": "#4E5C33",
+        "name": "Olive 600",
+        "role": null
+      },
+      {
+        "hex": "#3A4425",
+        "name": "Olive 700",
+        "role": null
+      },
+      {
+        "hex": "#242E15",
+        "name": "Olive 800",
+        "role": null
+      },
+      {
+        "hex": "#1B2211",
+        "name": "Olive 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "green",
+      "earthy",
+      "muted"
+    ],
+    "confidence": "printed",
+    "source": "x.com/UxDamini_/status/2127330890678477252"
+  },
+  {
+    "id": "midnight-ramp",
+    "title": "Midnight Ramp",
+    "code": null,
+    "credit": "@UxDamini_",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EEF2FD",
+        "name": "Midnight 50",
+        "role": null
+      },
+      {
+        "hex": "#DEE8FB",
+        "name": "Midnight 100",
+        "role": null
+      },
+      {
+        "hex": "#C2D3F7",
+        "name": "Midnight 200",
+        "role": null
+      },
+      {
+        "hex": "#9DB9F2",
+        "name": "Midnight 300",
+        "role": null
+      },
+      {
+        "hex": "#80A4EC",
+        "name": "Midnight 400",
+        "role": null
+      },
+      {
+        "hex": "#4879DC",
+        "name": "Midnight 500",
+        "role": null
+      },
+      {
+        "hex": "#3761BD",
+        "name": "Midnight 600",
+        "role": null
+      },
+      {
+        "hex": "#274B9A",
+        "name": "Midnight 700",
+        "role": null
+      },
+      {
+        "hex": "#19356E",
+        "name": "Midnight 800",
+        "role": null
+      },
+      {
+        "hex": "#081A37",
+        "name": "Midnight 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "blue",
+      "navy",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/UxDamini_/status/2127330890678477252"
   },
   {
     "id": "clean-product-system",
@@ -15082,5 +16351,438 @@
     ],
     "confidence": "printed",
     "source": "x.com/volkanakielle/status/2127090722142892328"
+  },
+  {
+    "id": "stone-sage-clay",
+    "title": "Stone Sage Clay",
+    "code": null,
+    "credit": "@zahragr8r",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F0E9DB",
+        "name": "Stone",
+        "role": "background"
+      },
+      {
+        "hex": "#BEC6D0",
+        "name": "Mist",
+        "role": "muted"
+      },
+      {
+        "hex": "#EEB85E",
+        "name": "Amber",
+        "role": "warning"
+      },
+      {
+        "hex": "#FFA98F",
+        "name": "Peach",
+        "role": "accent"
+      },
+      {
+        "hex": "#6A8466",
+        "name": "Sage",
+        "role": "success"
+      },
+      {
+        "hex": "#D26159",
+        "name": "Clay",
+        "role": "danger"
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "muted",
+      "warm",
+      "earthy",
+      "minimal",
+      "brand"
+    ],
+    "confidence": "printed",
+    "source": "x.com/zahragr8r/status/2127414342136242262"
+  },
+  {
+    "id": "canvas-stone-ramp",
+    "title": "Canvas Stone Ramp",
+    "code": null,
+    "credit": "@zahragr8r",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FCFCFC",
+        "name": "Stone 100",
+        "role": null
+      },
+      {
+        "hex": "#FBF9F6",
+        "name": "Stone 200",
+        "role": null
+      },
+      {
+        "hex": "#F7F4ED",
+        "name": "Stone 300",
+        "role": null
+      },
+      {
+        "hex": "#F4F0E6",
+        "name": "Stone 400",
+        "role": null
+      },
+      {
+        "hex": "#F0E9DB",
+        "name": "Stone 500",
+        "role": "background"
+      },
+      {
+        "hex": "#C4C1BA",
+        "name": "Stone 600",
+        "role": null
+      },
+      {
+        "hex": "#93918B",
+        "name": "Stone 700",
+        "role": null
+      },
+      {
+        "hex": "#62605D",
+        "name": "Stone 800",
+        "role": null
+      },
+      {
+        "hex": "#4A4846",
+        "name": "Stone 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "neutral",
+      "warm",
+      "minimal"
+    ],
+    "confidence": "printed",
+    "source": "x.com/zahragr8r/status/2127414342136242262"
+  },
+  {
+    "id": "muted-mist-ramp",
+    "title": "Muted Mist Ramp",
+    "code": null,
+    "credit": "@zahragr8r",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F8F8F9",
+        "name": "Mist 100",
+        "role": null
+      },
+      {
+        "hex": "#EEF0F2",
+        "name": "Mist 200",
+        "role": null
+      },
+      {
+        "hex": "#E0E4E8",
+        "name": "Mist 300",
+        "role": null
+      },
+      {
+        "hex": "#D0D6DD",
+        "name": "Mist 400",
+        "role": null
+      },
+      {
+        "hex": "#BEC6D0",
+        "name": "Mist 500",
+        "role": "muted"
+      },
+      {
+        "hex": "#969DA6",
+        "name": "Mist 600",
+        "role": null
+      },
+      {
+        "hex": "#70767D",
+        "name": "Mist 700",
+        "role": null
+      },
+      {
+        "hex": "#4B5157",
+        "name": "Mist 800",
+        "role": null
+      },
+      {
+        "hex": "#2A2E33",
+        "name": "Mist 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "neutral",
+      "cool",
+      "blue"
+    ],
+    "confidence": "printed",
+    "source": "x.com/zahragr8r/status/2127414342136242262"
+  },
+  {
+    "id": "warning-amber-ramp",
+    "title": "Warning Amber Ramp",
+    "code": null,
+    "credit": "@zahragr8r",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FBF8F3",
+        "name": "Amber 100",
+        "role": null
+      },
+      {
+        "hex": "#F9EDDB",
+        "name": "Amber 200",
+        "role": null
+      },
+      {
+        "hex": "#F7DFBA",
+        "name": "Amber 300",
+        "role": null
+      },
+      {
+        "hex": "#F3CD92",
+        "name": "Amber 400",
+        "role": null
+      },
+      {
+        "hex": "#EEB85E",
+        "name": "Amber 500",
+        "role": "warning"
+      },
+      {
+        "hex": "#C0913F",
+        "name": "Amber 600",
+        "role": null
+      },
+      {
+        "hex": "#946B21",
+        "name": "Amber 700",
+        "role": null
+      },
+      {
+        "hex": "#6A4800",
+        "name": "Amber 800",
+        "role": null
+      },
+      {
+        "hex": "#432700",
+        "name": "Amber 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "warm",
+      "yellow",
+      "orange"
+    ],
+    "confidence": "printed",
+    "source": "x.com/zahragr8r/status/2127414342136242262"
+  },
+  {
+    "id": "accent-peach-ramp",
+    "title": "Accent Peach Ramp",
+    "code": null,
+    "credit": "@zahragr8r",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FCF7F5",
+        "name": "Peach 100",
+        "role": null
+      },
+      {
+        "hex": "#FEEAE4",
+        "name": "Peach 200",
+        "role": null
+      },
+      {
+        "hex": "#FFD8CC",
+        "name": "Peach 300",
+        "role": null
+      },
+      {
+        "hex": "#FFC2B0",
+        "name": "Peach 400",
+        "role": null
+      },
+      {
+        "hex": "#FFA98F",
+        "name": "Peach 500",
+        "role": "accent"
+      },
+      {
+        "hex": "#CF846D",
+        "name": "Peach 600",
+        "role": null
+      },
+      {
+        "hex": "#A0604D",
+        "name": "Peach 700",
+        "role": null
+      },
+      {
+        "hex": "#743E2E",
+        "name": "Peach 800",
+        "role": null
+      },
+      {
+        "hex": "#4B1F12",
+        "name": "Peach 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "warm",
+      "orange",
+      "pink"
+    ],
+    "confidence": "printed",
+    "source": "x.com/zahragr8r/status/2127414342136242262"
+  },
+  {
+    "id": "success-sage-ramp",
+    "title": "Success Sage Ramp",
+    "code": null,
+    "credit": "@zahragr8r",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F2F4F2",
+        "name": "Sage 100",
+        "role": null
+      },
+      {
+        "hex": "#DAE0D9",
+        "name": "Sage 200",
+        "role": null
+      },
+      {
+        "hex": "#B9C6B7",
+        "name": "Sage 300",
+        "role": null
+      },
+      {
+        "hex": "#94A791",
+        "name": "Sage 400",
+        "role": null
+      },
+      {
+        "hex": "#6A8466",
+        "name": "Sage 500",
+        "role": "success"
+      },
+      {
+        "hex": "#576E54",
+        "name": "Sage 600",
+        "role": null
+      },
+      {
+        "hex": "#455A42",
+        "name": "Sage 700",
+        "role": null
+      },
+      {
+        "hex": "#344532",
+        "name": "Sage 800",
+        "role": null
+      },
+      {
+        "hex": "#243222",
+        "name": "Sage 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "green",
+      "muted",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/zahragr8r/status/2127414342136242262"
+  },
+  {
+    "id": "danger-clay-ramp",
+    "title": "Danger Clay Ramp",
+    "code": null,
+    "credit": "@zahragr8r",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FAF2F1",
+        "name": "Clay 100",
+        "role": null
+      },
+      {
+        "hex": "#F6DAD7",
+        "name": "Clay 200",
+        "role": null
+      },
+      {
+        "hex": "#EFB9B2",
+        "name": "Clay 300",
+        "role": null
+      },
+      {
+        "hex": "#E39188",
+        "name": "Clay 400",
+        "role": null
+      },
+      {
+        "hex": "#D26159",
+        "name": "Clay 500",
+        "role": "danger"
+      },
+      {
+        "hex": "#B14D46",
+        "name": "Clay 600",
+        "role": null
+      },
+      {
+        "hex": "#903934",
+        "name": "Clay 700",
+        "role": null
+      },
+      {
+        "hex": "#712623",
+        "name": "Clay 800",
+        "role": null
+      },
+      {
+        "hex": "#531412",
+        "name": "Clay 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "monochrome",
+      "red",
+      "warm",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/zahragr8r/status/2127414342136242262"
   }
 ]
