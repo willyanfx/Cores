@@ -62,12 +62,25 @@ const clip = `logo-clip-${Math.random().toString(36).slice(2, 8)}`;
     logo.addEventListener('pointerenter', () => (paused = true));
     logo.addEventListener('pointerleave', () => (paused = false));
     logo.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('a')) return;
+      if ((e.target as HTMLElement).closest('a') || pinned) return;
       show();
     });
 
+    // Another script can pin the mark to one set of fills (`logo:pin` with
+    // { title, url, fills }) and release it again (detail null).
+    let pinned = false;
+    logo.addEventListener('logo:pin', (e) => {
+      const detail = (e as CustomEvent<{ title: string; url?: string; fills: string[] } | null>).detail;
+      pinned = !!detail;
+      if (!detail) return show();
+      shapes.forEach((shape, i) => (shape.style.fill = detail.fills[i]));
+      link.textContent = detail.title;
+      if (detail.url) link.href = detail.url;
+      else link.removeAttribute('href');
+    });
+
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(() => !paused && !document.hidden && show(), HOLD);
+      setInterval(() => !paused && !pinned && !document.hidden && show(), HOLD);
     }
   }
 </script>

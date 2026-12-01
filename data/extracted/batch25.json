@@ -1,0 +1,448 @@
+[
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 0,
+  "title": "Astronomical Dawn",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#0B1026",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#1B2350",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3A3F7A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6E5A93",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0B1026",
+    "#1B2350",
+    "#3A3F7A",
+    "#6E5A93"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "purple",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 1,
+  "title": "Blue Hour",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#1E2A5A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3E5A9A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8FA6CF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D7C3D3",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#1E2A5A",
+    "#3E5A9A",
+    "#8FA6CF",
+    "#D7C3D3"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 2,
+  "title": "First Light",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#4B5E9C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A58CB8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F2A7A0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFD3A5",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#4B5E9C",
+    "#A58CB8",
+    "#F2A7A0",
+    "#FFD3A5"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "pastel",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 3,
+  "title": "Morning Haze",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#8FB8E0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#BFD6EC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E8EEF3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F7EFE2",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#8FB8E0",
+    "#BFD6EC",
+    "#E8EEF3",
+    "#F7EFE2"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "pastel",
+   "minimal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 4,
+  "title": "High Noon",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#2D7FD3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#5FA4E8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A9CFF3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E9F4FD",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#2D7FD3",
+    "#5FA4E8",
+    "#A9CFF3",
+    "#E9F4FD"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 5,
+  "title": "Afternoon Gold",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#6FA3D8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B9C9D9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#EBD7B1",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F6C58A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#6FA3D8",
+    "#B9C9D9",
+    "#EBD7B1",
+    "#F6C58A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 6,
+  "title": "Golden Hour Sky",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#F2C14E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F29A4A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E8644C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A63D55",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F2C14E",
+    "#F29A4A",
+    "#E8644C",
+    "#A63D55"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "warm",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 7,
+  "title": "Sunset Fire",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#2B1B4A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8A2F5E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E8554A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFB45E",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#2B1B4A",
+    "#8A2F5E",
+    "#E8554A",
+    "#FFB45E"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "warm",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 8,
+  "title": "Dusk Violet",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#141B3D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3D2C6B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8C4F8E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E58A86",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#141B3D",
+    "#3D2C6B",
+    "#8C4F8E",
+    "#E58A86"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "purple"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127653673090359747",
+  "index": 9,
+  "title": "Midnight",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#04060F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0A1024",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#14213F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#22355E",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#04060F",
+    "#0A1024",
+    "#14213F",
+    "#22355E"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "dark",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

@@ -1,0 +1,435 @@
+[
+ {
+  "source": "x.com/zahragr8r/status/2127414342136242262",
+  "index": 0,
+  "title": "Stone Sage Clay",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#F0E9DB",
+    "name": "Stone",
+    "role": "background"
+   },
+   {
+    "hex": "#BEC6D0",
+    "name": "Mist",
+    "role": "muted"
+   },
+   {
+    "hex": "#EEB85E",
+    "name": "Amber",
+    "role": "warning"
+   },
+   {
+    "hex": "#FFA98F",
+    "name": "Peach",
+    "role": "accent"
+   },
+   {
+    "hex": "#6A8466",
+    "name": "Sage",
+    "role": "success"
+   },
+   {
+    "hex": "#D26159",
+    "name": "Clay",
+    "role": "danger"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "muted",
+   "warm",
+   "earthy",
+   "minimal",
+   "brand"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127414342136242262",
+  "index": 1,
+  "title": "Canvas Stone Ramp",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#FCFCFC",
+    "name": "Stone 100",
+    "role": null
+   },
+   {
+    "hex": "#FBF9F6",
+    "name": "Stone 200",
+    "role": null
+   },
+   {
+    "hex": "#F7F4ED",
+    "name": "Stone 300",
+    "role": null
+   },
+   {
+    "hex": "#F4F0E6",
+    "name": "Stone 400",
+    "role": null
+   },
+   {
+    "hex": "#F0E9DB",
+    "name": "Stone 500",
+    "role": "background"
+   },
+   {
+    "hex": "#C4C1BA",
+    "name": "Stone 600",
+    "role": null
+   },
+   {
+    "hex": "#93918B",
+    "name": "Stone 700",
+    "role": null
+   },
+   {
+    "hex": "#62605D",
+    "name": "Stone 800",
+    "role": null
+   },
+   {
+    "hex": "#4A4846",
+    "name": "Stone 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "monochrome",
+   "neutral",
+   "warm",
+   "minimal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127414342136242262",
+  "index": 2,
+  "title": "Muted Mist Ramp",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#F8F8F9",
+    "name": "Mist 100",
+    "role": null
+   },
+   {
+    "hex": "#EEF0F2",
+    "name": "Mist 200",
+    "role": null
+   },
+   {
+    "hex": "#E0E4E8",
+    "name": "Mist 300",
+    "role": null
+   },
+   {
+    "hex": "#D0D6DD",
+    "name": "Mist 400",
+    "role": null
+   },
+   {
+    "hex": "#BEC6D0",
+    "name": "Mist 500",
+    "role": "muted"
+   },
+   {
+    "hex": "#969DA6",
+    "name": "Mist 600",
+    "role": null
+   },
+   {
+    "hex": "#70767D",
+    "name": "Mist 700",
+    "role": null
+   },
+   {
+    "hex": "#4B5157",
+    "name": "Mist 800",
+    "role": null
+   },
+   {
+    "hex": "#2A2E33",
+    "name": "Mist 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "monochrome",
+   "neutral",
+   "cool",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127414342136242262",
+  "index": 3,
+  "title": "Warning Amber Ramp",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#FBF8F3",
+    "name": "Amber 100",
+    "role": null
+   },
+   {
+    "hex": "#F9EDDB",
+    "name": "Amber 200",
+    "role": null
+   },
+   {
+    "hex": "#F7DFBA",
+    "name": "Amber 300",
+    "role": null
+   },
+   {
+    "hex": "#F3CD92",
+    "name": "Amber 400",
+    "role": null
+   },
+   {
+    "hex": "#EEB85E",
+    "name": "Amber 500",
+    "role": "warning"
+   },
+   {
+    "hex": "#C0913F",
+    "name": "Amber 600",
+    "role": null
+   },
+   {
+    "hex": "#946B21",
+    "name": "Amber 700",
+    "role": null
+   },
+   {
+    "hex": "#6A4800",
+    "name": "Amber 800",
+    "role": null
+   },
+   {
+    "hex": "#432700",
+    "name": "Amber 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "monochrome",
+   "warm",
+   "yellow",
+   "orange"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127414342136242262",
+  "index": 4,
+  "title": "Accent Peach Ramp",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#FCF7F5",
+    "name": "Peach 100",
+    "role": null
+   },
+   {
+    "hex": "#FEEAE4",
+    "name": "Peach 200",
+    "role": null
+   },
+   {
+    "hex": "#FFD8CC",
+    "name": "Peach 300",
+    "role": null
+   },
+   {
+    "hex": "#FFC2B0",
+    "name": "Peach 400",
+    "role": null
+   },
+   {
+    "hex": "#FFA98F",
+    "name": "Peach 500",
+    "role": "accent"
+   },
+   {
+    "hex": "#CF846D",
+    "name": "Peach 600",
+    "role": null
+   },
+   {
+    "hex": "#A0604D",
+    "name": "Peach 700",
+    "role": null
+   },
+   {
+    "hex": "#743E2E",
+    "name": "Peach 800",
+    "role": null
+   },
+   {
+    "hex": "#4B1F12",
+    "name": "Peach 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "monochrome",
+   "warm",
+   "orange",
+   "pink"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127414342136242262",
+  "index": 5,
+  "title": "Success Sage Ramp",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#F2F4F2",
+    "name": "Sage 100",
+    "role": null
+   },
+   {
+    "hex": "#DAE0D9",
+    "name": "Sage 200",
+    "role": null
+   },
+   {
+    "hex": "#B9C6B7",
+    "name": "Sage 300",
+    "role": null
+   },
+   {
+    "hex": "#94A791",
+    "name": "Sage 400",
+    "role": null
+   },
+   {
+    "hex": "#6A8466",
+    "name": "Sage 500",
+    "role": "success"
+   },
+   {
+    "hex": "#576E54",
+    "name": "Sage 600",
+    "role": null
+   },
+   {
+    "hex": "#455A42",
+    "name": "Sage 700",
+    "role": null
+   },
+   {
+    "hex": "#344532",
+    "name": "Sage 800",
+    "role": null
+   },
+   {
+    "hex": "#243222",
+    "name": "Sage 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "monochrome",
+   "green",
+   "muted",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127414342136242262",
+  "index": 6,
+  "title": "Danger Clay Ramp",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#FAF2F1",
+    "name": "Clay 100",
+    "role": null
+   },
+   {
+    "hex": "#F6DAD7",
+    "name": "Clay 200",
+    "role": null
+   },
+   {
+    "hex": "#EFB9B2",
+    "name": "Clay 300",
+    "role": null
+   },
+   {
+    "hex": "#E39188",
+    "name": "Clay 400",
+    "role": null
+   },
+   {
+    "hex": "#D26159",
+    "name": "Clay 500",
+    "role": "danger"
+   },
+   {
+    "hex": "#B14D46",
+    "name": "Clay 600",
+    "role": null
+   },
+   {
+    "hex": "#903934",
+    "name": "Clay 700",
+    "role": null
+   },
+   {
+    "hex": "#712623",
+    "name": "Clay 800",
+    "role": null
+   },
+   {
+    "hex": "#531412",
+    "name": "Clay 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "monochrome",
+   "red",
+   "warm",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

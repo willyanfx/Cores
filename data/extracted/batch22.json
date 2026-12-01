@@ -1,0 +1,520 @@
+[
+ {
+  "source": "x.com/jawadjalal/status/2127464861483376732",
+  "index": 0,
+  "title": "Mind the Gap",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#E9E3D8",
+    "name": "Dawn",
+    "role": null
+   },
+   {
+    "hex": "#C8C0AE",
+    "name": "Tile",
+    "role": null
+   },
+   {
+    "hex": "#E8A33D",
+    "name": "Signal",
+    "role": null
+   },
+   {
+    "hex": "#8A8578",
+    "name": "Carriage",
+    "role": null
+   },
+   {
+    "hex": "#D5202F",
+    "name": "Roundel",
+    "role": null
+   },
+   {
+    "hex": "#6B4A3A",
+    "name": "Oxide",
+    "role": null
+   },
+   {
+    "hex": "#3E3D3B",
+    "name": "Platform",
+    "role": null
+   },
+   {
+    "hex": "#22211F",
+    "name": "Tunnel",
+    "role": null
+   },
+   {
+    "hex": "#141312",
+    "name": "Soot",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "london",
+   "transit",
+   "neutral",
+   "brand"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127464861483376732",
+  "index": 1,
+  "title": "Dawn Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F7F3ED",
+    "name": "Dawn 50",
+    "role": null
+   },
+   {
+    "hex": "#E9E3D8",
+    "name": "Dawn 100",
+    "role": null
+   },
+   {
+    "hex": "#D4CEC4",
+    "name": "Dawn 200",
+    "role": null
+   },
+   {
+    "hex": "#BBB6AC",
+    "name": "Dawn 300",
+    "role": null
+   },
+   {
+    "hex": "#A19C92",
+    "name": "Dawn 400",
+    "role": null
+   },
+   {
+    "hex": "#868179",
+    "name": "Dawn 500",
+    "role": null
+   },
+   {
+    "hex": "#6C6860",
+    "name": "Dawn 600",
+    "role": null
+   },
+   {
+    "hex": "#534F48",
+    "name": "Dawn 700",
+    "role": null
+   },
+   {
+    "hex": "#3B3832",
+    "name": "Dawn 800",
+    "role": null
+   },
+   {
+    "hex": "#25221D",
+    "name": "Dawn 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127464861483376732",
+  "index": 2,
+  "title": "Tile Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#FAF8F3",
+    "name": "Tile 50",
+    "role": null
+   },
+   {
+    "hex": "#F0ECE3",
+    "name": "Tile 100",
+    "role": null
+   },
+   {
+    "hex": "#DFD8CA",
+    "name": "Tile 200",
+    "role": null
+   },
+   {
+    "hex": "#C8C0AE",
+    "name": "Tile 300",
+    "role": null
+   },
+   {
+    "hex": "#ACA494",
+    "name": "Tile 400",
+    "role": null
+   },
+   {
+    "hex": "#8F8879",
+    "name": "Tile 500",
+    "role": null
+   },
+   {
+    "hex": "#736D5F",
+    "name": "Tile 600",
+    "role": null
+   },
+   {
+    "hex": "#585347",
+    "name": "Tile 700",
+    "role": null
+   },
+   {
+    "hex": "#3F3A30",
+    "name": "Tile 800",
+    "role": null
+   },
+   {
+    "hex": "#27231B",
+    "name": "Tile 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127464861483376732",
+  "index": 3,
+  "title": "Signal Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#FFF3DD",
+    "name": "Signal 50",
+    "role": null
+   },
+   {
+    "hex": "#FFE1AD",
+    "name": "Signal 100",
+    "role": null
+   },
+   {
+    "hex": "#F8C574",
+    "name": "Signal 200",
+    "role": null
+   },
+   {
+    "hex": "#E8A33D",
+    "name": "Signal 300",
+    "role": null
+   },
+   {
+    "hex": "#CF882A",
+    "name": "Signal 400",
+    "role": null
+   },
+   {
+    "hex": "#B36C19",
+    "name": "Signal 500",
+    "role": null
+   },
+   {
+    "hex": "#965309",
+    "name": "Signal 600",
+    "role": null
+   },
+   {
+    "hex": "#793B00",
+    "name": "Signal 700",
+    "role": null
+   },
+   {
+    "hex": "#5B2600",
+    "name": "Signal 800",
+    "role": null
+   },
+   {
+    "hex": "#3D1300",
+    "name": "Signal 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127464861483376732",
+  "index": 4,
+  "title": "Carriage Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F8F7F3",
+    "name": "Carriage 50",
+    "role": null
+   },
+   {
+    "hex": "#ECEAE4",
+    "name": "Carriage 100",
+    "role": null
+   },
+   {
+    "hex": "#D7D4CD",
+    "name": "Carriage 200",
+    "role": null
+   },
+   {
+    "hex": "#BFBBB0",
+    "name": "Carriage 300",
+    "role": null
+   },
+   {
+    "hex": "#A5A094",
+    "name": "Carriage 400",
+    "role": null
+   },
+   {
+    "hex": "#8A8578",
+    "name": "Carriage 500",
+    "role": null
+   },
+   {
+    "hex": "#6F6B5F",
+    "name": "Carriage 600",
+    "role": null
+   },
+   {
+    "hex": "#555147",
+    "name": "Carriage 700",
+    "role": null
+   },
+   {
+    "hex": "#3C3931",
+    "name": "Carriage 800",
+    "role": null
+   },
+   {
+    "hex": "#25231C",
+    "name": "Carriage 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127464861483376732",
+  "index": 5,
+  "title": "Roundel Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#FFF6F5",
+    "name": "Roundel 50",
+    "role": null
+   },
+   {
+    "hex": "#FFE7E3",
+    "name": "Roundel 100",
+    "role": null
+   },
+   {
+    "hex": "#FFCBC3",
+    "name": "Roundel 200",
+    "role": null
+   },
+   {
+    "hex": "#FFA69B",
+    "name": "Roundel 300",
+    "role": null
+   },
+   {
+    "hex": "#FF796F",
+    "name": "Roundel 400",
+    "role": null
+   },
+   {
+    "hex": "#EF4D4B",
+    "name": "Roundel 500",
+    "role": null
+   },
+   {
+    "hex": "#D5202F",
+    "name": "Roundel 600",
+    "role": null
+   },
+   {
+    "hex": "#A80020",
+    "name": "Roundel 700",
+    "role": null
+   },
+   {
+    "hex": "#790017",
+    "name": "Roundel 800",
+    "role": null
+   },
+   {
+    "hex": "#4C000C",
+    "name": "Roundel 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127464861483376732",
+  "index": 6,
+  "title": "Oxide Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#FDF5F0",
+    "name": "Oxide 50",
+    "role": null
+   },
+   {
+    "hex": "#F3E7E1",
+    "name": "Oxide 100",
+    "role": null
+   },
+   {
+    "hex": "#E2D1C8",
+    "name": "Oxide 200",
+    "role": null
+   },
+   {
+    "hex": "#CDB6AA",
+    "name": "Oxide 300",
+    "role": null
+   },
+   {
+    "hex": "#B69B8C",
+    "name": "Oxide 400",
+    "role": null
+   },
+   {
+    "hex": "#9D7F6F",
+    "name": "Oxide 500",
+    "role": null
+   },
+   {
+    "hex": "#846453",
+    "name": "Oxide 600",
+    "role": null
+   },
+   {
+    "hex": "#6B4A3A",
+    "name": "Oxide 700",
+    "role": null
+   },
+   {
+    "hex": "#4E3326",
+    "name": "Oxide 800",
+    "role": null
+   },
+   {
+    "hex": "#321E15",
+    "name": "Oxide 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127464861483376732",
+  "index": 7,
+  "title": "Platform Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F7F7F7",
+    "name": "Platform 50",
+    "role": null
+   },
+   {
+    "hex": "#EBEAEA",
+    "name": "Platform 100",
+    "role": null
+   },
+   {
+    "hex": "#D6D6D5",
+    "name": "Platform 200",
+    "role": null
+   },
+   {
+    "hex": "#BDBCBB",
+    "name": "Platform 300",
+    "role": null
+   },
+   {
+    "hex": "#A3A2A1",
+    "name": "Platform 400",
+    "role": null
+   },
+   {
+    "hex": "#888786",
+    "name": "Platform 500",
+    "role": null
+   },
+   {
+    "hex": "#6F6E6C",
+    "name": "Platform 600",
+    "role": null
+   },
+   {
+    "hex": "#565553",
+    "name": "Platform 700",
+    "role": null
+   },
+   {
+    "hex": "#3E3D3B",
+    "name": "Platform 800",
+    "role": null
+   },
+   {
+    "hex": "#252523",
+    "name": "Platform 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

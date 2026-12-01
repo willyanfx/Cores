@@ -5,6 +5,7 @@ import BrandSlide from '../components/BrandSlide.astro';
 import { BANNER_GROW, BANNER_RAMP, bannerT, brandTokens, brandVars, logoContrast } from '../lib/brand';
 import { SHAPE, SIZE } from '../lib/logo';
 import { getPalettes, href } from '../lib/palettes';
+import { GOOGLE_FONTS, PAIRINGS } from '../lib/fonts';
 
 const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 
@@ -105,27 +106,6 @@ const arches = Array.from({ length: 9 }, (_, i) => {
 
 const TOTAL = 9;
 
-// Type pairings: a display face for headlines and the wordmark, a body face for everything else.
-const PAIRINGS = [
-  { name: 'Schibsted Grotesk', heading: 'Schibsted Grotesk', body: 'Schibsted Grotesk', weight: 500, track: -0.035 },
-  { name: 'Fraunces + DM Sans', heading: 'Fraunces', body: 'DM Sans', weight: 500, track: -0.02 },
-  { name: 'Instrument Serif + DM Sans', heading: 'Instrument Serif', body: 'DM Sans', weight: 400, track: -0.01 },
-  { name: 'Unbounded + Onest', heading: 'Unbounded', body: 'Onest', weight: 600, track: -0.04 },
-  { name: 'Space Grotesk + Inter', heading: 'Space Grotesk', body: 'Inter', weight: 600, track: -0.03 },
-  { name: 'Playfair Display + Source Sans 3', heading: 'Playfair Display', body: 'Source Sans 3', weight: 600, track: -0.015 },
-  { name: 'Syne + Manrope', heading: 'Syne', body: 'Manrope', weight: 700, track: -0.03 },
-  { name: 'Bricolage Grotesque + Figtree', heading: 'Bricolage Grotesque', body: 'Figtree', weight: 700, track: -0.035 },
-  { name: 'DM Sans', heading: 'DM Sans', body: 'DM Sans', weight: 600, track: -0.03 },
-];
-// Suggestions for the family fields; any Google Fonts family name works.
-const GOOGLE_FONTS = [
-  ...new Set([
-    ...PAIRINGS.flatMap((p) => [p.heading, p.body]),
-    'Archivo', 'Barlow', 'Bebas Neue', 'Cormorant Garamond', 'DM Serif Display', 'Epilogue', 'Geist', 'IBM Plex Sans',
-    'IBM Plex Serif', 'Instrument Sans', 'Inter Tight', 'Libre Caslon Text', 'Lora', 'Montserrat', 'Newsreader',
-    'Outfit', 'Plus Jakarta Sans', 'Poppins', 'Public Sans', 'Rubik', 'Sora', 'Space Mono', 'Urbanist', 'Work Sans',
-  ]),
-].sort();
 const type0 = PAIRINGS[0];
 const typeVars = `--display:'${type0.heading}', ui-serif, serif;--body:'${type0.body}', ui-sans-serif, system-ui, sans-serif;--display-weight:${type0.weight};--track:${type0.track}em;--radius:4px`;
 
@@ -657,12 +637,12 @@ const tileText = (k: number) => {
 <script>
   import { brandRoles, brandTokens, brandVars, logoContrast } from '../lib/brand';
   import { slugify } from '../lib/color';
+  import { readArt, type Art } from '../lib/art';
+  import { cssFamily, loadGoogle, loaded, type Pairing } from '../lib/fonts';
 
   type Color = { hex: string; name: string | null };
   type Palette = { id: string; title: string; url: string; colors: Color[] };
   type Slot = 'sym' | 'lock';
-  type Art = { src: string; mask: string; ratio: number };
-  type Pairing = { name: string; heading: string; body: string; weight: number; track: number };
   type FontRole = 'heading' | 'body';
   type FontChoice = { source: 'google' | 'file'; family: string; label?: string; data?: string };
   type TypeState = Record<FontRole, FontChoice> & { weight: number; track: number; radius: number };
@@ -831,77 +811,8 @@ const tileText = (k: number) => {
     store.set('tagline', tagInput.value);
   });
 
-  // Symbol and logo artwork, kept in its original colors and also used as a one-color mask.
-  // An opaque image has its background knocked out first, so both versions sit on any ground.
-  const load = (src: string) =>
-    new Promise<HTMLImageElement>((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = src;
-    });
-
-  async function readArt(file: File): Promise<Art> {
-    if (file.type === 'image/svg+xml' || file.name.endsWith('.svg')) {
-      const text = await file.text();
-      const src = `data:image/svg+xml,${encodeURIComponent(text)}`;
-      const img = await load(src);
-      let ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0;
-      if (!ratio) {
-        const box = text.match(/viewBox=["']\s*[\d.-]+[\s,]+[\d.-]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
-        ratio = box ? +box[1] / +box[2] : 1;
-      }
-      return { src, mask: src, ratio };
-    }
-
-    const url = URL.createObjectURL(file);
-    const img = await load(url).finally(() => URL.revokeObjectURL(url));
-    const scale = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
-    const w = Math.round(img.naturalWidth * scale);
-    const h = Math.round(img.naturalHeight * scale);
-    const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
-    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-    ctx.drawImage(img, 0, 0, w, h);
-    const px = ctx.getImageData(0, 0, w, h);
-    const d = px.data;
-    const lum = (i: number) => (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
-
-    let opaque = true;
-    for (let i = 3; i < d.length; i += 28) {
-      if (d[i] < 250) {
-        opaque = false;
-        break;
-      }
-    }
-
-    if (opaque) {
-      // Background is whatever the corners agree on; distance from it becomes alpha.
-      const corners = [0, (w - 1) * 4, (h - 1) * w * 4, (h * w - 1) * 4];
-      const bg = corners.reduce((s, i) => s + lum(i), 0) / 4;
-      for (let i = 0; i < d.length; i += 4) {
-        d[i + 3] = Math.min(255, Math.max(0, (Math.abs(lum(i) - bg) - 0.08) * 1.6 * 255));
-      }
-    }
-
-    // Trim empty margins so the artwork sits on its own bounds.
-    let [x0, y0, x1, y1] = [w, h, -1, -1];
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++)
-        if (d[(y * w + x) * 4 + 3] > 10) {
-          if (x < x0) x0 = x;
-          if (x > x1) x1 = x;
-          if (y < y0) y0 = y;
-          if (y > y1) y1 = y;
-        }
-    if (x1 < 0) [x0, y0, x1, y1] = [0, 0, w - 1, h - 1];
-    const cw = x1 - x0 + 1;
-    const ch = y1 - y0 + 1;
-    const out = Object.assign(document.createElement('canvas'), { width: cw, height: ch });
-    out.getContext('2d')!.putImageData(px, -x0, -y0);
-    const src = out.toDataURL('image/png');
-    return { src, mask: src, ratio: cw / ch };
-  }
-
+  // Symbol and logo artwork, kept in its original colors and also used as a one-color mask
+  // (readArt in src/lib/art.ts knocks out an opaque background first).
   const toneGroup = studio.querySelector<HTMLElement>('[data-tone-group]')!;
   function setArt(slot: Slot, art: Art | null) {
     const s = studio.style;
@@ -1002,33 +913,8 @@ const tileText = (k: number) => {
   let type: TypeState = fromPairing(pairings[0]);
   // Font loads finish out of order; only the latest request may change the type.
   let typeRequest = 0;
-  const cssFamily = (family: string) => `"${family.replace(/["\\]/g, '\\$&')}"`;
-
-  // Google serves a family only for weights it has, so ask for the widest range first and narrow down.
-  const loaded = new Set(['Schibsted Grotesk', 'Fraunces', 'DM Sans', 'Instrument Serif']);
-  const AXES = ['wght@100..900', 'wght@200..900', 'wght@300..900', 'wght@400..900', 'wght@200..800', 'wght@300..800',
-    'wght@400..800', 'wght@300..700', 'wght@400..700', 'wght@400;700', ''];
-  const sheet = (href: string) =>
-    new Promise<boolean>((resolve) => {
-      const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
-      link.onload = () => resolve(true);
-      link.onerror = () => {
-        link.remove();
-        resolve(false);
-      };
-      document.head.append(link);
-    });
-  async function loadGoogle(family: string) {
-    if (loaded.has(family)) return true;
-    const name = encodeURIComponent(family).replace(/%20/g, '+');
-    for (const axis of AXES) {
-      if (await sheet(`https://fonts.googleapis.com/css2?family=${name}${axis ? `:${axis}` : ''}&display=swap`)) {
-        loaded.add(family);
-        return true;
-      }
-    }
-    return false;
-  }
+  // Faces the page's own stylesheet link already loads.
+  ['Schibsted Grotesk', 'Fraunces', 'DM Sans', 'Instrument Serif'].forEach((f) => loaded.add(f));
 
   async function loadFile(choice: FontChoice) {
     if (!choice.data || loaded.has(choice.family)) return;

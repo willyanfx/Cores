@@ -1,0 +1,1434 @@
+---
+import type { ScaleCard } from '../lib/scales';
+import { MOTIONS, curvePath } from '../lib/motion';
+
+interface Props {
+  cards: ScaleCard[];
+  title: string;
+}
+
+const { cards, title } = Astro.props;
+const STYLES = [
+  ['gradient', 'Gradient'],
+  ['spec', 'Spec sheet'],
+  ['type', 'Type'],
+  ['soft', 'Soft'],
+] as const;
+const GLYPHS = ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz', '0123456789 &@#%?!'];
+---
+
+<script is:inline>
+  try {
+    const s = localStorage.getItem('cores-scale-style');
+    document.documentElement.dataset.scaleStyle = ['gradient', 'spec', 'type', 'soft'].includes(s) ? s : 'gradient';
+  } catch {
+    document.documentElement.dataset.scaleStyle = 'gradient';
+  }
+</script>
+
+<div class="wrap scale-styles" role="group" aria-label="Card style">
+  {
+    STYLES.map(([key, label]) => (
+      <button type="button" data-scale-style={key} aria-pressed={String(key === 'gradient')}>
+        {label}
+      </button>
+    ))
+  }
+</div>
+
+<div class="scales">
+  {
+    cards.map((s, k) => {
+      const m = MOTIONS[k % MOTIONS.length];
+      const lo = Math.min(0, ...m.points.map((p) => p[1]));
+      const hi = Math.max(1, ...m.points.map((p) => p[1]));
+      return (
+      <article
+        class="scale"
+        aria-label={`${s.label} scale`}
+        style={[
+          `--src:${s.hex}`,
+          `--src-ink:${s.ink}`,
+          `--src-muted:${s.muted}`,
+          `--top:${s.steps[0].hex}`,
+          `--deep:${s.steps[s.steps.length - 1].hex}`,
+          `--dots:${s.steps[1].hex}`,
+          `--soft:${s.soft.bg}`,
+          `--soft-ink:${s.soft.ink}`,
+          `--soft-muted:${s.soft.muted}`,
+          `--ramp:linear-gradient(180deg in oklab, ${s.steps.map((x) => x.hex).join(', ')})`,
+        ].join(';')}
+      >
+        <header class="head">
+          <span class="kit" data-in="soft">
+            {title.toLowerCase()}
+          </span>
+          <span class="idx">
+            <b>{s.index}</b> / {s.total}
+          </span>
+          <span class="tag" data-in="gradient spec type">
+            {s.tag}
+          </span>
+        </header>
+
+        <h3 class="name" style={`--len:${Math.max(s.longestWord, 8)}`} data-hex={s.label.startsWith('#') || undefined}>
+          {s.label}
+        </h3>
+        <p class="use" data-in="spec">
+          {s.use}
+        </p>
+        <p class="use motion-line" data-in="soft">
+          <b>{m.name}</b> · {m.line}
+        </p>
+        <p class="token-line" data-in="gradient spec type">
+          <button type="button" class="token" data-copy={`var(${s.token})`} data-swatch={s.hex}>
+            {s.token}
+          </button>
+          <span class="hue">{s.hueText}</span>
+        </p>
+
+        {/* Gradient: the scale as a marker down the right edge */}
+        <ol class="mini" data-in="gradient" aria-hidden="true">
+          {s.steps.map((x) => (
+            <li style={`background:${x.hex}`} data-base={x.base || undefined} />
+          ))}
+        </ol>
+
+        {/* Spec sheet: a ruler and a running label down the side */}
+        <div class="ruler" data-in="spec" aria-hidden="true">
+          <span class="side">
+            Cores // {s.index} of {s.total} // {s.family}
+          </span>
+        </div>
+
+        {/* Type specimen */}
+        <div class="specimen" data-in="type">
+          <p class="aa" aria-hidden="true">
+            Aa
+          </p>
+          <section>
+            <h4>Glyphs</h4>
+            {GLYPHS.map((g) => (
+              <p class="glyphs">{g}</p>
+            ))}
+          </section>
+          <section>
+            <h4>Headline</h4>
+            <p class="headline">{s.label} holds the page.</p>
+          </section>
+          <section>
+            <h4>Body</h4>
+            <p class="body-copy">
+              Body text set in the card's own ink on {s.hex}, so you can judge how this color reads at a comfortable
+              size.
+            </p>
+          </section>
+        </div>
+
+        {/* Soft: one of eight motion approaches, played in this color */}
+        <div
+          class="demo"
+          data-in="soft"
+          data-demo={m.demo}
+          data-ease={m.easing}
+          data-ms={m.ms}
+          data-step={m.stepMs}
+          data-rise={(1 - lo) / (hi - lo)}
+          style={`--track:${s.steps[2].hex};--knob:${s.hex};--line:${s.soft.ink}`}
+          aria-hidden="true"
+        >
+          {m.demo === 'switch' && (
+            <span class="switch">
+              <i />
+              <i />
+              <b data-move="toggle" />
+            </span>
+          )}
+          {m.demo === 'curve' && (
+            <>
+              <span class="graph">
+                <svg viewBox="0 0 120 44" preserveAspectRatio="none">
+                  <line class="target" x1="6" x2="114" y1={44 - 6 - (32 * (1 - lo)) / (hi - lo)} y2={44 - 6 - (32 * (1 - lo)) / (hi - lo)} />
+                  <line class="axis" x1="6" x2="114" y1="38" y2="38" />
+                  <path d={curvePath(m.points)} />
+                </svg>
+                <span class="tracer" data-move="trace-x">
+                  <b data-move="trace-y" />
+                </span>
+              </span>
+              <span class="rail">
+                <b data-move="slide" />
+              </span>
+            </>
+          )}
+          {m.demo === 'drop' && (
+            <span class="drop">
+              <b data-move="drop" />
+              <i />
+            </span>
+          )}
+          {m.demo === 'stagger' && (
+            <span class="bars">
+              {[0, 1, 2, 3].map((i) => (
+                <i data-move="stagger" data-i={i} />
+              ))}
+            </span>
+          )}
+        </div>
+
+        {/* Gradient: dark panel with key values, every step, contrast chips */}
+        <div class="panel" data-in="gradient">
+          <dl class="rows">
+            {s.rows.map((r) => (
+              <div data-base={r.base || undefined}>
+                <dt>{r.step}</dt>
+                <dd>
+                  <button type="button" data-copy={r.oklch} data-swatch={r.hex}>
+                    {r.oklch}
+                  </button>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <ol class="steps">
+            {s.steps.map((x) => (
+              <li>
+                <button
+                  type="button"
+                  style={`background:${x.hex}`}
+                  data-base={x.base || undefined}
+                  data-copy={x.hex}
+                  data-swatch={x.hex}
+                  data-label={`${x.step} ${x.hex}`}
+                  title={`${x.step} · ${x.hex}${x.base ? ' · source' : ''}`}
+                  aria-label={`Copy ${s.label} ${x.step}, ${x.hex}${x.base ? ', the source color' : ''}`}
+                />
+                <span aria-hidden="true">{x.step}</span>
+              </li>
+            ))}
+          </ol>
+          <ul class="chips">
+            {s.chips.map((ch) => (
+              <li style={`background:${ch.bg};color:${ch.fg}`}>
+                <span class="chip-aa">Aa</span>
+                <span class="chip-meta">
+                  <b>{ch.level}</b>
+                  {ch.ratio.toFixed(1)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Spec sheet: base values, text contrast, how to use it */}
+        <div class="spec" data-in="spec">
+          <dl class="facts">
+            <div class="lead">
+              <dt>Base hex</dt>
+              <dd>
+                <button type="button" data-copy={s.hex} data-swatch={s.hex}>
+                  {s.hex}
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Step</dt>
+              <dd>{s.base.step} of 50–950</dd>
+            </div>
+            <div>
+              <dt>OKLCH</dt>
+              <dd>
+                <button type="button" data-copy={s.base.oklch} data-swatch={s.hex}>
+                  {s.base.oklch}
+                </button>
+              </dd>
+            </div>
+          </dl>
+          <h4>Text contrast</h4>
+          <ul class="checks">
+            {s.textChecks.map((t) => (
+              <li>
+                <span class="check-aa" style={`color:${t.fg}`}>
+                  Aa
+                </span>
+                <b class="badge">{t.level}</b>
+                <span class="check-meta">
+                  {t.name} <b>{t.ratio.toFixed(1)}:1</b>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <dl class="usage">
+            <div>
+              <dt>Use</dt>
+              <dd>{s.use}</dd>
+            </div>
+            {s.pair && (
+              <div>
+                <dt>Pair</dt>
+                <dd>
+                  <i style={`background:${s.pair.hex}`} />
+                  {s.pair.label} · {s.pair.ratio.toFixed(1)}:1
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        {/* Type specimen: values and weights */}
+        <div class="type-meta" data-in="type">
+          <dl class="facts">
+            <div>
+              <dt>Hex</dt>
+              <dd>
+                <button type="button" data-copy={s.hex} data-swatch={s.hex}>
+                  {s.hex}
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>OKLCH</dt>
+              <dd>{s.base.oklch}</dd>
+            </div>
+            <div>
+              <dt>Family</dt>
+              <dd>{s.family === s.hueText ? s.family : `${s.family} · ${s.hueText}`}</dd>
+            </div>
+          </dl>
+          <ul class="weights">
+            {s.weights.map((w) => (
+              <li style={`background:${w.bg};color:${w.fg}`}>
+                <span class="w-aa" style={`font-weight:${w.weight}`}>
+                  Aa
+                </span>
+                <span class="w-meta">
+                  <b>{w.weight}</b> {w.name}
+                </span>
+                <span class="w-ratio">
+                  {w.level} {w.ratio.toFixed(1)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Soft: the motion's settings and the color it plays in */}
+        <div class="soft-meta" data-in="soft">
+          <p class="soft-kicker">
+            motion in {s.family}
+            {s.tag !== s.family && ` · ${s.tag}`}
+          </p>
+          <dl class="facts">
+            {m.params.map(([k2, v]) => (
+              <div>
+                <dt>{k2}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+            <div>
+              <dt>color</dt>
+              <dd>
+                <button type="button" data-copy={s.hex} data-swatch={s.hex}>
+                  {s.base.step} · {s.hex}
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>easing</dt>
+              <dd>
+                <button
+                  type="button"
+                  class="copy-ease"
+                  data-copy={`${m.ms}ms ${m.easing}`}
+                  data-label={`${m.name} easing`}
+                >
+                  copy css
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        {/* Stacked footers, one row per step */}
+        <ol class="ledger" data-in="spec">
+          {s.steps.map((x) => (
+            <li style={`background:${x.hex};color:${x.ink}`}>
+              <button type="button" data-copy={x.hex} data-swatch={x.hex} data-label={`${x.step} ${x.hex}`}>
+                <span class="step">{x.step}</span>
+                {s.marks[x.step] && <b class="badge">{s.marks[x.step]}</b>}
+                <span class="hex">{x.hex}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <ol class="sizes" data-in="type">
+          {s.steps.map((x, i) => (
+            <li style={`background:${x.hex};color:${x.ink}`} data-base={x.base || undefined}>
+              <button type="button" data-copy={x.hex} data-swatch={x.hex} data-label={`${x.step} ${x.hex}`}>
+                <span class="step">{s.sizes[i]}</span>
+                <span class="sample" style={`font-size:${s.sizes[i]}px`}>
+                  Cores
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <ol class="uses" data-in="soft">
+          {s.soft.rows.map((x, i) => (
+            <li style={`background:${x.hex};color:${x.ink}`}>
+              <button type="button" data-copy={x.hex} data-swatch={x.hex} data-label={`${x.step} ${x.hex}`}>
+                <span>{m.uses[i]}</span>
+                <span class="hex">
+                  {x.step} · {x.hex}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </article>
+      );
+    })
+  }
+</div>
+
+<p class="wrap note">
+  Each color as a 50–950 scale in OKLCH: hue held, lightness on a shared curve, the source color on the step nearest
+  its own lightness. Four card styles show the same numbers. Click any step or value to copy it.
+</p>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.scale-styles button');
+  const set = (style: string) => {
+    document.documentElement.dataset.scaleStyle = style;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scaleStyle === style)));
+  };
+  set(document.documentElement.dataset.scaleStyle ?? 'gradient');
+  // Soft cards: play each motion at its real duration, with a pause between
+  // plays. Built when a card first comes into view (so it has a size), paused
+  // off screen, and left still when reduced motion is on.
+  const HOLD = 900;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const played = new Map<HTMLElement, Animation[]>();
+  const loop = { iterations: Infinity };
+  const pick = <T extends HTMLElement>(d: HTMLElement, move: string) => d.querySelector<T>(`[data-move="${move}"]`)!;
+  // There and back: move, hold, return, hold.
+  const swing = (el: HTMLElement, to: string, ease: string, ms: number) => {
+    const T = 2 * ms + 2 * HOLD;
+    const f = ms / T;
+    return el.animate(
+      [
+        { offset: 0, transform: 'none', easing: ease },
+        { offset: f, transform: to },
+        { offset: 0.5, transform: to, easing: ease },
+        { offset: 0.5 + f, transform: 'none' },
+        { offset: 1, transform: 'none' },
+      ],
+      { duration: T, ...loop },
+    );
+  };
+  const build = (d: HTMLElement): Animation[] => {
+    const ease = d.dataset.ease!;
+    const ms = Number(d.dataset.ms);
+    switch (d.dataset.demo) {
+      case 'switch': {
+        const knob = pick(d, 'toggle');
+        const dist = knob.parentElement!.clientWidth - knob.offsetWidth - 2 * knob.offsetLeft;
+        return [swing(knob, `translateX(${dist}px)`, ease, ms)];
+      }
+      case 'curve': {
+        const graph = d.querySelector<HTMLElement>('.graph')!;
+        const w = (graph.clientWidth * 108) / 120;
+        const h = ((graph.clientHeight * 32) / 44) * Number(d.dataset.rise);
+        const T = ms + 2 * HOLD;
+        const f = ms / T;
+        const fade = (o: number) => ({ opacity: o });
+        const x = pick(d, 'trace-x').animate(
+          [
+            { offset: 0, transform: 'none', easing: 'linear' },
+            { offset: f, transform: `translateX(${w}px)` },
+            { offset: 1, transform: `translateX(${w}px)` },
+          ],
+          { duration: T, ...loop },
+        );
+        const y = pick(d, 'trace-y').animate(
+          [
+            { offset: 0, transform: 'none', ...fade(1), easing: ease },
+            { offset: f, transform: `translateY(${-h}px)`, ...fade(1) },
+            { offset: 0.85, transform: `translateY(${-h}px)`, ...fade(1) },
+            { offset: 1, transform: `translateY(${-h}px)`, ...fade(0) },
+          ],
+          { duration: T, ...loop },
+        );
+        const puck = pick(d, 'slide');
+        const dist = puck.parentElement!.clientWidth - puck.offsetWidth - 2 * puck.offsetLeft;
+        return [x, y, swing(puck, `translateX(${dist}px)`, ease, ms)];
+      }
+      case 'drop': {
+        const ball = pick(d, 'drop');
+        const h = ball.parentElement!.clientHeight - ball.offsetHeight - 2;
+        const T = ms + 2 * HOLD;
+        const s0 = 0.1;
+        const f = ms / T;
+        return [
+          ball.animate(
+            [
+              { offset: 0, transform: `translateY(${-h}px)`, opacity: 0 },
+              { offset: s0, transform: `translateY(${-h}px)`, opacity: 1, easing: ease },
+              { offset: s0 + f, transform: 'none', opacity: 1 },
+              { offset: 0.92, transform: 'none', opacity: 1 },
+              { offset: 1, transform: 'none', opacity: 0 },
+            ],
+            { duration: T, ...loop },
+          ),
+        ];
+      }
+      case 'stagger': {
+        const step = Number(d.dataset.step);
+        const bars = d.querySelectorAll<HTMLElement>('[data-move="stagger"]');
+        const T = (bars.length - 1) * step + ms + 2 * HOLD;
+        const f = ms / T;
+        return [...bars].map((bar, i) => {
+          const s0 = (i * step) / T;
+          return bar.animate(
+            [
+              { offset: 0, transform: 'translateX(-1.5rem)', opacity: 0 },
+              { offset: s0, transform: 'translateX(-1.5rem)', opacity: 0, easing: ease },
+              { offset: s0 + f, transform: 'none', opacity: 1 },
+              { offset: 0.88, transform: 'none', opacity: 1 },
+              { offset: 1, transform: 'none', opacity: 0 },
+            ],
+            { duration: T, ...loop },
+          );
+        });
+      }
+    }
+    return [];
+  };
+  if (!reduce && 'IntersectionObserver' in window) {
+    const watch = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const d = e.target as HTMLElement;
+        if (!e.isIntersecting) {
+          played.get(d)?.forEach((a) => a.pause());
+          continue;
+        }
+        if (!played.has(d)) played.set(d, build(d));
+        else played.get(d)!.forEach((a) => a.play());
+      }
+    });
+    document.querySelectorAll<HTMLElement>('.demo[data-demo]').forEach((d) => watch.observe(d));
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      set(b.dataset.scaleStyle!);
+      try {
+        localStorage.setItem('cores-scale-style', b.dataset.scaleStyle!);
+      } catch {}
+    }),
+  );
+</script>
+
+<style>
+  /* Show only the zones of the chosen style */
+  :global(html[data-scale-style='gradient']) [data-in]:not([data-in~='gradient']),
+  :global(html[data-scale-style='spec']) [data-in]:not([data-in~='spec']),
+  :global(html[data-scale-style='type']) [data-in]:not([data-in~='type']),
+  :global(html[data-scale-style='soft']) [data-in]:not([data-in~='soft']),
+  :global(html:not([data-scale-style])) [data-in]:not([data-in~='gradient']) {
+    display: none !important;
+  }
+
+  .scale-styles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-bottom: 1rem;
+  }
+
+  .scale-styles button {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: none;
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+
+  .scale-styles button[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .scales {
+    --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+    display: flex;
+    gap: 0.625rem;
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+
+  /* Card: each style sets its own fill and inks */
+  .scale {
+    --bg: var(--ramp);
+    --fg: var(--deep);
+    --muted: color-mix(in oklab, var(--deep) 70%, transparent);
+    --pad: 1.125rem;
+    position: relative;
+    flex: 0 0 19.5rem;
+    /* Tall strip, about 1:3, closer to the reference cards */
+    min-height: 58.5rem;
+    display: flex;
+    flex-direction: column;
+    padding: var(--pad);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--fg);
+    overflow: hidden;
+    isolation: isolate;
+    scroll-snap-align: start;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+
+  :global(html[data-scale-style='spec']) .scale,
+  :global(html[data-scale-style='type']) .scale {
+    --bg: var(--src);
+    --fg: var(--src-ink);
+    --muted: var(--src-muted);
+    min-height: 0;
+  }
+
+  :global(html[data-scale-style='soft']) .scale {
+    --bg: var(--soft);
+    --fg: var(--soft-ink);
+    --muted: var(--soft-muted);
+    min-height: clamp(38rem, 82vh, 48rem);
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: copy;
+  }
+
+  dl,
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  h4 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Halftone dots through the darker half of the gradient card */
+  :global(html[data-scale-style='gradient']) .scale::after,
+  :global(html:not([data-scale-style])) .scale::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(circle, var(--dots) 0.9px, transparent 1.3px);
+    background-size: 7px 7px;
+    opacity: 0.45;
+    mask-image: linear-gradient(180deg, transparent 30%, #000 85%);
+    pointer-events: none;
+  }
+
+  /* Shared top */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .idx {
+    color: var(--muted);
+  }
+
+  .idx b {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .tag {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Sized to the longest word so no word has to break */
+  .name {
+    --fit: calc(25rem / var(--len, 8));
+    margin-top: 1.75rem;
+    font-size: min(2.5rem, var(--fit));
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    overflow-wrap: break-word;
+  }
+
+  .name[data-hex] {
+    text-transform: none !important;
+  }
+
+  /* Keep text clear of the step marker on the gradient card */
+  :global(html[data-scale-style='gradient']) .name,
+  :global(html[data-scale-style='gradient']) .token-line {
+    padding-right: 2rem;
+  }
+
+  /* Focus ring in the card's own ink, inset so overflow doesn't clip it */
+  .scale button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  .use {
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .token-line {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  /* Long tokens break after a hyphen rather than hide behind an ellipsis */
+  .token {
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  .token:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hue {
+    color: var(--muted);
+  }
+
+  /* Gradient */
+  .mini {
+    position: absolute;
+    top: 9.5rem;
+    right: var(--pad);
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+  }
+
+  .mini li {
+    width: 0.65rem;
+    height: 0.45rem;
+    border-radius: 1px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  }
+
+  .mini li[data-base] {
+    width: 1.2rem;
+    height: 0.8rem;
+  }
+
+  .panel {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 0.875rem;
+    border-radius: 12px;
+    background: rgb(14 14 16 / 0.9);
+    color: #ededeb;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 0.45rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .rows dt {
+    color: rgb(255 255 255 / 0.5);
+  }
+
+  .rows dd {
+    color: rgb(255 255 255 / 0.78);
+    white-space: nowrap;
+  }
+
+  .rows div[data-base] dt,
+  .rows div[data-base] dd {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .rows button:hover,
+  .facts button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .steps {
+    display: flex;
+    gap: 3px;
+  }
+
+  .steps li {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.3rem;
+    justify-items: center;
+  }
+
+  .steps span {
+    font-size: 0.625rem;
+    color: rgb(255 255 255 / 0.45);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .steps button {
+    width: 100%;
+    height: 2.6rem;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    transition: transform 120ms ease;
+  }
+
+  .steps button:hover {
+    transform: translateY(-2px);
+  }
+
+  .steps button[data-base] {
+    box-shadow:
+      0 0 0 1.5px rgb(14 14 16),
+      0 0 0 2.5px #ededeb;
+  }
+
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+  }
+
+  .chips li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.3rem;
+    border-radius: 8px;
+  }
+
+  .chip-aa {
+    font-family: var(--font);
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .chip-meta {
+    display: grid;
+    line-height: 1.2;
+    font-size: 0.6875rem;
+  }
+
+  .chip-meta b {
+    font-weight: 600;
+  }
+
+  /* Shared value rows for spec, type and soft */
+  .facts {
+    display: grid;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .facts div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.45rem;
+  }
+
+  .facts dt {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.6875rem;
+  }
+
+  .facts dd {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Spec sheet */
+  .ruler {
+    position: relative;
+    flex: 1;
+    min-height: 19rem;
+    margin: 1.25rem calc(var(--pad) * -1) 1.25rem;
+    border-block: 1px dashed color-mix(in oklab, var(--fg) 30%, transparent);
+    background: repeating-linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--fg) 35%, transparent) 0 1px,
+        transparent 1px 1.5rem
+      )
+      left / 0.5rem 100% no-repeat;
+  }
+
+  .side {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.75rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    max-height: calc(100% - 1.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .spec {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .spec .lead dd {
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  .spec .facts div + div {
+    border-top: 1px dashed color-mix(in oklab, var(--fg) 22%, transparent);
+  }
+
+  .checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .checks li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    padding: 0.6rem;
+    border: 1px solid color-mix(in oklab, var(--fg) 30%, transparent);
+    border-radius: 4px;
+  }
+
+  .check-aa {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .badge {
+    justify-self: end;
+    padding: 0.1rem 0.35rem;
+    border-radius: 2px;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .check-meta {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--muted);
+  }
+
+  .check-meta b {
+    color: var(--fg);
+  }
+
+  .usage {
+    display: grid;
+    border: 1px solid color-mix(in oklab, var(--fg) 30%, transparent);
+    border-radius: 4px;
+    font-size: 0.8125rem;
+  }
+
+  .usage div {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: 0.6rem;
+    padding: 0.55rem 0.6rem;
+  }
+
+  .usage div + div {
+    border-top: 1px dashed color-mix(in oklab, var(--fg) 22%, transparent);
+  }
+
+  .usage dt {
+    align-self: start;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 0.15rem;
+    color: var(--muted);
+  }
+
+  .usage dd {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    line-height: 1.35;
+  }
+
+  .usage i {
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fg) 30%, transparent);
+  }
+
+  /* Stacked footers run edge to edge under the card content */
+  .ledger,
+  .sizes,
+  .uses {
+    margin: 1.25rem calc(var(--pad) * -1) calc(var(--pad) * -1);
+  }
+
+  .ledger button,
+  .sizes button,
+  .uses button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 var(--pad);
+  }
+
+  .ledger button {
+    min-height: 2.75rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .ledger .badge {
+    color: inherit;
+    background: none;
+    border: 1px solid currentColor;
+  }
+
+  .step {
+    min-width: 2.25rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hex {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* Type specimen */
+  .specimen {
+    display: grid;
+    gap: 2rem;
+    margin-block: 1.5rem 2rem;
+  }
+
+  .aa {
+    font-size: 9rem;
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+    margin-left: -0.05em;
+  }
+
+  .specimen section {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .glyphs {
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .headline {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .body-copy {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .type-meta {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in oklab, var(--fg) 22%, transparent);
+  }
+
+  .weights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .weights li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 0.5rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: 10px;
+  }
+
+  .w-aa {
+    grid-row: span 2;
+    font-size: 1.625rem;
+    line-height: 1;
+  }
+
+  .w-meta,
+  .w-ratio {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sizes li[data-base] .step::before {
+    content: '●';
+    margin-right: 0.35rem;
+    font-size: 0.5rem;
+    vertical-align: 0.2em;
+  }
+
+  .sizes button {
+    min-height: 3.1rem;
+    justify-content: space-between;
+  }
+
+  .sample {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Soft */
+  .head:has(.kit) .kit {
+    font-family: var(--font);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  :global(html[data-scale-style='soft']) .name {
+    margin-top: 1.25rem;
+    font-size: min(3rem, calc(var(--fit) * 0.92));
+    font-weight: 700;
+    text-transform: lowercase;
+    letter-spacing: -0.045em;
+  }
+
+  :global(html[data-scale-style='soft']) .use {
+    margin-top: 0.4rem;
+    font-size: 1.0625rem;
+    text-transform: lowercase;
+  }
+
+  :global(html[data-scale-style='soft']) .idx {
+    font-family: var(--font);
+    font-size: 0.875rem;
+    color: var(--fg);
+  }
+
+  :global(html[data-scale-style='soft']) .idx b {
+    font-weight: 400;
+  }
+
+  .motion-line b {
+    font-weight: 700;
+  }
+
+  /* Soft demos: drawn with the card's ink, filled with the color */
+  .demo {
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  .switch {
+    position: relative;
+    display: block;
+    width: 8.5rem;
+    height: 2.5rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--track);
+  }
+
+  .switch i,
+  .switch b {
+    position: absolute;
+    top: 50%;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    translate: 0 -50%;
+  }
+
+  .switch i {
+    border: 1px solid color-mix(in oklab, var(--line) 25%, transparent);
+  }
+
+  .switch i:nth-child(1) {
+    left: 3.4rem;
+  }
+
+  .switch i:nth-child(2) {
+    left: 4.4rem;
+  }
+
+  .switch b {
+    left: 0.25rem;
+    background: var(--knob);
+    box-shadow: 0 0 0 1.5px var(--line);
+  }
+
+  .graph {
+    position: relative;
+    display: block;
+    width: 11rem;
+    height: 4.25rem;
+  }
+
+  .graph svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    stroke: var(--line);
+    fill: none;
+  }
+
+  .graph path {
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .graph line {
+    stroke-width: 1;
+    stroke-opacity: 0.35;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .graph .target {
+    stroke-dasharray: 3 3;
+  }
+
+  /* Dot that traces the curve: x moves at a steady rate, y follows the easing */
+  .tracer {
+    position: absolute;
+    left: 5%;
+    bottom: 13.64%;
+    width: 0;
+    height: 0;
+  }
+
+  .tracer b {
+    position: absolute;
+    left: -0.3rem;
+    top: -0.3rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--knob);
+    box-shadow: 0 0 0 1.5px var(--line);
+  }
+
+  .rail {
+    position: relative;
+    display: block;
+    width: 11rem;
+    height: 1.1rem;
+    border-radius: 999px;
+    background: var(--track);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 30%, transparent);
+  }
+
+  .rail b {
+    position: absolute;
+    left: 0.2rem;
+    top: 0.2rem;
+    width: 1.75rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: var(--knob);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .drop {
+    position: relative;
+    display: block;
+    width: 8.5rem;
+    height: 6.5rem;
+  }
+
+  .drop b {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-left: -0.8rem;
+    border-radius: 50%;
+    background: var(--knob);
+    box-shadow: 0 0 0 1.5px var(--line);
+  }
+
+  .drop i {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1.5px;
+    background: var(--line);
+  }
+
+  .bars {
+    display: grid;
+    gap: 0.45rem;
+    width: 9.5rem;
+  }
+
+  .bars i {
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--knob);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .bars i:nth-child(2) {
+    width: 82%;
+    margin-left: 10%;
+  }
+
+  .bars i:nth-child(3) {
+    width: 70%;
+    margin-left: 22%;
+  }
+
+  .bars i:nth-child(4) {
+    width: 58%;
+    margin-left: 34%;
+  }
+
+  .copy-ease {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .soft-meta {
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+
+  .soft-kicker {
+    margin-bottom: 0.35rem;
+    font-size: 0.9375rem;
+  }
+
+  .soft-meta .facts {
+    font-family: var(--font);
+    font-size: 0.9375rem;
+  }
+
+  .soft-meta .facts div {
+    padding-block: 0.3rem;
+  }
+
+  .soft-meta .facts dt {
+    color: var(--fg);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: inherit;
+  }
+
+  .uses button {
+    min-height: 3rem;
+    justify-content: space-between;
+    font-size: 0.9375rem;
+  }
+
+  .note {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 760px) {
+    .scale {
+      flex-basis: min(84vw, 19.5rem);
+    }
+  }
+</style>
