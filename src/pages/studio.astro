@@ -5,6 +5,7 @@ import BrandSlide from '../components/BrandSlide.astro';
 import { BANNER_GROW, BANNER_RAMP, bannerT, brandTokens, brandVars, logoContrast } from '../lib/brand';
 import { SHAPE, SIZE } from '../lib/logo';
 import { getPalettes, href } from '../lib/palettes';
+import { GOOGLE_FONTS, PAIRINGS } from '../lib/fonts';
 
 const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 
@@ -105,27 +106,6 @@ const arches = Array.from({ length: 9 }, (_, i) => {
 
 const TOTAL = 9;
 
-// Type pairings: a display face for headlines and the wordmark, a body face for everything else.
-const PAIRINGS = [
-  { name: 'Schibsted Grotesk', heading: 'Schibsted Grotesk', body: 'Schibsted Grotesk', weight: 500, track: -0.035 },
-  { name: 'Fraunces + DM Sans', heading: 'Fraunces', body: 'DM Sans', weight: 500, track: -0.02 },
-  { name: 'Instrument Serif + DM Sans', heading: 'Instrument Serif', body: 'DM Sans', weight: 400, track: -0.01 },
-  { name: 'Unbounded + Onest', heading: 'Unbounded', body: 'Onest', weight: 600, track: -0.04 },
-  { name: 'Space Grotesk + Inter', heading: 'Space Grotesk', body: 'Inter', weight: 600, track: -0.03 },
-  { name: 'Playfair Display + Source Sans 3', heading: 'Playfair Display', body: 'Source Sans 3', weight: 600, track: -0.015 },
-  { name: 'Syne + Manrope', heading: 'Syne', body: 'Manrope', weight: 700, track: -0.03 },
-  { name: 'Bricolage Grotesque + Figtree', heading: 'Bricolage Grotesque', body: 'Figtree', weight: 700, track: -0.035 },
-  { name: 'DM Sans', heading: 'DM Sans', body: 'DM Sans', weight: 600, track: -0.03 },
-];
-// Suggestions for the family fields; any Google Fonts family name works.
-const GOOGLE_FONTS = [
-  ...new Set([
-    ...PAIRINGS.flatMap((p) => [p.heading, p.body]),
-    'Archivo', 'Barlow', 'Bebas Neue', 'Cormorant Garamond', 'DM Serif Display', 'Epilogue', 'Geist', 'IBM Plex Sans',
-    'IBM Plex Serif', 'Instrument Sans', 'Inter Tight', 'Libre Caslon Text', 'Lora', 'Montserrat', 'Newsreader',
-    'Outfit', 'Plus Jakarta Sans', 'Poppins', 'Public Sans', 'Rubik', 'Sora', 'Space Mono', 'Urbanist', 'Work Sans',
-  ]),
-].sort();
 const type0 = PAIRINGS[0];
 const typeVars = `--display:'${type0.heading}', ui-serif, serif;--body:'${type0.body}', ui-sans-serif, system-ui, sans-serif;--display-weight:${type0.weight};--track:${type0.track}em;--radius:4px`;
 
@@ -658,11 +638,11 @@ const tileText = (k: number) => {
   import { slugify } from '../lib/color';
   import { readArt, type Art } from '../lib/art';
   import { editedTitle, getWorking, setWorking, type Working } from '../lib/working';
+  import { cssFamily, loadGoogle, loaded, type Pairing } from '../lib/fonts';
 
   type Color = { hex: string; name: string | null };
   type Palette = { id: string; title: string; url: string; colors: Color[] };
   type Slot = 'sym' | 'lock';
-  type Pairing = { name: string; heading: string; body: string; weight: number; track: number };
   type FontRole = 'heading' | 'body';
   type FontChoice = { source: 'google' | 'file'; family: string; label?: string; data?: string };
   type TypeState = Record<FontRole, FontChoice> & { weight: number; track: number; radius: number };
@@ -843,6 +823,8 @@ const tileText = (k: number) => {
     store.set('tagline', tagInput.value);
   });
 
+  // Symbol and logo artwork, kept in its original colors and also used as a one-color mask
+  // (readArt in src/lib/art.ts knocks out an opaque background first).
   const toneGroup = studio.querySelector<HTMLElement>('[data-tone-group]')!;
   const skipSym = studio.querySelector<HTMLInputElement>('[data-skip-sym]')!;
   const symHint = studio.querySelector<HTMLElement>('[data-drop=sym] [data-hint]')!;
@@ -965,33 +947,8 @@ const tileText = (k: number) => {
   let type: TypeState = fromPairing(pairings[0]);
   // Font loads finish out of order; only the latest request may change the type.
   let typeRequest = 0;
-  const cssFamily = (family: string) => `"${family.replace(/["\\]/g, '\\$&')}"`;
-
-  // Google serves a family only for weights it has, so ask for the widest range first and narrow down.
-  const loaded = new Set(['Schibsted Grotesk', 'Fraunces', 'DM Sans', 'Instrument Serif']);
-  const AXES = ['wght@100..900', 'wght@200..900', 'wght@300..900', 'wght@400..900', 'wght@200..800', 'wght@300..800',
-    'wght@400..800', 'wght@300..700', 'wght@400..700', 'wght@400;700', ''];
-  const sheet = (href: string) =>
-    new Promise<boolean>((resolve) => {
-      const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href });
-      link.onload = () => resolve(true);
-      link.onerror = () => {
-        link.remove();
-        resolve(false);
-      };
-      document.head.append(link);
-    });
-  async function loadGoogle(family: string) {
-    if (loaded.has(family)) return true;
-    const name = encodeURIComponent(family).replace(/%20/g, '+');
-    for (const axis of AXES) {
-      if (await sheet(`https://fonts.googleapis.com/css2?family=${name}${axis ? `:${axis}` : ''}&display=swap`)) {
-        loaded.add(family);
-        return true;
-      }
-    }
-    return false;
-  }
+  // Faces the page's own stylesheet link already loads.
+  ['Schibsted Grotesk', 'Fraunces', 'DM Sans', 'Instrument Serif'].forEach((f) => loaded.add(f));
 
   async function loadFile(choice: FontChoice) {
     if (!choice.data || loaded.has(choice.family)) return;

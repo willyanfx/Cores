@@ -1,15 +1,18 @@
 /**
- * Color roles from a list of colors. Pure, so the build and the browser share it
- * (palettes.ts can't be imported client-side because it reads the content collection).
+ * Color roles from a list of colors. Pure, so the build and the browser share it.
  */
 import { contrast, mix, mutedFor, oklch } from './color';
 
-/** A color, optionally tagged with the role the source palette gave it. */
 export interface RoleColor {
   hex: string;
+  name?: string | null;
   role?: string | null;
 }
 
+/**
+ * Assign UI roles for the "in use" preview. Uses roles from the source when
+ * present, otherwise: lightest = background, darkest = text, most chromatic = accent.
+ */
 export function assignRoles(colors: RoleColor[]) {
   const hexes = colors.map((c) => c.hex);
   const byRole = (r: string) => colors.find((c) => c.role === r)?.hex;

@@ -2,11 +2,13 @@
 import App from '../layouts/App.astro';
 import Logo from '../components/Logo.astro';
 import PaletteCard from '../components/PaletteCard.astro';
+import SystemPlay from '../components/SystemPlay.astro';
 import globalCss from '../styles/global.css?raw';
 import { HUES, contrast, formatOklch, hueFamily, inkOn, oklch, wcagLevel } from '../lib/color';
 import { BANDS, MONO, SHAPE, SIZE, WORDMARK, logoRamp, type LogoRamp } from '../lib/logo';
 import { assignRoles, getPalettes, href } from '../lib/palettes';
 import { brandRoles } from '../lib/brand';
+import type { Tokens } from '../lib/theme';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -95,10 +97,10 @@ const brandRoleRows = [
 // Logo dressed in a few palettes spread round the hue wheel.
 const logoFills = ({ ground, bands, ink }: LogoRamp) => [ground, ...bands, ink];
 const logoSamples = [
-  { title: 'Monochrome', ramp: MONO },
+  { title: 'Monochrome', ramp: MONO } as { title: string; ramp: LogoRamp; id?: string; url?: string },
   ...[0.12, 0.45, 0.8].map((f) => {
     const p = pick(f).palette;
-    return { title: p.data.title, url: href(p.id), ramp: logoRamp(p.data.colors.map((c) => c.hex)) };
+    return { title: p.data.title, id: p.id, url: href(p.id), ramp: logoRamp(p.data.colors.map((c) => c.hex)) };
   }),
 ].map((s, i) => ({ ...s, fills: logoFills(s.ramp), clip: `sys-logo-${i}` }));
 
@@ -172,9 +174,35 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap"
   />
+  <!-- Customizations from the playground, applied before first paint (see SystemPlay.astro) -->
+  <script is:inline slot="head">
+    try {
+      var saved = JSON.parse(localStorage.getItem('cores-system') || 'null');
+      if (saved && saved.css) {
+        var css = document.createElement('style');
+        css.id = 'play-css';
+        css.textContent = saved.css;
+        document.head.appendChild(css);
+        document.documentElement.setAttribute('data-play', '');
+        ((saved.state && saved.state.fonts) || []).forEach(function (href) {
+          if (!/^https:\/\/fonts\.googleapis\.com\//.test(href)) return;
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = href;
+          document.head.appendChild(link);
+        });
+      }
+      if (localStorage.getItem('cores-system-open') === '1') document.documentElement.setAttribute('data-play-open', '');
+    } catch (e) {}
+  </script>
 
   <div class="shell">
     <aside class="rail" aria-label="Design system contents">
+      <a class="home" href={`${base}/`}>
+        <img class="home-mark" data-live-mark alt="" hidden />
+        <b data-name>Cores</b>
+        <span>Design system</span>
+      </a>
       <nav class="toc">
         {
           nav.map((g) => (
@@ -199,7 +227,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
     <main class="doc">
       <!-- Overview ---------------------------------------------------------->
       <header class="hero" id="overview" data-section>
-        <p class="eyebrow"><i></i>Cores design system</p>
+        <p class="eyebrow"><i></i><span><span data-name>Cores</span> design system</span></p>
         <h1>The palette leads. The interface steps back.</h1>
         <p class="lede">
           The rules behind Cores: the mark, the five gray tokens, the type scale and the small set of controls that
@@ -208,7 +236,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
         <dl class="stats">
           <div><dt>Collection</dt><dd>{infos.length} palettes, {brandCount} brand systems</dd></div>
           <div><dt>Colors</dt><dd>{allHexes.length} unique values</dd></div>
-          <div><dt>Type</dt><dd>Schibsted Grotesk, four weights</dd></div>
+          <div><dt>Type</dt><dd data-live="type-stat">Schibsted Grotesk, four weights</dd></div>
           <div><dt>Interface</dt><dd>5 tokens, light and dark</dd></div>
         </dl>
 
@@ -246,6 +274,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
 
         <div class="logo-stage">
           <Logo class="logo-live" />
+          <img class="stage-mark" data-live-mark alt="Your mark" hidden />
           <p class="note">
             Live: the home page mark starts in monochrome, then walks through every palette in the collection and links
             to the one on show.
@@ -257,6 +286,13 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           {
             logoSamples.map((s) => (
               <figure>
+                <button
+                  type="button"
+                  class="try"
+                  data-try={s.id ?? ''}
+                  aria-label={s.id ? `Try ${s.title} on this page` : 'Back to the default gray'}
+                  title={s.id ? `Try ${s.title} on this page` : 'Back to the default gray'}
+                >
                 <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`Cores logo in ${s.title}`}>
                   <defs>
                     <clipPath id={s.clip}>
@@ -271,6 +307,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
                   </g>
                   <path d={WORDMARK} fill={s.fills[s.fills.length - 1]} />
                 </svg>
+                </button>
                 <figcaption>
                   {s.url ? <a href={s.url}>{s.title}</a> : s.title}
                   <span class="ramp">
@@ -305,10 +342,10 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
         </div>
 
         <h3 class="sub">Interface tokens</h3>
-        <div class="tokens">
+        <div class="tokens" data-live="tokens">
           {
             colorTokens.map((t) => (
-              <article class="token">
+              <article class="token" data-token={t.name}>
                 <div class="token-name">
                   <button
                     type="button"
@@ -328,6 +365,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
                     <button
                       type="button"
                       class="mode"
+                      data-mode={mode.toLowerCase()}
                       data-copy={hex}
                       data-swatch={hex}
                       aria-label={`Copy ${mode.toLowerCase()} ${t.name}, ${hex}`}
@@ -378,15 +416,16 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
         <h3 class="sub">Roles</h3>
         <p class="sub-lede">
           Palettes carry no fixed roles. Cores assigns them from contrast and chroma, shown here on <a
+            data-live="sample-link"
             href={href(sample.palette.id)}>{sample.palette.data.title}</a
           >.
         </p>
-        <div class="roles">
+        <div class="roles" data-live="roles">
           <div class="role-set">
             <p class="role-title">In-use preview <code>assignRoles()</code></p>
             {
               uiRoles.map(([role, hex, why]) => (
-                <button type="button" class="role" data-copy={hex} data-swatch={hex} data-label={`${role}, ${hex}`}>
+                <button type="button" class="role" data-role={role} data-copy={hex} data-swatch={hex} data-label={`${role}, ${hex}`}>
                   <i style={`--c:${hex}`} />
                   <span class="role-name">{role}</span>
                   <span class="role-why">{why}</span>
@@ -402,6 +441,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
                 brandRoleRows.map(([role, hex]) => (
                   <button
                     type="button"
+                    data-brand-role={role}
                     style={`--c:${hex};--on:${inkOn(hex)}`}
                     data-copy={hex}
                     data-swatch={hex}
@@ -432,14 +472,14 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           <span class="num">{num.type}</span>
           <div>
             <h2>Typography</h2>
-            <p>
+            <p data-live="type-intro">
               Schibsted Grotesk throughout, on a 1.25 scale from a 16px base. IBM Plex Mono appears only where values
               are printed as specimens.
             </p>
           </div>
         </div>
 
-        <div class="specimen">
+        <div class="specimen" data-live="specimen">
           <p class="display">Aa</p>
           <div>
             <p class="family">Schibsted Grotesk</p>
@@ -457,7 +497,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
         <div class="type-row display-row">
           <div class="type-meta">
             <b>Page title</b>
-            <span>clamp(2.5rem, 7vw, 5.5rem) · 800 · −0.045em · 0.92</span>
+            <span data-live="display-meta">clamp(2.5rem, 7vw, 5.5rem) · 800 · −0.045em · 0.92</span>
           </div>
           <p class="t-display">Golden hour</p>
         </div>
@@ -470,7 +510,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
                 <button type="button" class="code-chip" data-copy={`var(--${s.token})`}>
                   --{s.token}
                 </button>
-                <span>
+                <span data-live="step" data-step={s.token}>
                   {s.size} · {s.role}
                 </span>
               </div>
@@ -604,7 +644,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
         <h3 class="sub">Stage chip</h3>
         <div class="preview">
           <div class="preview-bar"><span>Chip</span><span>Home page stage</span></div>
-          <div class="preview-body chip-row">
+          <div class="preview-body chip-row" data-live="chips">
             {
               sample.palette.data.colors.map((c, i) => (
                 <span
@@ -730,7 +770,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
 
         <div class="preview">
           <div class="preview-bar"><span>Toast</span><span>src/layouts/Base.astro</span></div>
-          <div class="preview-body center col">
+          <div class="preview-body center col" data-live="feedback">
             <div class="toast-static" aria-hidden="true">
               <i style={`background:${sample.lead}`}></i><span>Copied {sample.lead}</span>
             </div>
@@ -753,7 +793,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           </div>
         </div>
 
-        <div class="a11y-table" role="table" aria-label="Token contrast in light and dark">
+        <div class="a11y-table" data-live="a11y" role="table" aria-label="Token contrast in light and dark">
           <div class="a11y-head" role="row">
             <span role="columnheader">Pair</span>
             <span role="columnheader">Light</span>
@@ -761,7 +801,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           </div>
           {
             pairRows.map((p) => (
-              <div class="a11y-row" role="row">
+              <div class="a11y-row" role="row" data-pair={`${p.fg}-${p.bg}`}>
                 <span role="cell" class="pair-name">
                   <span class="pair-dot" style={`--f:var(--${p.fg});--b:var(--${p.bg})`}>
                     Aa
@@ -806,10 +846,10 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           </div>
         </div>
 
-        <div class="dos">
+        <div class="dos" data-live="dos">
           <figure class="do">
             <div class="dd-stage">
-              <span class="dd-chip" style={`background:${lightChip};color:${goodInk}`}>
+              <span class="dd-chip" data-dd="do" style={`background:${lightChip};color:${goodInk}`}>
                 <b>Aa</b><span class="hex">{goodRatio}</span>
               </span>
             </div>
@@ -817,7 +857,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           </figure>
           <figure class="dont">
             <div class="dd-stage">
-              <span class="dd-chip" style={`background:${lightChip};color:${badInk}`}>
+              <span class="dd-chip" data-dd="dont" style={`background:${lightChip};color:${badInk}`}>
                 <b>Aa</b><span class="hex">{badRatio}</span>
               </span>
             </div>
@@ -837,7 +877,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           <figure class="dont">
             <div class="dd-stage">
               <div class="dd-bar">
-                <span class="tag" style={`background:${tintAccent};border-color:${tintAccent};color:${inkOn(tintAccent)}`}>warm</span>
+                <span class="tag" data-dd="tint" style={`background:${tintAccent};border-color:${tintAccent};color:${inkOn(tintAccent)}`}>warm</span>
                 <span class="tag">muted</span>
                 <span class="tag">earthy</span>
               </div>
@@ -870,11 +910,11 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           <span class="num">{num.tokens}</span>
           <div>
             <h2>Tokens</h2>
-            <p>The <code>:root</code> block and its dark override from <code>src/styles/global.css</code>, as shipped.</p>
+            <p data-live="tokens-intro">The <code>:root</code> block and its dark override from <code>src/styles/global.css</code>, as shipped.</p>
           </div>
         </div>
 
-        <div class="code">
+        <div class="code" data-live="tokens-code">
           <pre><code>{rootRaw}</code></pre>
           <button type="button" class="copy" data-copy={rootRaw} data-label="the tokens">Copy</button>
         </div>
@@ -886,6 +926,17 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
       </nav>
     </main>
   </div>
+
+  <SystemPlay
+    palettes={infos.map(({ palette: p }) => ({
+      id: p.id,
+      title: p.data.title,
+      url: href(p.id),
+      colors: p.data.colors.map(({ hex, name, role }) => ({ hex, name, role })),
+    }))}
+    light={Object.fromEntries(['ground', 'raised', 'ink', 'muted', 'rule'].map((k) => [k, light[k].toUpperCase()])) as Tokens}
+    dark={Object.fromEntries(['ground', 'raised', 'ink', 'muted', 'rule'].map((k) => [k, dark[k].toUpperCase()])) as Tokens}
+  />
 </App>
 
 <script>
@@ -1245,8 +1296,46 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
   }
 
   .logo-grid svg {
+    display: block;
     width: 100%;
     height: auto;
+  }
+
+  /* A sample mark tries its palette on this page */
+  .try {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .try:hover {
+    transform: translateY(-3px);
+  }
+
+  .try:focus-visible {
+    outline-offset: 4px;
+  }
+
+  /* An uploaded mark stands in for the live logo */
+  .stage-mark {
+    width: clamp(8rem, 18vw, 12rem);
+    max-height: 12rem;
+    object-fit: contain;
+    object-position: left bottom;
+  }
+
+  :global(html[data-has-mark]) .logo-stage :global(.logo-live) {
+    display: none;
+  }
+
+  .home-mark {
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.5rem;
+    object-fit: contain;
+    object-position: left center;
   }
 
   .logo-grid figcaption {

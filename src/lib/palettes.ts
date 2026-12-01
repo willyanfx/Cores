@@ -122,10 +122,7 @@ export function squareLayout(n: number): { cols: number; cells: number[] } {
   return { cols, cells: order.slice(0, n) };
 }
 
-/**
- * Assign UI roles for the "in use" preview. Uses roles from the source when
- * present, otherwise: lightest = background, darkest = text, most chromatic = accent.
- */
+// Lives in roles.ts so the browser can run it too (this file needs astro:content).
 export { assignRoles } from './roles';
 
 /**

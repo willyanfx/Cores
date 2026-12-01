@@ -1,17 +1,10 @@
 /**
- * Logo artwork from an uploaded file, shared by the brand lab and the studio. Client-side only.
+ * Reading an uploaded mark or logo in the browser, shared by the brand studio
+ * and the design system page.
  */
-export interface Art {
-  /** The artwork as a data URL, trimmed to its own bounds. */
-  src: string;
-  /** The same image, used as a one-color mask. */
-  mask: string;
-  /** Width over height. */
-  ratio: number;
-}
 
-// Symbol and logo artwork, kept in its original colors and also used as a one-color mask.
-// An opaque image has its background knocked out first, so both versions sit on any ground.
+export type Art = { src: string; mask: string; ratio: number };
+
 const load = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
@@ -20,6 +13,11 @@ const load = (src: string) =>
     img.src = src;
   });
 
+/**
+ * An SVG is kept as is. A bitmap is scaled to 1024px at most, trimmed to its
+ * bounds, and when opaque has its background knocked out first, so it sits on
+ * any ground. `mask` is the same image, for one-color use as a CSS mask.
+ */
 export async function readArt(file: File): Promise<Art> {
   if (file.type === 'image/svg+xml' || file.name.endsWith('.svg')) {
     const text = await file.text();

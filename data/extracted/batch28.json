@@ -1,0 +1,829 @@
+[
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 0,
+  "title": "Aurora Blend",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#FFE3E8",
+    "name": "Aurora Blend 50",
+    "role": null
+   },
+   {
+    "hex": "#E7D6FF",
+    "name": "Aurora Blend 100",
+    "role": null
+   },
+   {
+    "hex": "#C6CFFF",
+    "name": "Aurora Blend 200",
+    "role": null
+   },
+   {
+    "hex": "#8EB7FF",
+    "name": "Aurora Blend 300",
+    "role": null
+   },
+   {
+    "hex": "#7EA5E9",
+    "name": "Aurora Blend 400",
+    "role": null
+   },
+   {
+    "hex": "#6689C7",
+    "name": "Aurora Blend 500",
+    "role": null
+   },
+   {
+    "hex": "#5170A7",
+    "name": "Aurora Blend 600",
+    "role": null
+   },
+   {
+    "hex": "#3B5687",
+    "name": "Aurora Blend 700",
+    "role": null
+   },
+   {
+    "hex": "#283F69",
+    "name": "Aurora Blend 800",
+    "role": null
+   },
+   {
+    "hex": "#15284A",
+    "name": "Aurora Blend 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFE3E8",
+    "#E7D6FF",
+    "#C6CFFF",
+    "#8EB7FF"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "pastel",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 1,
+  "title": "Mint Breeze",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#E8FFF1",
+    "name": "Mint Breeze 50",
+    "role": null
+   },
+   {
+    "hex": "#B8F2D6",
+    "name": "Mint Breeze 100",
+    "role": null
+   },
+   {
+    "hex": "#84E3BD",
+    "name": "Mint Breeze 200",
+    "role": null
+   },
+   {
+    "hex": "#3ED3A4",
+    "name": "Mint Breeze 300",
+    "role": null
+   },
+   {
+    "hex": "#30BC92",
+    "name": "Mint Breeze 400",
+    "role": null
+   },
+   {
+    "hex": "#20A580",
+    "name": "Mint Breeze 500",
+    "role": null
+   },
+   {
+    "hex": "#0E8F6E",
+    "name": "Mint Breeze 600",
+    "role": null
+   },
+   {
+    "hex": "#00674E",
+    "name": "Mint Breeze 700",
+    "role": null
+   },
+   {
+    "hex": "#004C39",
+    "name": "Mint Breeze 800",
+    "role": null
+   },
+   {
+    "hex": "#003224",
+    "name": "Mint Breeze 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E8FFF1",
+    "#B8F2D6",
+    "#3ED3A4",
+    "#0E8F6E"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "green",
+   "fresh"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 2,
+  "title": "Ocean Depths",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#E9FCF6",
+    "name": "Ocean Depths 50",
+    "role": null
+   },
+   {
+    "hex": "#D7F9EE",
+    "name": "Ocean Depths 100",
+    "role": null
+   },
+   {
+    "hex": "#96E9DA",
+    "name": "Ocean Depths 200",
+    "role": null
+   },
+   {
+    "hex": "#36D9C6",
+    "name": "Ocean Depths 300",
+    "role": null
+   },
+   {
+    "hex": "#29BAAC",
+    "name": "Ocean Depths 400",
+    "role": null
+   },
+   {
+    "hex": "#1B9C93",
+    "name": "Ocean Depths 500",
+    "role": null
+   },
+   {
+    "hex": "#0D7F7B",
+    "name": "Ocean Depths 600",
+    "role": null
+   },
+   {
+    "hex": "#09626B",
+    "name": "Ocean Depths 700",
+    "role": null
+   },
+   {
+    "hex": "#07455B",
+    "name": "Ocean Depths 800",
+    "role": null
+   },
+   {
+    "hex": "#062A4A",
+    "name": "Ocean Depths 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#D7F9EE",
+    "#36D9C6",
+    "#0D7F7B",
+    "#062A4A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "teal",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 3,
+  "title": "Coral Velvet",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#FFF3E6",
+    "name": "Coral Velvet 50",
+    "role": null
+   },
+   {
+    "hex": "#FFDDC8",
+    "name": "Coral Velvet 100",
+    "role": null
+   },
+   {
+    "hex": "#FFC6A8",
+    "name": "Coral Velvet 200",
+    "role": null
+   },
+   {
+    "hex": "#FFA38B",
+    "name": "Coral Velvet 300",
+    "role": null
+   },
+   {
+    "hex": "#FF7B6B",
+    "name": "Coral Velvet 400",
+    "role": null
+   },
+   {
+    "hex": "#D76453",
+    "name": "Coral Velvet 500",
+    "role": null
+   },
+   {
+    "hex": "#B14E3C",
+    "name": "Coral Velvet 600",
+    "role": null
+   },
+   {
+    "hex": "#8E3728",
+    "name": "Coral Velvet 700",
+    "role": null
+   },
+   {
+    "hex": "#6E2316",
+    "name": "Coral Velvet 800",
+    "role": null
+   },
+   {
+    "hex": "#4E0F05",
+    "name": "Coral Velvet 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFF3E6",
+    "#FFC6A8",
+    "#FF7B6B",
+    "#B14E3C"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "warm",
+   "orange"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 4,
+  "title": "Serene Mist",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#D8F8E7",
+    "name": "Serene Mist 50",
+    "role": null
+   },
+   {
+    "hex": "#E6E9F0",
+    "name": "Serene Mist 100",
+    "role": null
+   },
+   {
+    "hex": "#B9D8FF",
+    "name": "Serene Mist 200",
+    "role": null
+   },
+   {
+    "hex": "#D8C5FF",
+    "name": "Serene Mist 300",
+    "role": null
+   },
+   {
+    "hex": "#AB9ACD",
+    "name": "Serene Mist 400",
+    "role": null
+   },
+   {
+    "hex": "#8F80AE",
+    "name": "Serene Mist 500",
+    "role": null
+   },
+   {
+    "hex": "#766891",
+    "name": "Serene Mist 600",
+    "role": null
+   },
+   {
+    "hex": "#5B4F73",
+    "name": "Serene Mist 700",
+    "role": null
+   },
+   {
+    "hex": "#443958",
+    "name": "Serene Mist 800",
+    "role": null
+   },
+   {
+    "hex": "#2C233D",
+    "name": "Serene Mist 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#B9D8FF",
+    "#D8C5FF",
+    "#D8F8E7",
+    "#E6E9F0"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "pastel",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 5,
+  "title": "Earthy Olive",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#FAF6F1",
+    "name": "Earthy Olive 50",
+    "role": null
+   },
+   {
+    "hex": "#F2EADD",
+    "name": "Earthy Olive 100",
+    "role": null
+   },
+   {
+    "hex": "#E8D9C1",
+    "name": "Earthy Olive 200",
+    "role": null
+   },
+   {
+    "hex": "#C1C4A4",
+    "name": "Earthy Olive 300",
+    "role": null
+   },
+   {
+    "hex": "#9BAF88",
+    "name": "Earthy Olive 400",
+    "role": null
+   },
+   {
+    "hex": "#958662",
+    "name": "Earthy Olive 500",
+    "role": null
+   },
+   {
+    "hex": "#8B5E3C",
+    "name": "Earthy Olive 600",
+    "role": null
+   },
+   {
+    "hex": "#65552F",
+    "name": "Earthy Olive 700",
+    "role": null
+   },
+   {
+    "hex": "#3E4A22",
+    "name": "Earthy Olive 800",
+    "role": null
+   },
+   {
+    "hex": "#242D0C",
+    "name": "Earthy Olive 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#3E4A22",
+    "#9BAF88",
+    "#E8D9C1",
+    "#8B5E3C"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "earthy",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 6,
+  "title": "Sunset Drift",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#FFF5EC",
+    "name": "Sunset Drift 50",
+    "role": null
+   },
+   {
+    "hex": "#FFE6D0",
+    "name": "Sunset Drift 100",
+    "role": null
+   },
+   {
+    "hex": "#FFD8B4",
+    "name": "Sunset Drift 200",
+    "role": null
+   },
+   {
+    "hex": "#DFACA8",
+    "name": "Sunset Drift 300",
+    "role": null
+   },
+   {
+    "hex": "#C0809B",
+    "name": "Sunset Drift 400",
+    "role": null
+   },
+   {
+    "hex": "#E76A3C",
+    "name": "Sunset Drift 500",
+    "role": null
+   },
+   {
+    "hex": "#BD5846",
+    "name": "Sunset Drift 600",
+    "role": null
+   },
+   {
+    "hex": "#954649",
+    "name": "Sunset Drift 700",
+    "role": null
+   },
+   {
+    "hex": "#6F3449",
+    "name": "Sunset Drift 800",
+    "role": null
+   },
+   {
+    "hex": "#4B2145",
+    "name": "Sunset Drift 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFD8B4",
+    "#E76A3C",
+    "#C0809B",
+    "#4B2145"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "warm",
+   "sunset"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 7,
+  "title": "Ivory Taupe",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#FAF6EC",
+    "name": "Ivory Taupe 50",
+    "role": null
+   },
+   {
+    "hex": "#F0E7DA",
+    "name": "Ivory Taupe 100",
+    "role": null
+   },
+   {
+    "hex": "#E6D8C8",
+    "name": "Ivory Taupe 200",
+    "role": null
+   },
+   {
+    "hex": "#C7B9AA",
+    "name": "Ivory Taupe 300",
+    "role": null
+   },
+   {
+    "hex": "#A89A8C",
+    "name": "Ivory Taupe 400",
+    "role": null
+   },
+   {
+    "hex": "#8B8074",
+    "name": "Ivory Taupe 500",
+    "role": null
+   },
+   {
+    "hex": "#6F665D",
+    "name": "Ivory Taupe 600",
+    "role": null
+   },
+   {
+    "hex": "#544E47",
+    "name": "Ivory Taupe 700",
+    "role": null
+   },
+   {
+    "hex": "#3A3732",
+    "name": "Ivory Taupe 800",
+    "role": null
+   },
+   {
+    "hex": "#2B2824",
+    "name": "Ivory Taupe 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FAF6EC",
+    "#E6D8C8",
+    "#A89A8C",
+    "#3A3732"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "neutral",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 8,
+  "title": "Arctic Bloom",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#E6FBFF",
+    "name": "Arctic Bloom 50",
+    "role": null
+   },
+   {
+    "hex": "#B7F1FF",
+    "name": "Arctic Bloom 100",
+    "role": null
+   },
+   {
+    "hex": "#7EE6FF",
+    "name": "Arctic Bloom 200",
+    "role": null
+   },
+   {
+    "hex": "#C9A6FF",
+    "name": "Arctic Bloom 300",
+    "role": null
+   },
+   {
+    "hex": "#9793FF",
+    "name": "Arctic Bloom 400",
+    "role": null
+   },
+   {
+    "hex": "#647CFF",
+    "name": "Arctic Bloom 500",
+    "role": null
+   },
+   {
+    "hex": "#2861FF",
+    "name": "Arctic Bloom 600",
+    "role": null
+   },
+   {
+    "hex": "#1442CD",
+    "name": "Arctic Bloom 700",
+    "role": null
+   },
+   {
+    "hex": "#072BA5",
+    "name": "Arctic Bloom 800",
+    "role": null
+   },
+   {
+    "hex": "#01117B",
+    "name": "Arctic Bloom 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E6FBFF",
+    "#7EE6FF",
+    "#2861FF",
+    "#C9A6FF"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "cool",
+   "blue",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 9,
+  "title": "Terracotta Dusk",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#FFF4EF",
+    "name": "Terracotta Dusk 50",
+    "role": null
+   },
+   {
+    "hex": "#FFE6D9",
+    "name": "Terracotta Dusk 100",
+    "role": null
+   },
+   {
+    "hex": "#FFC9B7",
+    "name": "Terracotta Dusk 200",
+    "role": null
+   },
+   {
+    "hex": "#FFAB93",
+    "name": "Terracotta Dusk 300",
+    "role": null
+   },
+   {
+    "hex": "#FF8A6B",
+    "name": "Terracotta Dusk 400",
+    "role": null
+   },
+   {
+    "hex": "#C85A49",
+    "name": "Terracotta Dusk 500",
+    "role": null
+   },
+   {
+    "hex": "#A24C51",
+    "name": "Terracotta Dusk 600",
+    "role": null
+   },
+   {
+    "hex": "#7D3E55",
+    "name": "Terracotta Dusk 700",
+    "role": null
+   },
+   {
+    "hex": "#5B2E56",
+    "name": "Terracotta Dusk 800",
+    "role": null
+   },
+   {
+    "hex": "#3D1939",
+    "name": "Terracotta Dusk 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFE6D9",
+    "#FF8A6B",
+    "#C85A49",
+    "#5B2E56"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "warm",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/YassineZaanouni/status/2127744339682214254",
+  "index": 10,
+  "title": "Forest Glow",
+  "code": null,
+  "credit": "@YassineZaanouni",
+  "colors": [
+   {
+    "hex": "#F7F8EB",
+    "name": "Forest Glow 50",
+    "role": null
+   },
+   {
+    "hex": "#EEF1D6",
+    "name": "Forest Glow 100",
+    "role": null
+   },
+   {
+    "hex": "#E8D8AC",
+    "name": "Forest Glow 200",
+    "role": null
+   },
+   {
+    "hex": "#E1BF81",
+    "name": "Forest Glow 300",
+    "role": null
+   },
+   {
+    "hex": "#D9A652",
+    "name": "Forest Glow 400",
+    "role": null
+   },
+   {
+    "hex": "#96914F",
+    "name": "Forest Glow 500",
+    "role": null
+   },
+   {
+    "hex": "#4E7A4A",
+    "name": "Forest Glow 600",
+    "role": null
+   },
+   {
+    "hex": "#375F3A",
+    "name": "Forest Glow 700",
+    "role": null
+   },
+   {
+    "hex": "#21452A",
+    "name": "Forest Glow 800",
+    "role": null
+   },
+   {
+    "hex": "#0B2D1B",
+    "name": "Forest Glow 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0B2D1B",
+    "#4E7A4A",
+    "#D9A652",
+    "#EEF1D6"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "mesh",
+   "green",
+   "earthy",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

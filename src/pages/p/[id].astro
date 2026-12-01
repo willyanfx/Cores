@@ -1,6 +1,8 @@
 ---
 import App from '../../layouts/App.astro';
-import { contrast, formatOklch, formatRgb, inkOn, slugify, wcagLevel } from '../../lib/color';
+import ScaleCards from '../../components/ScaleCards.astro';
+import { contrast, formatOklch, formatRgb, inkOn, mix, slugify, wcagLevel } from '../../lib/color';
+import { scaleCards } from '../../lib/scales';
 import { assignRoles, conic, getPalettes, href, linear, paletteGradients, squareLayout } from '../../lib/palettes';
 
 export async function getStaticPaths() {
@@ -38,8 +40,60 @@ const labelOn = (hex: string) => {
   return best && contrast(best, hex) >= 4.5 ? best : inkOn(hex);
 };
 
+// Stripes: each strip needs about 11.5rem for its label (the longest OKLCH line),
+// so long palettes wrap into rows instead of clipping. A layout of `cols` columns
+// applies from the width where that many strips fit. Rows are balanced (10 in
+// three rows is 4/3/3, not 4/4/2): the later, shorter rows get wider strips, so
+// each row fills the width exactly.
+const STRIP_REM = 11.5;
+const basis = (k: number) => `calc(100% / ${k} - 1px)`;
+const stripeCols = [...new Set(colors.map((_, r) => Math.ceil(colors.length / (r + 1))))].sort((a, b) => a - b);
+// Each layout gets its own width range, so one layout's short-row rule never
+// carries over into the next.
+const stripeCss = stripeCols
+  .map((cols, i) => {
+    const rows = Math.ceil(colors.length / cols);
+    const full = colors.length - rows * (cols - 1);
+    const rule =
+      `.swatches{--rows:${rows}}.swatches>.swatch{--basis:${basis(cols)}}` +
+      (full < rows ? `.swatches>.swatch:nth-child(n+${full * cols + 1}){--basis:${basis(cols - 1)}}` : '');
+    const next = stripeCols[i + 1];
+    const range = [
+      cols > 1 && `(min-width:${cols * STRIP_REM}rem)`,
+      next && `(max-width:${next * STRIP_REM - 0.01}rem)`,
+    ].filter(Boolean);
+    return range.length ? `@media ${range.join(' and ')}{${rule}}` : rule;
+  })
+  .join('');
+
+// Scales view: one tall card per distinct color, built in src/lib/scales.ts.
+const cards = scaleCards(colors, names, prefix, roles);
+
+// Gradient view: the lead gradient as one tall blend, its stops as flat chips
+// down the side at even positions (0%, 25%, … for five stops). The source's
+// first gradient when it has one, else the built gradient with the most stops.
+const blend = grads.built
+  ? grads.stops.reduce<string[]>((a, g) => (g.length > a.length ? g : a), [])
+  : (grads.stops[0] ?? []);
+const blendCss = blend.length ? linear(blend) : '';
+// The title and note sit over the last fifth of the blend: take black or white,
+// whichever holds up best across that stretch.
+const blendAt = (t: number) => {
+  const n = blend.length - 1;
+  const k = Math.min(n - 1, Math.floor(t * n));
+  return mix(blend[k], blend[k + 1], t * n - k);
+};
+const blendInk = blend.length
+  ? ['#000000', '#FFFFFF'].sort((a, b) => {
+      const under = [0.8, 0.85, 0.9, 0.95, 0.98].map(blendAt);
+      const worst = (ink: string) => Math.min(...under.map((c) => contrast(ink, c)));
+      return worst(b) - worst(a);
+    })[0]
+  : '';
+const stopName = (hex: string) => colors.find((c) => c.hex === hex)?.name;
+
 const exports = {
-  css: `:root {\n${colors.map((c, i) => `  --${prefix}-${names[i]}: ${c.hex};`).join('\n')}\n}`,
+  css:`:root {\n${colors.map((c, i) => `  --${prefix}-${names[i]}: ${c.hex};`).join('\n')}\n}`,
   tailwind: `@theme {\n${colors.map((c, i) => `  --color-${prefix}-${names[i]}: ${c.hex};`).join('\n')}\n}`,
   json: JSON.stringify(
     { name: title, colors: Object.fromEntries(colors.map((c, i) => [names[i], c.hex])) },
@@ -49,6 +103,9 @@ const exports = {
   gradients: `:root {\n${grads.stops
     .map((g, i) => `  --${prefix}-gradient-${i + 1}: ${linear(g)};`)
     .join('\n')}\n  --${prefix}-conic: ${sweep};\n}`,
+  scales: `:root {\n${cards
+    .map((s) => s.steps.map((x) => `  ${s.token}-${x.step}: ${x.hex};`).join('\n'))
+    .join('\n\n')}\n}`,
   hex: colors.map((c) => c.hex).join(', '),
 };
 
@@ -93,7 +150,10 @@ pairs.sort((x, y) => y.ratio - x.ratio);
     <div class="wrap views" role="group" aria-label="Layout">
       <button type="button" data-view="stripes" aria-pressed="true">Stripes</button>
       <button type="button" data-view="square" aria-pressed="false">Square</button>
+      <button type="button" data-view="scales" aria-pressed="false">Scales</button>
+      {blend.length > 0 && <button type="button" data-view="gradient" aria-pressed="false">Gradient</button>}
     </div>
+    <style is:inline set:html={stripeCss} />
     <div class="swatches">
       {
         colors.map((c) => (
@@ -143,11 +203,42 @@ pairs.sort((x, y) => y.ratio - x.ratio);
         }
       </div>
     </div>
+    <div class="scales-wrap">
+      <ScaleCards cards={cards} title={title} />
+    </div>
+    {
+      blend.length > 0 && (
+        <div class="blend-wrap" data-has-blend>
+          <ol class="rail">
+            {blend.map((h, i) => (
+              <li style={`--c:${h};--on:${inkOn(h)}`}>
+                <button type="button" data-copy={h} data-swatch={h} aria-label={`Copy ${h}`}>
+                  <span class="pct">{Math.round((i / (blend.length - 1)) * 100)}%</span>
+                  {stopName(h) && <span class="stop-name">{stopName(h)}</span>}
+                  <span class="hex">{h}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <button
+            type="button"
+            class="blend"
+            style={`background:${blendCss};color:${blendInk}`}
+            data-copy={blendCss}
+            data-label="gradient CSS"
+            aria-label="Copy gradient CSS"
+          >
+            <span class="blend-title">{title}</span>
+          </button>
+        </div>
+      )
+    }
   </section>
   <script is:inline>
     try {
       const v = localStorage.getItem('cores-view');
-      if (v === 'square' || v === 'stripes') document.documentElement.dataset.view = v;
+      const ok = v === 'square' || v === 'stripes' || v === 'scales' || (v === 'gradient' && document.querySelector('[data-has-blend]'));
+      if (ok) document.documentElement.dataset.view = v;
     } catch {}
   </script>
 
@@ -241,13 +332,14 @@ pairs.sort((x, y) => y.ratio - x.ratio);
         <button role="tab" aria-selected="false" data-tab="tailwind">Tailwind v4</button>
         <button role="tab" aria-selected="false" data-tab="gradients">Gradients</button>
         <button role="tab" aria-selected="false" data-tab="json">JSON</button>
+        <button role="tab" aria-selected="false" data-tab="scales">Scales</button>
         <button role="tab" aria-selected="false" data-tab="hex">Hex list</button>
       </div>
       {
         Object.entries(exports).map(([k, v], i) => (
           <div class="code" role="tabpanel" data-panel={k} hidden={i > 0}>
             <pre><code>{v}</code></pre>
-            <button type="button" class="copy" data-copy={v} data-label={k === 'hex' ? 'hex list' : k === 'gradients' ? 'gradient CSS' : `${k} code`}>
+            <button type="button" class="copy" data-copy={v} data-label={k === 'hex' ? 'hex list' : k === 'gradients' ? 'gradient CSS' : k === 'scales' ? 'scale CSS' : `${k} code`}>
               Copy
             </button>
           </div>
@@ -269,7 +361,7 @@ pairs.sort((x, y) => y.ratio - x.ratio);
 
 <script>
   // Stripes / square layout, remembered per browser
-  const viewButtons = document.querySelectorAll<HTMLButtonElement>('[data-view]');
+  const viewButtons = document.querySelectorAll<HTMLButtonElement>('.views [data-view]');
   const setView = (view: string) => {
     document.documentElement.dataset.view = view;
     viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
@@ -523,17 +615,110 @@ pairs.sort((x, y) => y.ratio - x.ratio);
     line-height: 1.1;
   }
 
+  /* Scales: one tall card per color, its 50–950 scale running top to bottom */
+  .scales-wrap {
+    display: none;
+  }
+
+  :global(html[data-view='scales']) .swatches {
+    display: none;
+  }
+
+  :global(html[data-view='scales']) .scales-wrap {
+    display: block;
+  }
+
+  /* Gradient: the lead gradient as one tall blend, its stops as flat chips beside it */
+  .blend-wrap {
+    display: none;
+    grid-template-columns: minmax(7.5rem, 16%) 1fr;
+    min-height: clamp(26rem, 72vh, 44rem);
+  }
+
+  :global(html[data-view='gradient']) .swatches {
+    display: none;
+  }
+
+  :global(html[data-view='gradient']) .blend-wrap {
+    display: grid;
+  }
+
+  .rail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rail li {
+    flex: 1;
+    display: flex;
+    background: var(--c);
+    color: var(--on);
+  }
+
+  .rail button {
+    flex: 1;
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 0.1rem;
+    padding: clamp(0.6rem, 1.2vw, 1rem);
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: var(--step--1);
+    text-align: left;
+    cursor: copy;
+  }
+
+  .rail button:focus-visible,
+  .blend:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -6px;
+  }
+
+  .pct {
+    opacity: 0.78;
+  }
+
+  .stop-name {
+    font-weight: 500;
+  }
+
+  .blend {
+    position: relative;
+    border: 0;
+    cursor: copy;
+  }
+
+  .blend-title {
+    position: absolute;
+    left: clamp(1rem, 3vw, 2.5rem);
+    right: clamp(1rem, 3vw, 2.5rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    font-size: clamp(1.75rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-align: left;
+  }
+
   /* Swatches: full-bleed paint chips */
+  /* --rows and each strip's --basis come from the inline rules above the strips */
   .swatches {
     display: flex;
-    min-height: clamp(22rem, 58vh, 36rem);
+    flex-wrap: wrap;
+    min-height: max(clamp(22rem, 58vh, 36rem), calc(var(--rows, 1) * 14rem));
     /* With many colors the last label can run past the edge; keep it from scrolling the page. */
     overflow-x: clip;
   }
 
   .swatch {
     position: relative;
-    flex: 1 1 0;
+    /* Basis is a share of the row less a pixel, so rounding never pushes a strip down */
+    flex: 1 1 var(--basis, 0);
     min-width: 0;
     background: var(--c);
     color: var(--on);
@@ -602,10 +787,16 @@ pairs.sort((x, y) => y.ratio - x.ratio);
   @media (max-width: 760px) {
     .swatches {
       flex-direction: column;
+      flex-wrap: nowrap;
       min-height: 0;
     }
     .swatch {
+      flex: none;
       min-height: 7.5rem;
+    }
+    .blend-wrap {
+      grid-template-columns: 6.5rem 1fr;
+      min-height: 32rem;
     }
   }
 

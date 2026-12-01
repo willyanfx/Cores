@@ -1,0 +1,554 @@
+[
+ {
+  "source": "x.com/HoussamDesigner/status/2127562370058944600",
+  "index": 0,
+  "title": "Neon Cobalt Ramp",
+  "code": null,
+  "credit": "@HoussamDesigner",
+  "colors": [
+   {
+    "hex": "#E0EDFF",
+    "name": "Neon Cobalt 100",
+    "role": null
+   },
+   {
+    "hex": "#B6D3FF",
+    "name": "Neon Cobalt 200",
+    "role": null
+   },
+   {
+    "hex": "#8CB9FD",
+    "name": "Neon Cobalt 300",
+    "role": null
+   },
+   {
+    "hex": "#6197F1",
+    "name": "Neon Cobalt 400",
+    "role": null
+   },
+   {
+    "hex": "#3B75DD",
+    "name": "Neon Cobalt 500",
+    "role": null
+   },
+   {
+    "hex": "#2557B7",
+    "name": "Neon Cobalt 600",
+    "role": null
+   },
+   {
+    "hex": "#193E8C",
+    "name": "Neon Cobalt 700",
+    "role": null
+   },
+   {
+    "hex": "#102B67",
+    "name": "Neon Cobalt 800",
+    "role": null
+   },
+   {
+    "hex": "#081C48",
+    "name": "Neon Cobalt 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#B6D3FF",
+    "#3B75DD",
+    "#102B67"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "scale",
+   "blue",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/HoussamDesigner/status/2127562370058944600",
+  "index": 1,
+  "title": "Rose Ramp",
+  "code": null,
+  "credit": "@HoussamDesigner",
+  "colors": [
+   {
+    "hex": "#FFE3E8",
+    "name": "Rose 100",
+    "role": null
+   },
+   {
+    "hex": "#FBBECB",
+    "name": "Rose 200",
+    "role": null
+   },
+   {
+    "hex": "#F09BB0",
+    "name": "Rose 300",
+    "role": null
+   },
+   {
+    "hex": "#DD7290",
+    "name": "Rose 400",
+    "role": null
+   },
+   {
+    "hex": "#C24973",
+    "name": "Rose 500",
+    "role": null
+   },
+   {
+    "hex": "#9E2C58",
+    "name": "Rose 600",
+    "role": null
+   },
+   {
+    "hex": "#771D41",
+    "name": "Rose 700",
+    "role": null
+   },
+   {
+    "hex": "#57112E",
+    "name": "Rose 800",
+    "role": null
+   },
+   {
+    "hex": "#3B091E",
+    "name": "Rose 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FBBECB",
+    "#C24973",
+    "#57112E"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "scale",
+   "pink"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/HoussamDesigner/status/2127562370058944600",
+  "index": 2,
+  "title": "Mustard Ramp",
+  "code": null,
+  "credit": "@HoussamDesigner",
+  "colors": [
+   {
+    "hex": "#F3EBD4",
+    "name": "Mustard 100",
+    "role": null
+   },
+   {
+    "hex": "#DFD0A6",
+    "name": "Mustard 200",
+    "role": null
+   },
+   {
+    "hex": "#CCB579",
+    "name": "Mustard 300",
+    "role": null
+   },
+   {
+    "hex": "#B4943F",
+    "name": "Mustard 400",
+    "role": null
+   },
+   {
+    "hex": "#977500",
+    "name": "Mustard 500",
+    "role": null
+   },
+   {
+    "hex": "#745900",
+    "name": "Mustard 600",
+    "role": null
+   },
+   {
+    "hex": "#584000",
+    "name": "Mustard 700",
+    "role": null
+   },
+   {
+    "hex": "#3F2D00",
+    "name": "Mustard 800",
+    "role": null
+   },
+   {
+    "hex": "#2B1D00",
+    "name": "Mustard 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#DFD0A6",
+    "#977500",
+    "#3F2D00"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "scale",
+   "yellow",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/HoussamDesigner/status/2127562370058944600",
+  "index": 3,
+  "title": "Lime Ramp",
+  "code": null,
+  "credit": "@HoussamDesigner",
+  "colors": [
+   {
+    "hex": "#DCF3D6",
+    "name": "Lime 100",
+    "role": null
+   },
+   {
+    "hex": "#B8DEAA",
+    "name": "Lime 200",
+    "role": null
+   },
+   {
+    "hex": "#94C87C",
+    "name": "Lime 300",
+    "role": null
+   },
+   {
+    "hex": "#6BAE47",
+    "name": "Lime 400",
+    "role": null
+   },
+   {
+    "hex": "#498F00",
+    "name": "Lime 500",
+    "role": null
+   },
+   {
+    "hex": "#396D00",
+    "name": "Lime 600",
+    "role": null
+   },
+   {
+    "hex": "#2B5000",
+    "name": "Lime 700",
+    "role": null
+   },
+   {
+    "hex": "#1E3900",
+    "name": "Lime 800",
+    "role": null
+   },
+   {
+    "hex": "#132400",
+    "name": "Lime 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#B8DEAA",
+    "#498F00",
+    "#1E3900"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "scale",
+   "green",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/HoussamDesigner/status/2127562370058944600",
+  "index": 4,
+  "title": "Deep Sea Ramp",
+  "code": null,
+  "credit": "@HoussamDesigner",
+  "colors": [
+   {
+    "hex": "#DCEFF6",
+    "name": "Deep Sea 100",
+    "role": null
+   },
+   {
+    "hex": "#B6D7E6",
+    "name": "Deep Sea 200",
+    "role": null
+   },
+   {
+    "hex": "#90BED5",
+    "name": "Deep Sea 300",
+    "role": null
+   },
+   {
+    "hex": "#65A2BE",
+    "name": "Deep Sea 400",
+    "role": null
+   },
+   {
+    "hex": "#3884A5",
+    "name": "Deep Sea 500",
+    "role": null
+   },
+   {
+    "hex": "#1B6685",
+    "name": "Deep Sea 600",
+    "role": null
+   },
+   {
+    "hex": "#0F4B65",
+    "name": "Deep Sea 700",
+    "role": null
+   },
+   {
+    "hex": "#083549",
+    "name": "Deep Sea 800",
+    "role": null
+   },
+   {
+    "hex": "#042233",
+    "name": "Deep Sea 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#B6D7E6",
+    "#3884A5",
+    "#083549"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "scale",
+   "blue",
+   "teal",
+   "muted"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/HoussamDesigner/status/2127562370058944600",
+  "index": 5,
+  "title": "Signal Red Ramp",
+  "code": null,
+  "credit": "@HoussamDesigner",
+  "colors": [
+   {
+    "hex": "#FFE4E0",
+    "name": "Signal Red 100",
+    "role": null
+   },
+   {
+    "hex": "#FFBFB5",
+    "name": "Signal Red 200",
+    "role": null
+   },
+   {
+    "hex": "#FF9687",
+    "name": "Signal Red 300",
+    "role": null
+   },
+   {
+    "hex": "#EF675B",
+    "name": "Signal Red 400",
+    "role": null
+   },
+   {
+    "hex": "#D73431",
+    "name": "Signal Red 500",
+    "role": null
+   },
+   {
+    "hex": "#B00C17",
+    "name": "Signal Red 600",
+    "role": null
+   },
+   {
+    "hex": "#87000F",
+    "name": "Signal Red 700",
+    "role": null
+   },
+   {
+    "hex": "#610009",
+    "name": "Signal Red 800",
+    "role": null
+   },
+   {
+    "hex": "#430106",
+    "name": "Signal Red 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFBFB5",
+    "#D73431",
+    "#610009"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "scale",
+   "red",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/HoussamDesigner/status/2127562370058944600",
+  "index": 6,
+  "title": "Copper Ramp",
+  "code": null,
+  "credit": "@HoussamDesigner",
+  "colors": [
+   {
+    "hex": "#FDE6D6",
+    "name": "Copper 100",
+    "role": null
+   },
+   {
+    "hex": "#F1C7AE",
+    "name": "Copper 200",
+    "role": null
+   },
+   {
+    "hex": "#E4A885",
+    "name": "Copper 300",
+    "role": null
+   },
+   {
+    "hex": "#CD8356",
+    "name": "Copper 400",
+    "role": null
+   },
+   {
+    "hex": "#B66028",
+    "name": "Copper 500",
+    "role": null
+   },
+   {
+    "hex": "#93440B",
+    "name": "Copper 600",
+    "role": null
+   },
+   {
+    "hex": "#703002",
+    "name": "Copper 700",
+    "role": null
+   },
+   {
+    "hex": "#511F01",
+    "name": "Copper 800",
+    "role": null
+   },
+   {
+    "hex": "#371401",
+    "name": "Copper 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F1C7AE",
+    "#B66028",
+    "#511F01"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "scale",
+   "orange",
+   "warm",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/HoussamDesigner/status/2127562370058944600",
+  "index": 7,
+  "title": "Clear Sky Ramp",
+  "code": null,
+  "credit": "@HoussamDesigner",
+  "colors": [
+   {
+    "hex": "#D8EFFF",
+    "name": "Sky 100",
+    "role": null
+   },
+   {
+    "hex": "#ABD8F6",
+    "name": "Sky 200",
+    "role": null
+   },
+   {
+    "hex": "#80C0EE",
+    "name": "Sky 300",
+    "role": null
+   },
+   {
+    "hex": "#48A1D9",
+    "name": "Sky 400",
+    "role": null
+   },
+   {
+    "hex": "#0082C2",
+    "name": "Sky 500",
+    "role": null
+   },
+   {
+    "hex": "#006397",
+    "name": "Sky 600",
+    "role": null
+   },
+   {
+    "hex": "#004972",
+    "name": "Sky 700",
+    "role": null
+   },
+   {
+    "hex": "#003353",
+    "name": "Sky 800",
+    "role": null
+   },
+   {
+    "hex": "#01213A",
+    "name": "Sky 900",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#ABD8F6",
+    "#0082C2",
+    "#003353"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "scale",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ }
+]

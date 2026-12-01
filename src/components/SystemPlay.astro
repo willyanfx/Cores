@@ -1,0 +1,1143 @@
+---
+/**
+ * The design system page's playground: try the page in any palette, edit the
+ * five tokens and an accent, change the type and the logo. Everything is
+ * written as CSS custom properties over the shipped tokens, and the page's
+ * printed values (token hexes, roles, contrast, the token block) follow.
+ * With nothing chosen the page is exactly as shipped.
+ */
+import { GOOGLE_FONTS, PAIRINGS } from '../lib/fonts';
+import type { Tokens } from '../lib/theme';
+
+interface Props {
+  palettes: { id: string; title: string; url: string; colors: { hex: string; name: string | null; role: string | null }[] }[];
+  light: Tokens;
+  dark: Tokens;
+}
+
+const { palettes, light, dark } = Astro.props;
+
+const TOKEN_ROWS: [string, string][] = [
+  ['ground', 'The page'],
+  ['raised', 'Fields and cards'],
+  ['ink', 'Text and buttons'],
+  ['muted', 'Secondary text'],
+  ['rule', 'Hairlines'],
+  ['accent', 'The palette’s lead'],
+];
+const RATIOS: [number, string][] = [
+  [1.125, 'Major second'],
+  [1.2, 'Minor third'],
+  [1.25, 'Major third'],
+  [1.333, 'Perfect fourth'],
+  [1.414, 'Augmented fourth'],
+  [1.5, 'Perfect fifth'],
+];
+---
+
+<button type="button" class="play-toggle" aria-expanded="false" aria-controls="play">
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"></path>
+  </svg>
+  Customize
+</button>
+
+<aside
+  id="play"
+  class="play"
+  aria-label="Customize the design system"
+  hidden
+  data-palettes={JSON.stringify(palettes)}
+  data-defaults={JSON.stringify({ light, dark })}
+  data-pairings={JSON.stringify(PAIRINGS)}
+>
+  <header class="play-head">
+    <div>
+      <b>Customize</b>
+      <span>Try the system in any palette. Saved in this browser.</span>
+    </div>
+    <button type="button" class="icon" data-close aria-label="Close the panel">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" /></svg>
+    </button>
+  </header>
+
+  <div class="play-body">
+    <section class="group" aria-labelledby="play-pal">
+      <h2 id="play-pal">Palette</h2>
+      <div class="pal-now">
+        <a data-pal-link>Cores gray</a>
+        <span class="pal-chips" data-pal-chips></span>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" data-pal="prev" aria-label="Previous palette">←</button>
+        <button type="button" class="btn" data-pal="next" aria-label="Next palette">→</button>
+        <button type="button" class="btn grow" data-pal="shuffle">Shuffle</button>
+        <button type="button" class="btn grow" data-pal="none">Gray</button>
+      </div>
+      <label class="field">
+        <span>Find a palette</span>
+        <input
+          type="search"
+          list="play-palettes"
+          data-pal-search
+          placeholder={`Search ${palettes.length} palettes`}
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </label>
+      <datalist id="play-palettes">{palettes.map((p) => <option value={p.title} />)}</datalist>
+    </section>
+
+    <section class="group" aria-labelledby="play-mode">
+      <h2 id="play-mode">Mode</h2>
+      <div class="seg" role="group" aria-labelledby="play-mode">
+        <button type="button" data-mode-set="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-mode-set="light" aria-pressed="false">Light</button>
+        <button type="button" data-mode-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="play-colors">
+      <h2 id="play-colors">Colors</h2>
+      <p class="hint" data-edit-note>Editing the light values. Change ground or ink and the rest follow.</p>
+      <div class="toks">
+        {
+          TOKEN_ROWS.map(([name, use]) => (
+            <label class="tok">
+              <input type="color" data-tok={name} value="#000000" />
+              <span class="tok-text">
+                <b>{name}</b>
+                <small>{use}</small>
+              </span>
+              <span class="tok-val">
+                <code data-tok-hex={name}>#000000</code>
+                <small data-tok-ratio={name} />
+              </span>
+            </label>
+          ))
+        }
+      </div>
+      <button type="button" class="link" data-reset-colors hidden>Reset color edits</button>
+    </section>
+
+    <section class="group" aria-labelledby="play-type">
+      <h2 id="play-type">Type</h2>
+      <label class="field">
+        <span>Pairing</span>
+        <select data-pairing>
+          {PAIRINGS.map((p, i) => <option value={i}>{i === 0 ? `${p.name} (Cores)` : p.name}</option>)}
+        </select>
+      </label>
+      <div class="two">
+        <label class="field">
+          <span>Headings</span>
+          <input data-family="heading" list="play-fonts" value="Schibsted Grotesk" autocomplete="off" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>Text</span>
+          <input data-family="body" list="play-fonts" value="Schibsted Grotesk" autocomplete="off" spellcheck="false" />
+        </label>
+      </div>
+      <datalist id="play-fonts">{GOOGLE_FONTS.map((f) => <option value={f} />)}</datalist>
+      <label class="field">
+        <span>Heading weight <output data-out="weight">800</output></span>
+        <input type="range" data-type="weight" min="300" max="900" step="100" value="800" />
+      </label>
+      <label class="field">
+        <span>Base size <output data-out="base">16px</output></span>
+        <input type="range" data-type="base" min="14" max="20" step="1" value="16" />
+      </label>
+      <label class="field">
+        <span>Scale</span>
+        <select data-type="ratio">
+          {RATIOS.map(([r, name]) => <option value={r} selected={r === 1.25}>{name}, {r}</option>)}
+        </select>
+      </label>
+      <p class="hint" data-type-status role="status"></p>
+    </section>
+
+    <section class="group" aria-labelledby="play-logo">
+      <h2 id="play-logo">Logo</h2>
+      <label class="field">
+        <span>Name</span>
+        <input data-name-input value="Cores" maxlength="24" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="seg" role="group" aria-label="Logo colors">
+        <button type="button" data-tone="palette" aria-pressed="true">Palette</button>
+        <button type="button" data-tone="cycle" aria-pressed="false">Cycle</button>
+        <button type="button" data-tone="mono" aria-pressed="false">Mono</button>
+      </div>
+      <div class="row">
+        <label class="btn grow file">
+          <input type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp" data-art />
+          <span data-art-label>Upload your mark</span>
+        </label>
+        <button type="button" class="btn" data-art-clear hidden>Remove</button>
+      </div>
+      <p class="hint">SVG or PNG. An opaque background is knocked out.</p>
+    </section>
+  </div>
+
+  <footer class="play-foot">
+    <button type="button" class="btn" data-reset-all>Reset all</button>
+    <button type="button" class="btn primary" data-copy-css data-copy="" data-label="your tokens">Copy CSS</button>
+  </footer>
+</aside>
+
+<script>
+  import { readArt, type Art } from '../lib/art';
+  import { brandRoles } from '../lib/brand';
+  import { contrast, formatOklch, inkOn, oklch, wcagLevel } from '../lib/color';
+  import { cssFamily, loadGoogleHref, loaded, type Pairing } from '../lib/fonts';
+  import { MONO, logoRamp } from '../lib/logo';
+  import { assignRoles, type RoleColor } from '../lib/roles';
+  import { TOKEN_NAMES, derive, themeFrom, tokensBlock, tokensCss, type Mode, type Theme, type TokenName, type Tokens } from '../lib/theme';
+
+  type Palette = { id: string; title: string; url: string; colors: (RoleColor & { name: string | null })[] };
+  type Edits = Partial<Record<TokenName, string>>;
+  type TypeState = { pairing: number; heading: string; body: string; weight: number; base: number; ratio: number };
+  type Tone = 'palette' | 'cycle' | 'mono';
+  interface State {
+    p: string | null;
+    mode: 'auto' | Mode;
+    edits: { light: Edits; dark: Edits; accent?: string };
+    type: TypeState | null;
+    name: string;
+    tone: Tone;
+    art: Art | null;
+    fonts: string[];
+  }
+
+  const KEY = 'cores-system';
+  const panel = document.getElementById('play')!;
+  const toggle = document.querySelector<HTMLButtonElement>('.play-toggle')!;
+  const palettes: Palette[] = JSON.parse(panel.dataset.palettes!);
+  const byId = new Map(palettes.map((p) => [p.id, p]));
+  const DEFAULTS: Record<Mode, Tokens> = JSON.parse(panel.dataset.defaults!);
+  const pairings: Pairing[] = JSON.parse(panel.dataset.pairings!);
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = panel) => root.querySelector<T>(sel)!;
+  const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
+
+  const DEFAULT_TYPE: TypeState = { pairing: 0, heading: 'Schibsted Grotesk', body: 'Schibsted Grotesk', weight: 800, base: 16, ratio: 1.25 };
+  const fresh = (): State => ({
+    p: null,
+    mode: 'auto',
+    edits: { light: {}, dark: {} },
+    type: null,
+    name: 'Cores',
+    tone: 'palette',
+    art: null,
+    fonts: [],
+  });
+  loaded.add('Schibsted Grotesk');
+
+  // ---------------------------------------------------------------------------
+  // State, restored from this browser and ?p=
+  // ---------------------------------------------------------------------------
+  let state = fresh();
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved?.state) state = { ...fresh(), ...saved.state, edits: { light: {}, dark: {}, ...saved.state.edits } };
+  } catch {}
+  if (state.p && !byId.has(state.p)) state.p = null;
+  const asked = new URLSearchParams(location.search).get('p');
+  if (asked && byId.has(asked)) state.p = asked;
+  state.fonts.forEach((href) => {
+    const m = href.match(/family=([^:&]+)/);
+    if (m) loaded.add(decodeURIComponent(m[1].replace(/\+/g, ' ')));
+  });
+
+  const palette = () => (state.p ? (byId.get(state.p) ?? null) : null);
+  const themes = new Map<string, Theme>();
+  const themeOf = (p: Palette) => {
+    if (!themes.has(p.id)) themes.set(p.id, themeFrom(p.colors.map((c) => c.hex)));
+    return themes.get(p.id)!;
+  };
+  const editMode = (): Mode => (state.mode === 'auto' ? (dark.matches ? 'dark' : 'light') : state.mode);
+  const hasEdits = () => Object.keys(state.edits.light).length + Object.keys(state.edits.dark).length > 0;
+  const colorsChanged = () => !!state.p || hasEdits() || state.mode !== 'auto';
+
+  function tokens(mode: Mode): Tokens {
+    const p = palette();
+    const base = p ? themeOf(p)[mode] : DEFAULTS[mode];
+    const e = state.edits[mode];
+    // A new ground or ink carries raised, muted and rule along, unless those were set too.
+    const t = e.ground || e.ink ? derive(e.ground ?? base.ground, e.ink ?? base.ink, mode) : base;
+    return { ...t, ...e };
+  }
+  const accent = () => state.edits.accent ?? (palette() ? themeOf(palette()!).accent : null);
+  const sweep = (hexes: string[]) => `conic-gradient(${[...hexes, hexes[0]].join(', ')})`;
+
+  const stepsOf = (t: TypeState) =>
+    ([['--step--1', -1], ['--step-0', 0], ['--step-1', 1], ['--step-2', 2], ['--step-3', 3]] as const).map(
+      ([name, n]) => [name, `${+((t.base / 16) * t.ratio ** n).toFixed(4)}rem`] as const,
+    );
+  const scaled = (t: TypeState) => t.base !== 16 || t.ratio !== 1.25;
+  const stack = (f: string) => `${cssFamily(f)}, ui-sans-serif, system-ui, sans-serif`;
+
+  function typeCss(t: TypeState) {
+    const steps = scaled(t) ? stepsOf(t).map(([n, v]) => `${n}:${v};`).join('') : '';
+    return (
+      `:root:root{--font:${stack(t.body)};--font-display:${stack(t.heading)};--display-weight:${t.weight};${steps}}` +
+      `:root .doc :is(h1,h2,h3,.display,.t-display,.family),:root .rail .home b{font-family:var(--font-display)}` +
+      `:root .doc :is(.hero h1,.display,.t-display){font-weight:var(--display-weight)}` +
+      `:root .doc :is(h2,h3){font-weight:min(700,var(--display-weight))}`
+    );
+  }
+
+  function buildCss() {
+    const parts: string[] = [];
+    if (colorsChanged()) parts.push(tokensCss(tokens('light'), tokens('dark'), state.mode === 'auto' ? null : state.mode));
+    const a = accent();
+    if (a) parts.push(`:root .rail .cta{background:${a};color:${inkOn(a)}}`);
+    const p = palette();
+    if (p) parts.push(`:root .doc .eyebrow i{background:${sweep(p.colors.map((c) => c.hex))}}`);
+    if (state.type) parts.push(typeCss(state.type));
+    return parts.join('');
+  }
+
+  function tokenBlock() {
+    const t = state.type;
+    const extra = t
+      ? ['', `--font: ${stack(t.body)};`, `--font-display: ${stack(t.heading)};`, ...(scaled(t) ? stepsOf(t).map(([n, v]) => `${n}: ${v};`) : [])]
+      : [];
+    return tokensBlock(tokens('light'), tokens('dark'), extra);
+  }
+
+  // ---------------------------------------------------------------------------
+  // The page's printed values. Each [data-live] block is restored to the shipped
+  // HTML first, then rewritten for whatever is chosen, so Reset needs no undo.
+  // ---------------------------------------------------------------------------
+  const live = $$('[data-live]').map((el) => ({ el, html: el.innerHTML, href: el.getAttribute('href') }));
+  const liveEl = (k: string) => document.querySelector<HTMLElement>(`[data-live="${k}"]`);
+  const fmt = (r: number) => `${r >= 10 ? r.toFixed(0) : r.toFixed(1)}:1`;
+
+  const paintSwatch = (el: HTMLElement, hex: string, label: string) => {
+    el.dataset.copy = hex;
+    el.dataset.swatch = hex;
+    el.dataset.label = label;
+  };
+
+  function render() {
+    for (const { el, html, href } of live) {
+      el.innerHTML = html;
+      if (href !== null) el.setAttribute('href', href);
+    }
+    const p = palette();
+    const L = tokens('light');
+    const D = tokens('dark');
+    const mode = editMode();
+    const a = accent();
+
+    // Name and mark
+    $$('[data-name]').forEach((el) => (el.textContent = state.name.trim() || 'Cores'));
+    $$<HTMLImageElement>('[data-live-mark]').forEach((img) => {
+      img.hidden = !state.art;
+      if (state.art) img.src = state.art.src;
+      else img.removeAttribute('src');
+    });
+    document.documentElement.toggleAttribute('data-has-mark', !!state.art);
+    pinLogo();
+
+    if (colorsChanged()) {
+      for (const art of $$('[data-token]')) {
+        const name = art.dataset.token as TokenName;
+        for (const b of $$<HTMLElement>('[data-mode]', art)) {
+          const hex = (b.dataset.mode === 'light' ? L : D)[name];
+          paintSwatch(b, hex, `${b.dataset.mode} ${name}, ${hex}`);
+          b.setAttribute('aria-label', `Copy ${b.dataset.mode} ${name}, ${hex}`);
+          b.querySelector<HTMLElement>('i')?.style.setProperty('--c', hex);
+          const label = b.querySelector('.hex');
+          if (label) label.textContent = hex.toLowerCase();
+        }
+      }
+      for (const row of $$('[data-pair]')) {
+        const [fg, bg] = row.dataset.pair!.split('-') as [TokenName, TokenName];
+        const cells = $$('[role=cell]', row);
+        [L, D].forEach((t, i) => {
+          const r = contrast(t[fg], t[bg]);
+          const level = wcagLevel(r);
+          const cell = cells[i + 1];
+          cell.querySelector('b')!.textContent = fmt(r);
+          const em = cell.querySelector('em')!;
+          em.textContent = level ?? 'Fail';
+          em.classList.toggle('fail', !level);
+        });
+      }
+      const ink = (mode === 'light' ? L : D).ink.toUpperCase();
+      const mono = liveEl('specimen')?.querySelector('.mono-line');
+      if (mono) mono.textContent = `IBM Plex Mono 400 / 600 · ${ink} · ${formatOklch(ink)}`;
+    }
+
+    if (p) {
+      const ui = assignRoles(p.colors);
+      for (const b of $$('[data-role]')) {
+        const role = b.dataset.role as keyof typeof ui;
+        const hex = ui[role];
+        paintSwatch(b, hex, `${role}, ${hex}`);
+        b.querySelector<HTMLElement>('i')?.style.setProperty('--c', hex);
+        b.querySelector('.hex')!.textContent = hex;
+      }
+      const br = brandRoles(p.colors);
+      for (const b of $$('[data-brand-role]')) {
+        const role = b.dataset.brandRole as keyof typeof br;
+        const hex = br[role];
+        paintSwatch(b, hex, `${role}, ${hex}`);
+        b.style.setProperty('--c', hex);
+        b.style.setProperty('--on', inkOn(hex));
+        b.querySelector('.hex')!.textContent = hex;
+      }
+      const mini = liveEl('roles')?.querySelector<HTMLElement>('.mini');
+      if (mini) {
+        mini.style.cssText = `--p:${br.paper};--t:${br.text};--a:${br.primary};--s:${br.surface}`;
+        mini.querySelector('b')!.textContent = p.title;
+      }
+      const link = liveEl('sample-link');
+      if (link) {
+        link.textContent = p.title;
+        link.setAttribute('href', p.url);
+      }
+
+      // Stage chips, cloned from the shipped ones so they keep their styles.
+      const row = liveEl('chips');
+      const closed = row?.querySelector('.stage-chip:not(.open)');
+      const open = row?.querySelector('.stage-chip.open');
+      if (row && closed && open) {
+        row.replaceChildren(
+          ...p.colors.map((c, i) => {
+            const chip = (i === 1 ? open : closed).cloneNode(true) as HTMLElement;
+            chip.style.cssText = `--c:${c.hex};--on:${inkOn(c.hex)}`;
+            const [b, hex] = [chip.querySelector('b')!, chip.querySelector('.hex')];
+            if (i === 1) {
+              b.textContent = c.name ?? c.role ?? 'Color';
+              if (hex) hex.textContent = c.hex;
+            } else b.textContent = String(Math.round(oklch(c.hex).l * 100));
+            return chip;
+          }),
+        );
+      }
+
+      // Do and don't: a light chromatic chip from this palette, when it has one.
+      const chip = p.colors
+        .map((c) => c.hex)
+        .filter((h) => oklch(h).c > 0.08 && oklch(h).l > 0.78)
+        .sort((x, y) => oklch(y).c - oklch(x).c)[0];
+      if (chip) {
+        const good = inkOn(chip);
+        const bad = good === '#000000' ? '#FFFFFF' : '#000000';
+        for (const [k, ink] of [['do', good], ['dont', bad]] as const) {
+          const el = document.querySelector<HTMLElement>(`[data-dd="${k}"]`);
+          if (!el) continue;
+          el.style.background = chip;
+          el.style.color = ink;
+          el.querySelector('.hex')!.textContent = fmt(contrast(chip, ink));
+        }
+      }
+    }
+
+    if (a) {
+      const tint = document.querySelector<HTMLElement>('[data-dd="tint"]');
+      if (tint) tint.style.cssText = `background:${a};border-color:${a};color:${inkOn(a)}`;
+      const fb = liveEl('feedback');
+      if (fb) {
+        fb.querySelector<HTMLElement>('.toast-static i')!.style.background = a;
+        fb.querySelector('.toast-static span')!.textContent = `Copied ${a}`;
+        paintSwatch(fb.querySelector<HTMLElement>('[data-copy]')!, a, a);
+      }
+    }
+
+    const t = state.type;
+    if (t) {
+      const same = t.heading === t.body;
+      liveEl('type-stat')!.textContent = same ? `${t.heading}, headings at ${t.weight}` : `${t.heading} and ${t.body}`;
+      liveEl('type-intro')!.textContent =
+        `${same ? `${t.heading} throughout` : `${t.heading} for headings and ${t.body} for text`}, on a ${t.ratio} scale from a ${t.base}px base. IBM Plex Mono appears only where values are printed as specimens.`;
+      const meta = liveEl('display-meta');
+      if (meta) meta.textContent = `clamp(2.5rem, 7vw, 5.5rem) · ${t.weight} · −0.045em · 0.92`;
+      const family = liveEl('specimen')?.querySelector('.family');
+      if (family) family.textContent = same ? t.heading : `${t.heading} / ${t.body}`;
+      if (scaled(t)) {
+        const sizes = Object.fromEntries(stepsOf(t).map(([n, v]) => [n.slice(2), v]));
+        for (const el of $$('[data-step]')) {
+          const role = el.textContent!.split(' · ').slice(1).join(' · ').trim();
+          el.textContent = `${sizes[el.dataset.step!]} · ${role}`;
+        }
+      }
+    }
+
+    if (colorsChanged() || t) {
+      const block = tokenBlock();
+      const code = liveEl('tokens-code');
+      if (code) {
+        code.querySelector('code')!.textContent = block;
+        code.querySelector<HTMLElement>('[data-copy]')!.dataset.copy = block;
+      }
+      const intro = liveEl('tokens-intro');
+      if (intro) intro.textContent = 'Your customized :root block and its dark override, ready to paste over the one in src/styles/global.css.';
+    }
+  }
+
+  // The mark starts unpinned (cycling), so a first render with nothing chosen sends nothing.
+  let pinned = 'null';
+  function pinLogo() {
+    const logo = document.querySelector<HTMLElement>('.logo-live');
+    if (!logo) return;
+    const p = palette();
+    const fills = (r: ReturnType<typeof logoRamp>) => [r.ground, ...r.bands, r.ink];
+    const detail =
+      state.tone === 'mono'
+        ? { title: 'Monochrome', fills: fills(MONO) }
+        : state.tone === 'palette' && p
+          ? { title: p.title, url: p.url, fills: fills(logoRamp(p.colors.map((c) => c.hex))) }
+          : null;
+    const key = JSON.stringify(detail);
+    if (key === pinned) return;
+    pinned = key;
+    logo.dispatchEvent(new CustomEvent('logo:pin', { detail }));
+  }
+
+  // ---------------------------------------------------------------------------
+  // The panel
+  // ---------------------------------------------------------------------------
+  function syncPanel() {
+    const p = palette();
+    const link = $<HTMLAnchorElement>('[data-pal-link]');
+    link.textContent = p ? p.title : 'Cores gray';
+    if (p) link.href = p.url;
+    else link.removeAttribute('href');
+    $('[data-pal-chips]').replaceChildren(
+      ...(p ? p.colors.map((c) => c.hex) : TOKEN_NAMES.map((n) => DEFAULTS[editMode()][n])).map((hex) => {
+        const i = document.createElement('i');
+        i.style.background = hex;
+        i.title = hex;
+        return i;
+      }),
+    );
+    $$<HTMLButtonElement>('[data-mode-set]', panel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeSet === state.mode)));
+
+    const mode = editMode();
+    const t = tokens(mode);
+    const a = accent() ?? t.ink;
+    $('[data-edit-note]').textContent = `Editing the ${mode} values. Change ground or ink and the rest follow.`;
+    for (const input of $$<HTMLInputElement>('[data-tok]', panel)) {
+      const name = input.dataset.tok!;
+      const hex = name === 'accent' ? a : t[name as TokenName];
+      if (document.activeElement !== input) input.value = hex.toLowerCase();
+      $(`[data-tok-hex="${name}"]`).textContent = hex.toUpperCase();
+      const ratio = $(`[data-tok-ratio="${name}"]`);
+      ratio.textContent =
+        name === 'ink' || name === 'muted' ? fmt(contrast(hex, t.ground)) : name === 'accent' ? `${fmt(contrast(hex, inkOn(hex)))} ink` : '';
+      ratio.classList.toggle('low', (name === 'ink' || name === 'muted') && contrast(hex, t.ground) < 4.5);
+    }
+    $('[data-reset-colors]').hidden = !hasEdits() && !state.edits.accent;
+
+    const ty = state.type ?? DEFAULT_TYPE;
+    $<HTMLSelectElement>('[data-pairing]').value = String(ty.pairing);
+    for (const input of $$<HTMLInputElement>('[data-family]', panel)) {
+      if (document.activeElement !== input) input.value = ty[input.dataset.family as 'heading' | 'body'];
+    }
+    $<HTMLInputElement>('[data-type="weight"]').value = String(ty.weight);
+    $<HTMLInputElement>('[data-type="base"]').value = String(ty.base);
+    $<HTMLSelectElement>('[data-type="ratio"]').value = String(ty.ratio);
+    $('[data-out="weight"]').textContent = String(ty.weight);
+    $('[data-out="base"]').textContent = `${ty.base}px`;
+
+    const name = $<HTMLInputElement>('[data-name-input]');
+    if (document.activeElement !== name) name.value = state.name;
+    $$<HTMLButtonElement>('[data-tone]', panel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tone === state.tone)));
+    $('[data-art-clear]').hidden = !state.art;
+    $('[data-art-label]').textContent = state.art ? 'Replace your mark' : 'Upload your mark';
+
+    $('[data-copy-css]').dataset.copy = tokenBlock();
+  }
+
+  const style =
+    document.getElementById('play-css') ?? document.head.appendChild(Object.assign(document.createElement('style'), { id: 'play-css' }));
+
+  function persist(css: string) {
+    const blank = !css && !state.art && state.name === 'Cores' && state.tone === 'palette';
+    try {
+      if (blank) return localStorage.removeItem(KEY);
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ state, css }));
+      } catch {
+        // Too big with the mark: keep everything else.
+        localStorage.setItem(KEY, JSON.stringify({ state: { ...state, art: null }, css }));
+      }
+    } catch {}
+  }
+
+  // Several changes in one task (a reset, say) apply once.
+  let queued = false;
+  function apply() {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      const css = buildCss();
+      style.textContent = css;
+      document.documentElement.toggleAttribute('data-play', !!css);
+      render();
+      syncPanel();
+      persist(css);
+    });
+  }
+
+  function setPalette(id: string | null) {
+    state.p = id;
+    // Edits belong to the palette they were made on.
+    state.edits = { light: {}, dark: {} };
+    const url = new URL(location.href);
+    if (id) url.searchParams.set('p', id);
+    else url.searchParams.delete('p');
+    history.replaceState(history.state, '', url);
+    apply();
+  }
+
+  const step = (d: number) => {
+    const i = state.p ? palettes.findIndex((p) => p.id === state.p) : d > 0 ? -1 : 0;
+    setPalette(palettes[(i + d + palettes.length) % palettes.length].id);
+  };
+
+  panel.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    const pal = b.dataset.pal;
+    if (pal === 'prev') step(-1);
+    else if (pal === 'next') step(1);
+    else if (pal === 'shuffle') {
+      let id = state.p;
+      while (id === state.p) id = palettes[Math.floor(Math.random() * palettes.length)].id;
+      setPalette(id);
+    } else if (pal === 'none') setPalette(null);
+    else if (b.dataset.modeSet) {
+      state.mode = b.dataset.modeSet as State['mode'];
+      apply();
+    } else if (b.dataset.tone) {
+      state.tone = b.dataset.tone as Tone;
+      apply();
+    } else if (b.hasAttribute('data-reset-colors')) {
+      state.edits = { light: {}, dark: {} };
+      apply();
+    } else if (b.hasAttribute('data-art-clear')) {
+      state.art = null;
+      apply();
+    } else if (b.hasAttribute('data-reset-all')) {
+      state = fresh();
+      setPalette(null);
+      setStatus('');
+    } else if (b.hasAttribute('data-close')) open(false);
+  });
+
+  const search = $<HTMLInputElement>('[data-pal-search]');
+  search.addEventListener('change', () => {
+    const q = search.value.trim().toLowerCase();
+    if (!q) return;
+    const hit = palettes.find((p) => p.title.toLowerCase() === q) ?? palettes.find((p) => p.title.toLowerCase().includes(q));
+    if (hit) {
+      setPalette(hit.id);
+      search.value = '';
+    }
+  });
+
+  panel.addEventListener('input', (e) => {
+    const input = e.target as HTMLInputElement;
+    if (input.dataset.tok) {
+      const name = input.dataset.tok;
+      const hex = input.value.toUpperCase();
+      if (name === 'accent') state.edits.accent = hex;
+      else state.edits[editMode()][name as TokenName] = hex;
+      apply();
+    } else if (input.dataset.type === 'weight' || input.dataset.type === 'base') {
+      setType({ ...(state.type ?? DEFAULT_TYPE), [input.dataset.type]: +input.value });
+    } else if (input.hasAttribute('data-name-input')) {
+      state.name = input.value;
+      apply();
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // Type: fonts load from Google Fonts before they are applied.
+  // ---------------------------------------------------------------------------
+  const setStatus = (text: string) => ($('[data-type-status]').textContent = text);
+  const isDefault = (t: TypeState) =>
+    (Object.keys(DEFAULT_TYPE) as (keyof TypeState)[]).every((k) => t[k] === DEFAULT_TYPE[k]);
+  function setType(t: TypeState) {
+    state.type = isDefault(t) ? null : t;
+    apply();
+  }
+
+  let request = 0;
+  async function useFamilies(next: TypeState) {
+    const mine = ++request;
+    setStatus('Loading fonts…');
+    const results = await Promise.all(
+      [next.heading, next.body].map(async (f) => (loaded.has(f) ? '' : await loadGoogleHref(f))),
+    );
+    if (mine !== request) return;
+    const failed = [next.heading, next.body].filter((_, i) => results[i] === null);
+    if (failed.length) {
+      setStatus(`Google Fonts has no family called ${failed.join(' or ')}.`);
+      syncPanel();
+      return;
+    }
+    state.fonts = [...new Set([...state.fonts, ...results.filter((r): r is string => !!r)])];
+    setStatus('');
+    setType(next);
+  }
+
+  $<HTMLSelectElement>('[data-pairing]').addEventListener('change', (e) => {
+    const i = +(e.target as HTMLSelectElement).value;
+    const p = pairings[i];
+    const weight = i === 0 ? 800 : p.weight <= 400 ? 400 : Math.min(900, p.weight + 200);
+    useFamilies({ ...(state.type ?? DEFAULT_TYPE), pairing: i, heading: p.heading, body: p.body, weight });
+  });
+  for (const input of $$<HTMLInputElement>('[data-family]', panel)) {
+    input.addEventListener('change', () => {
+      const family = input.value.trim().replace(/\s+/g, ' ');
+      if (!family) return syncPanel();
+      const cur = state.type ?? DEFAULT_TYPE;
+      const next = { ...cur, [input.dataset.family!]: family };
+      // A hand-picked family no longer matches a preset.
+      const match = pairings.findIndex((p) => p.heading === next.heading && p.body === next.body);
+      useFamilies({ ...next, pairing: match === -1 ? cur.pairing : match });
+    });
+  }
+  $<HTMLSelectElement>('[data-type="ratio"]').addEventListener('change', (e) =>
+    setType({ ...(state.type ?? DEFAULT_TYPE), ratio: +(e.target as HTMLSelectElement).value }),
+  );
+
+  // ---------------------------------------------------------------------------
+  // Logo upload
+  // ---------------------------------------------------------------------------
+  $<HTMLInputElement>('[data-art]').addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || !file.type.startsWith('image/')) return;
+    try {
+      state.art = await readArt(file);
+      apply();
+    } catch {
+      $('[data-art-label]').textContent = 'That image could not be read';
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // Opening, and the page's own palette marks
+  // ---------------------------------------------------------------------------
+  function open(show: boolean) {
+    panel.hidden = !show;
+    toggle.setAttribute('aria-expanded', String(show));
+    document.documentElement.toggleAttribute('data-play-open', show);
+    try {
+      localStorage.setItem(`${KEY}-open`, show ? '1' : '0');
+    } catch {}
+    if (show) {
+      syncPanel();
+      $<HTMLButtonElement>('[data-close]').focus({ preventScroll: true });
+    } else toggle.focus({ preventScroll: true });
+  }
+  toggle.addEventListener('click', () => open(panel.hidden));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) open(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-try]');
+    if (!b) return;
+    setPalette(b.dataset.try || null);
+    if (panel.hidden) open(true);
+  });
+
+  dark.addEventListener('change', apply);
+
+  let wasOpen = false;
+  try {
+    wasOpen = localStorage.getItem(`${KEY}-open`) === '1';
+  } catch {}
+  if (wasOpen || asked) {
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.setAttribute('data-play-open', '');
+  }
+  apply();
+</script>
+
+<style>
+  .play-toggle {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ground);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 500;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+    cursor: pointer;
+  }
+
+  .play-toggle svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .play-toggle[aria-expanded='true'] {
+    display: none;
+  }
+
+  .play {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    width: min(22rem, 100vw);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--rule);
+    background: var(--ground);
+    color: var(--ink);
+    font-size: var(--step--1);
+  }
+
+  .play[hidden] {
+    display: none;
+  }
+
+  /* Leave room for the panel when there is width to spare */
+  @media (min-width: 1100px) {
+    :global(html[data-play-open]) :global(.shell) {
+      margin-right: 22rem;
+    }
+  }
+
+  .play-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .play-head div {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .play-head b {
+    font-size: var(--step-0);
+  }
+
+  .play-head span {
+    color: var(--muted);
+  }
+
+  .play-body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .group {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h2 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .pal-now {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .pal-now a {
+    font-size: var(--step-0);
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .pal-now a[href]:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pal-chips {
+    display: flex;
+    height: 1.75rem;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .pal-chips :global(i) {
+    flex: 1;
+  }
+
+  .row {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.25rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--raised);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    border-color: var(--muted);
+  }
+
+  .btn.grow {
+    flex: 1;
+  }
+
+  .btn.primary {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .file {
+    position: relative;
+  }
+
+  .file input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .file:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .icon:hover {
+    background: var(--raised);
+  }
+
+  .icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .field > span {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+  }
+
+  .field output {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field input:not([type='range']),
+  .field select {
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0 0.65rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--raised);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .field input[type='range'] {
+    width: 100%;
+    accent-color: var(--ink);
+  }
+
+  .seg {
+    display: flex;
+    padding: 0.2rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+
+  .seg button {
+    flex: 1;
+    min-height: 1.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .seg button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .hint {
+    color: var(--muted);
+  }
+
+  .hint:empty {
+    display: none;
+  }
+
+  .toks {
+    display: grid;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+
+  .tok {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.65rem;
+    cursor: pointer;
+  }
+
+  .tok + .tok {
+    border-top: 1px solid var(--rule);
+  }
+
+  .tok input {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+  }
+
+  .tok input::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  .tok input::-webkit-color-swatch {
+    border: 0;
+    border-radius: 5px;
+  }
+
+  .tok input::-moz-color-swatch {
+    border: 0;
+    border-radius: 5px;
+  }
+
+  .tok-text,
+  .tok-val {
+    display: grid;
+    gap: 0.05rem;
+    line-height: 1.25;
+  }
+
+  .tok-text small,
+  .tok-val small {
+    color: var(--muted);
+  }
+
+  .tok-val {
+    justify-items: end;
+  }
+
+  .tok-val code {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+  }
+
+  .tok-val small.low {
+    color: #c0392b;
+  }
+
+  .link {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .play-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Phones: a sheet from the bottom, so the page stays in view above it */
+  @media (max-width: 760px) {
+    .play {
+      top: auto;
+      width: 100%;
+      height: min(70vh, 36rem);
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -8px 32px rgb(0 0 0 / 0.18);
+    }
+
+    .play-toggle {
+      right: 1rem;
+      bottom: 1rem;
+    }
+  }
+</style>

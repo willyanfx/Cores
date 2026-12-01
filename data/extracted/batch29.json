@@ -1,0 +1,700 @@
+[
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 0,
+  "title": "Paper Soot Pigment",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#F9F5EE",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#13110F",
+    "name": "Soot",
+    "role": "text"
+   },
+   {
+    "hex": "#BA3B2C",
+    "name": "Cinnabar",
+    "role": "danger"
+   },
+   {
+    "hex": "#B03F64",
+    "name": "Madder",
+    "role": "accent"
+   },
+   {
+    "hex": "#875D81",
+    "name": "Mauve",
+    "role": null
+   },
+   {
+    "hex": "#586B9F",
+    "name": "Lapis",
+    "role": null
+   },
+   {
+    "hex": "#25769B",
+    "name": "Prussian",
+    "role": "info"
+   },
+   {
+    "hex": "#1A7F63",
+    "name": "Malachite",
+    "role": "success"
+   },
+   {
+    "hex": "#C49932",
+    "name": "Gamboge",
+    "role": "warning"
+   },
+   {
+    "hex": "#A65313",
+    "name": "Ochre",
+    "role": "primary"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "ui",
+   "system",
+   "earthy",
+   "brand"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 1,
+  "title": "Pigment Neutral Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#EFEDE9",
+    "name": "Neutral 50",
+    "role": null
+   },
+   {
+    "hex": "#E5E1DD",
+    "name": "Neutral 100",
+    "role": null
+   },
+   {
+    "hex": "#D4D0CB",
+    "name": "Neutral 200",
+    "role": null
+   },
+   {
+    "hex": "#C1BDB7",
+    "name": "Neutral 300",
+    "role": null
+   },
+   {
+    "hex": "#A8A49E",
+    "name": "Neutral 400",
+    "role": null
+   },
+   {
+    "hex": "#8E8A84",
+    "name": "Neutral 500",
+    "role": null
+   },
+   {
+    "hex": "#75726C",
+    "name": "Neutral 600",
+    "role": null
+   },
+   {
+    "hex": "#5B5853",
+    "name": "Neutral 700",
+    "role": null
+   },
+   {
+    "hex": "#423F3B",
+    "name": "Neutral 800",
+    "role": null
+   },
+   {
+    "hex": "#2B2925",
+    "name": "Neutral 900",
+    "role": null
+   },
+   {
+    "hex": "#1E1C19",
+    "name": "Neutral 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 2,
+  "title": "Pigment Cinnabar Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#FEF1EE",
+    "name": "Cinnabar 50",
+    "role": null
+   },
+   {
+    "hex": "#FFE1DA",
+    "name": "Cinnabar 100",
+    "role": null
+   },
+   {
+    "hex": "#FEC2B5",
+    "name": "Cinnabar 200",
+    "role": null
+   },
+   {
+    "hex": "#FE9A86",
+    "name": "Cinnabar 300",
+    "role": null
+   },
+   {
+    "hex": "#F17661",
+    "name": "Cinnabar 400",
+    "role": null
+   },
+   {
+    "hex": "#D65743",
+    "name": "Cinnabar 500",
+    "role": null
+   },
+   {
+    "hex": "#BA3B2C",
+    "name": "Cinnabar 600",
+    "role": null
+   },
+   {
+    "hex": "#9E2D21",
+    "name": "Cinnabar 700",
+    "role": null
+   },
+   {
+    "hex": "#7D1D15",
+    "name": "Cinnabar 800",
+    "role": null
+   },
+   {
+    "hex": "#5B0F0B",
+    "name": "Cinnabar 900",
+    "role": null
+   },
+   {
+    "hex": "#3D0705",
+    "name": "Cinnabar 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 3,
+  "title": "Pigment Madder Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#FEF1F3",
+    "name": "Madder 50",
+    "role": null
+   },
+   {
+    "hex": "#FEE0E5",
+    "name": "Madder 100",
+    "role": null
+   },
+   {
+    "hex": "#FEBFCB",
+    "name": "Madder 200",
+    "role": null
+   },
+   {
+    "hex": "#F898AF",
+    "name": "Madder 300",
+    "role": null
+   },
+   {
+    "hex": "#E77795",
+    "name": "Madder 400",
+    "role": null
+   },
+   {
+    "hex": "#CC597B",
+    "name": "Madder 500",
+    "role": null
+   },
+   {
+    "hex": "#B03F64",
+    "name": "Madder 600",
+    "role": null
+   },
+   {
+    "hex": "#963154",
+    "name": "Madder 700",
+    "role": null
+   },
+   {
+    "hex": "#752140",
+    "name": "Madder 800",
+    "role": null
+   },
+   {
+    "hex": "#55132D",
+    "name": "Madder 900",
+    "role": null
+   },
+   {
+    "hex": "#380A1C",
+    "name": "Madder 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 4,
+  "title": "Pigment Mauve Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#F9F2F7",
+    "name": "Mauve 50",
+    "role": null
+   },
+   {
+    "hex": "#F2E4EE",
+    "name": "Mauve 100",
+    "role": null
+   },
+   {
+    "hex": "#E3CADE",
+    "name": "Mauve 200",
+    "role": null
+   },
+   {
+    "hex": "#D0ACC9",
+    "name": "Mauve 300",
+    "role": null
+   },
+   {
+    "hex": "#BB90B3",
+    "name": "Mauve 400",
+    "role": null
+   },
+   {
+    "hex": "#A1759A",
+    "name": "Mauve 500",
+    "role": null
+   },
+   {
+    "hex": "#875D81",
+    "name": "Mauve 600",
+    "role": null
+   },
+   {
+    "hex": "#714C6D",
+    "name": "Mauve 700",
+    "role": null
+   },
+   {
+    "hex": "#583954",
+    "name": "Mauve 800",
+    "role": null
+   },
+   {
+    "hex": "#3F273C",
+    "name": "Mauve 900",
+    "role": null
+   },
+   {
+    "hex": "#281726",
+    "name": "Mauve 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 5,
+  "title": "Pigment Lapis Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#F1F4FD",
+    "name": "Lapis 50",
+    "role": null
+   },
+   {
+    "hex": "#E2E8F9",
+    "name": "Lapis 100",
+    "role": null
+   },
+   {
+    "hex": "#C6D2F1",
+    "name": "Lapis 200",
+    "role": null
+   },
+   {
+    "hex": "#A7B8E4",
+    "name": "Lapis 300",
+    "role": null
+   },
+   {
+    "hex": "#8A9FD3",
+    "name": "Lapis 400",
+    "role": null
+   },
+   {
+    "hex": "#6F84B9",
+    "name": "Lapis 500",
+    "role": null
+   },
+   {
+    "hex": "#586B9F",
+    "name": "Lapis 600",
+    "role": null
+   },
+   {
+    "hex": "#485987",
+    "name": "Lapis 700",
+    "role": null
+   },
+   {
+    "hex": "#35436A",
+    "name": "Lapis 800",
+    "role": null
+   },
+   {
+    "hex": "#242F4D",
+    "name": "Lapis 900",
+    "role": null
+   },
+   {
+    "hex": "#151D32",
+    "name": "Lapis 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 6,
+  "title": "Pigment Prussian Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#ECF6FC",
+    "name": "Prussian 50",
+    "role": null
+   },
+   {
+    "hex": "#D8ECF7",
+    "name": "Prussian 100",
+    "role": null
+   },
+   {
+    "hex": "#B3D9ED",
+    "name": "Prussian 200",
+    "role": null
+   },
+   {
+    "hex": "#87C2E0",
+    "name": "Prussian 300",
+    "role": null
+   },
+   {
+    "hex": "#62AACE",
+    "name": "Prussian 400",
+    "role": null
+   },
+   {
+    "hex": "#418FB5",
+    "name": "Prussian 500",
+    "role": null
+   },
+   {
+    "hex": "#25769B",
+    "name": "Prussian 600",
+    "role": null
+   },
+   {
+    "hex": "#186384",
+    "name": "Prussian 700",
+    "role": null
+   },
+   {
+    "hex": "#0A4B67",
+    "name": "Prussian 800",
+    "role": null
+   },
+   {
+    "hex": "#02354B",
+    "name": "Prussian 900",
+    "role": null
+   },
+   {
+    "hex": "#012131",
+    "name": "Prussian 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 7,
+  "title": "Pigment Malachite Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#ECF8F2",
+    "name": "Malachite 50",
+    "role": null
+   },
+   {
+    "hex": "#D8EFE4",
+    "name": "Malachite 100",
+    "role": null
+   },
+   {
+    "hex": "#B3DECB",
+    "name": "Malachite 200",
+    "role": null
+   },
+   {
+    "hex": "#87C9AE",
+    "name": "Malachite 300",
+    "role": null
+   },
+   {
+    "hex": "#60B394",
+    "name": "Malachite 400",
+    "role": null
+   },
+   {
+    "hex": "#3C997A",
+    "name": "Malachite 500",
+    "role": null
+   },
+   {
+    "hex": "#1A7F63",
+    "name": "Malachite 600",
+    "role": null
+   },
+   {
+    "hex": "#066B52",
+    "name": "Malachite 700",
+    "role": null
+   },
+   {
+    "hex": "#03523F",
+    "name": "Malachite 800",
+    "role": null
+   },
+   {
+    "hex": "#023A2C",
+    "name": "Malachite 900",
+    "role": null
+   },
+   {
+    "hex": "#00251B",
+    "name": "Malachite 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 8,
+  "title": "Pigment Gamboge Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#FAF4E6",
+    "name": "Gamboge 50",
+    "role": null
+   },
+   {
+    "hex": "#F3E8CD",
+    "name": "Gamboge 100",
+    "role": null
+   },
+   {
+    "hex": "#E7D09E",
+    "name": "Gamboge 200",
+    "role": null
+   },
+   {
+    "hex": "#D7B466",
+    "name": "Gamboge 300",
+    "role": null
+   },
+   {
+    "hex": "#C49932",
+    "name": "Gamboge 400",
+    "role": null
+   },
+   {
+    "hex": "#A97E08",
+    "name": "Gamboge 500",
+    "role": null
+   },
+   {
+    "hex": "#8B6603",
+    "name": "Gamboge 600",
+    "role": null
+   },
+   {
+    "hex": "#755501",
+    "name": "Gamboge 700",
+    "role": null
+   },
+   {
+    "hex": "#5A4001",
+    "name": "Gamboge 800",
+    "role": null
+   },
+   {
+    "hex": "#412C01",
+    "name": "Gamboge 900",
+    "role": null
+   },
+   {
+    "hex": "#2A1B01",
+    "name": "Gamboge 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/guanmo_ai/status/2127727617197650378",
+  "index": 9,
+  "title": "Pigment Ochre Ramp",
+  "code": null,
+  "credit": "@guanmo_ai",
+  "colors": [
+   {
+    "hex": "#FFF2E9",
+    "name": "Ochre 50",
+    "role": null
+   },
+   {
+    "hex": "#FDE3D2",
+    "name": "Ochre 100",
+    "role": null
+   },
+   {
+    "hex": "#F7C7AA",
+    "name": "Ochre 200",
+    "role": null
+   },
+   {
+    "hex": "#EDA77B",
+    "name": "Ochre 300",
+    "role": null
+   },
+   {
+    "hex": "#DB8954",
+    "name": "Ochre 400",
+    "role": null
+   },
+   {
+    "hex": "#C16C32",
+    "name": "Ochre 500",
+    "role": null
+   },
+   {
+    "hex": "#A65313",
+    "name": "Ochre 600",
+    "role": null
+   },
+   {
+    "hex": "#8D4305",
+    "name": "Ochre 700",
+    "role": null
+   },
+   {
+    "hex": "#6E3100",
+    "name": "Ochre 800",
+    "role": null
+   },
+   {
+    "hex": "#502100",
+    "name": "Ochre 900",
+    "role": null
+   },
+   {
+    "hex": "#341301",
+    "name": "Ochre 950",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

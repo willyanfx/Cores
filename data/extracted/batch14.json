@@ -1,0 +1,872 @@
+[
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 0,
+  "title": "Graphite Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#D3D5D8",
+    "name": "Graphite 0%",
+    "role": null
+   },
+   {
+    "hex": "#8A8E93",
+    "name": "Graphite 33%",
+    "role": null
+   },
+   {
+    "hex": "#3A3E43",
+    "name": "Graphite 67%",
+    "role": null
+   },
+   {
+    "hex": "#040507",
+    "name": "Graphite 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#D3D5D8",
+    "#8A8E93",
+    "#3A3E43",
+    "#040507"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 1,
+  "title": "Titanium Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#E3E1DD",
+    "name": "Titanium 0%",
+    "role": null
+   },
+   {
+    "hex": "#ABA7A1",
+    "name": "Titanium 33%",
+    "role": null
+   },
+   {
+    "hex": "#6B6863",
+    "name": "Titanium 67%",
+    "role": null
+   },
+   {
+    "hex": "#2B2926",
+    "name": "Titanium 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E3E1DD",
+    "#ABA7A1",
+    "#6B6863",
+    "#2B2926"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 2,
+  "title": "Aluminum Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#E6EDF4",
+    "name": "Aluminum 0%",
+    "role": null
+   },
+   {
+    "hex": "#AFBDCB",
+    "name": "Aluminum 33%",
+    "role": null
+   },
+   {
+    "hex": "#6E7E8F",
+    "name": "Aluminum 67%",
+    "role": null
+   },
+   {
+    "hex": "#2A3441",
+    "name": "Aluminum 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E6EDF4",
+    "#AFBDCB",
+    "#6E7E8F",
+    "#2A3441"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "cool",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 3,
+  "title": "Steel Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#D6DEE6",
+    "name": "Steel 0%",
+    "role": null
+   },
+   {
+    "hex": "#8E9CAB",
+    "name": "Steel 33%",
+    "role": null
+   },
+   {
+    "hex": "#4D5A68",
+    "name": "Steel 67%",
+    "role": null
+   },
+   {
+    "hex": "#18202A",
+    "name": "Steel 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#D6DEE6",
+    "#8E9CAB",
+    "#4D5A68",
+    "#18202A"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "cool",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 4,
+  "title": "Silver Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#FAFAFA",
+    "name": "Silver 0%",
+    "role": null
+   },
+   {
+    "hex": "#CDCDCE",
+    "name": "Silver 33%",
+    "role": null
+   },
+   {
+    "hex": "#8B8B8E",
+    "name": "Silver 67%",
+    "role": null
+   },
+   {
+    "hex": "#2F2F32",
+    "name": "Silver 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FAFAFA",
+    "#CDCDCE",
+    "#8B8B8E",
+    "#2F2F32"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "minimal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 5,
+  "title": "Platinum Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#F5F1E9",
+    "name": "Platinum 0%",
+    "role": null
+   },
+   {
+    "hex": "#D8CDBD",
+    "name": "Platinum 33%",
+    "role": null
+   },
+   {
+    "hex": "#A69884",
+    "name": "Platinum 67%",
+    "role": null
+   },
+   {
+    "hex": "#5C5040",
+    "name": "Platinum 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F5F1E9",
+    "#D8CDBD",
+    "#A69884",
+    "#5C5040"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "warm",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 6,
+  "title": "Gold Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#F6E7B8",
+    "name": "Gold 0%",
+    "role": null
+   },
+   {
+    "hex": "#DDB866",
+    "name": "Gold 33%",
+    "role": null
+   },
+   {
+    "hex": "#A87B2C",
+    "name": "Gold 67%",
+    "role": null
+   },
+   {
+    "hex": "#4A3210",
+    "name": "Gold 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F6E7B8",
+    "#DDB866",
+    "#A87B2C",
+    "#4A3210"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "warm",
+   "yellow"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 7,
+  "title": "Brass Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#ECE2B6",
+    "name": "Brass 0%",
+    "role": null
+   },
+   {
+    "hex": "#C9B26A",
+    "name": "Brass 33%",
+    "role": null
+   },
+   {
+    "hex": "#8C7535",
+    "name": "Brass 67%",
+    "role": null
+   },
+   {
+    "hex": "#3B3014",
+    "name": "Brass 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#ECE2B6",
+    "#C9B26A",
+    "#8C7535",
+    "#3B3014"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "warm",
+   "yellow",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 8,
+  "title": "Bronze Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#EBCFA8",
+    "name": "Bronze 0%",
+    "role": null
+   },
+   {
+    "hex": "#BD8A55",
+    "name": "Bronze 33%",
+    "role": null
+   },
+   {
+    "hex": "#7A4F2A",
+    "name": "Bronze 67%",
+    "role": null
+   },
+   {
+    "hex": "#2C190B",
+    "name": "Bronze 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#EBCFA8",
+    "#BD8A55",
+    "#7A4F2A",
+    "#2C190B"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "warm",
+   "orange",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aecyydesign/status/2127416232051613829",
+  "index": 9,
+  "title": "Copper Metal Gradient",
+  "code": null,
+  "credit": "@aecyydesign",
+  "colors": [
+   {
+    "hex": "#F4CDB6",
+    "name": "Copper 0%",
+    "role": null
+   },
+   {
+    "hex": "#D98B62",
+    "name": "Copper 33%",
+    "role": null
+   },
+   {
+    "hex": "#9C4F2E",
+    "name": "Copper 67%",
+    "role": null
+   },
+   {
+    "hex": "#3E1A0D",
+    "name": "Copper 100%",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F4CDB6",
+    "#D98B62",
+    "#9C4F2E",
+    "#3E1A0D"
+   ]
+  ],
+  "tags": [
+   "metallic",
+   "gradient",
+   "neutral",
+   "monochrome",
+   "warm",
+   "orange"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/UltraLinx/status/2127328228058820945",
+  "index": 0,
+  "title": "Gray Shades",
+  "code": null,
+  "credit": "@UltraLinx",
+  "colors": [
+   {
+    "hex": "#FFFFFF",
+    "name": "Gray 0",
+    "role": "background"
+   },
+   {
+    "hex": "#FAFAFA",
+    "name": "Gray 50",
+    "role": null
+   },
+   {
+    "hex": "#F5F5F5",
+    "name": "Gray 100",
+    "role": null
+   },
+   {
+    "hex": "#E5E5E5",
+    "name": "Gray 200",
+    "role": null
+   },
+   {
+    "hex": "#D4D4D4",
+    "name": "Gray 300",
+    "role": null
+   },
+   {
+    "hex": "#A1A1A1",
+    "name": "Gray 400",
+    "role": null
+   },
+   {
+    "hex": "#737373",
+    "name": "Gray 500",
+    "role": null
+   },
+   {
+    "hex": "#525252",
+    "name": "Gray 600",
+    "role": null
+   },
+   {
+    "hex": "#404040",
+    "name": "Gray 700",
+    "role": null
+   },
+   {
+    "hex": "#262626",
+    "name": "Gray 800",
+    "role": null
+   },
+   {
+    "hex": "#171717",
+    "name": "Gray 900",
+    "role": null
+   },
+   {
+    "hex": "#0A0A0A",
+    "name": "Gray 950",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "neutral",
+   "gray",
+   "monochrome",
+   "minimal",
+   "scale"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/UltraLinx/status/2127328228058820945",
+  "index": 1,
+  "title": "Slate Shades",
+  "code": null,
+  "credit": "@UltraLinx",
+  "colors": [
+   {
+    "hex": "#FFFFFF",
+    "name": "Slate 0",
+    "role": "background"
+   },
+   {
+    "hex": "#F8FAFC",
+    "name": "Slate 50",
+    "role": null
+   },
+   {
+    "hex": "#F1F5F9",
+    "name": "Slate 100",
+    "role": null
+   },
+   {
+    "hex": "#E2E8F0",
+    "name": "Slate 200",
+    "role": null
+   },
+   {
+    "hex": "#CAD5E2",
+    "name": "Slate 300",
+    "role": null
+   },
+   {
+    "hex": "#90A1B9",
+    "name": "Slate 400",
+    "role": null
+   },
+   {
+    "hex": "#62748E",
+    "name": "Slate 500",
+    "role": null
+   },
+   {
+    "hex": "#45556C",
+    "name": "Slate 600",
+    "role": null
+   },
+   {
+    "hex": "#314158",
+    "name": "Slate 700",
+    "role": null
+   },
+   {
+    "hex": "#1D293D",
+    "name": "Slate 800",
+    "role": null
+   },
+   {
+    "hex": "#0F172B",
+    "name": "Slate 900",
+    "role": null
+   },
+   {
+    "hex": "#020618",
+    "name": "Slate 950",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "neutral",
+   "gray",
+   "monochrome",
+   "minimal",
+   "scale",
+   "cool",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/UltraLinx/status/2127328228058820945",
+  "index": 2,
+  "title": "Stone Shades",
+  "code": null,
+  "credit": "@UltraLinx",
+  "colors": [
+   {
+    "hex": "#FFFFFF",
+    "name": "Stone 0",
+    "role": "background"
+   },
+   {
+    "hex": "#FAFAF9",
+    "name": "Stone 50",
+    "role": null
+   },
+   {
+    "hex": "#F5F5F4",
+    "name": "Stone 100",
+    "role": null
+   },
+   {
+    "hex": "#E7E5E4",
+    "name": "Stone 200",
+    "role": null
+   },
+   {
+    "hex": "#D6D3D1",
+    "name": "Stone 300",
+    "role": null
+   },
+   {
+    "hex": "#A6A09B",
+    "name": "Stone 400",
+    "role": null
+   },
+   {
+    "hex": "#79716B",
+    "name": "Stone 500",
+    "role": null
+   },
+   {
+    "hex": "#57534D",
+    "name": "Stone 600",
+    "role": null
+   },
+   {
+    "hex": "#44403B",
+    "name": "Stone 700",
+    "role": null
+   },
+   {
+    "hex": "#292524",
+    "name": "Stone 800",
+    "role": null
+   },
+   {
+    "hex": "#1C1917",
+    "name": "Stone 900",
+    "role": null
+   },
+   {
+    "hex": "#0C0A09",
+    "name": "Stone 950",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "neutral",
+   "gray",
+   "monochrome",
+   "minimal",
+   "scale",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/UltraLinx/status/2127328228058820945",
+  "index": 3,
+  "title": "Tinted Shades",
+  "code": null,
+  "credit": "@UltraLinx",
+  "colors": [
+   {
+    "hex": "#FFFFFF",
+    "name": "Tinted 0",
+    "role": "background"
+   },
+   {
+    "hex": "#F7F9FC",
+    "name": "Tinted 50",
+    "role": null
+   },
+   {
+    "hex": "#F3F5F9",
+    "name": "Tinted 100",
+    "role": null
+   },
+   {
+    "hex": "#E6EAF0",
+    "name": "Tinted 200",
+    "role": null
+   },
+   {
+    "hex": "#CFD5DE",
+    "name": "Tinted 300",
+    "role": null
+   },
+   {
+    "hex": "#9DA5B1",
+    "name": "Tinted 400",
+    "role": null
+   },
+   {
+    "hex": "#737B88",
+    "name": "Tinted 500",
+    "role": null
+   },
+   {
+    "hex": "#535B69",
+    "name": "Tinted 600",
+    "role": null
+   },
+   {
+    "hex": "#2F3640",
+    "name": "Tinted 700",
+    "role": null
+   },
+   {
+    "hex": "#21272F",
+    "name": "Tinted 800",
+    "role": null
+   },
+   {
+    "hex": "#141920",
+    "name": "Tinted 900",
+    "role": null
+   },
+   {
+    "hex": "#0C1016",
+    "name": "Tinted 950",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "neutral",
+   "gray",
+   "monochrome",
+   "minimal",
+   "scale",
+   "cool",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/UltraLinx/status/2127328228058820945",
+  "index": 4,
+  "title": "Zinc Shades",
+  "code": null,
+  "credit": "@UltraLinx",
+  "colors": [
+   {
+    "hex": "#FFFFFF",
+    "name": "Zinc 0",
+    "role": "background"
+   },
+   {
+    "hex": "#FAFAFA",
+    "name": "Zinc 50",
+    "role": null
+   },
+   {
+    "hex": "#F4F4F5",
+    "name": "Zinc 100",
+    "role": null
+   },
+   {
+    "hex": "#E4E4E7",
+    "name": "Zinc 200",
+    "role": null
+   },
+   {
+    "hex": "#D4D4D8",
+    "name": "Zinc 300",
+    "role": null
+   },
+   {
+    "hex": "#9F9FA9",
+    "name": "Zinc 400",
+    "role": null
+   },
+   {
+    "hex": "#71717B",
+    "name": "Zinc 500",
+    "role": null
+   },
+   {
+    "hex": "#52525C",
+    "name": "Zinc 600",
+    "role": null
+   },
+   {
+    "hex": "#3F3F46",
+    "name": "Zinc 700",
+    "role": null
+   },
+   {
+    "hex": "#27272A",
+    "name": "Zinc 800",
+    "role": null
+   },
+   {
+    "hex": "#18181B",
+    "name": "Zinc 900",
+    "role": null
+   },
+   {
+    "hex": "#09090B",
+    "name": "Zinc 950",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "neutral",
+   "gray",
+   "monochrome",
+   "minimal",
+   "scale",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]
