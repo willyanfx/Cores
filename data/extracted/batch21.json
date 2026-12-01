@@ -1,0 +1,659 @@
+[
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 0,
+  "title": "Reef Noon",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#EAF4F0",
+    "name": "Sunwater",
+    "role": null
+   },
+   {
+    "hex": "#BFE3DC",
+    "name": "Shallows",
+    "role": null
+   },
+   {
+    "hex": "#F2A65A",
+    "name": "Parrotfish",
+    "role": null
+   },
+   {
+    "hex": "#6FC7B8",
+    "name": "Elkhorn",
+    "role": null
+   },
+   {
+    "hex": "#8FA83C",
+    "name": "Zooxanthellae",
+    "role": null
+   },
+   {
+    "hex": "#C96A6E",
+    "name": "Gorgonian",
+    "role": null
+   },
+   {
+    "hex": "#6E7C78",
+    "name": "Reefrock",
+    "role": null
+   },
+   {
+    "hex": "#2C4A56",
+    "name": "Trench",
+    "role": null
+   },
+   {
+    "hex": "#101E24",
+    "name": "Abyss",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "ocean",
+   "coastal",
+   "muted",
+   "brand"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 1,
+  "title": "Sunwater Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#EAF4F0",
+    "name": "Sunwater 50",
+    "role": null
+   },
+   {
+    "hex": "#DDE7E3",
+    "name": "Sunwater 100",
+    "role": null
+   },
+   {
+    "hex": "#C9D2CF",
+    "name": "Sunwater 200",
+    "role": null
+   },
+   {
+    "hex": "#B0B9B6",
+    "name": "Sunwater 300",
+    "role": null
+   },
+   {
+    "hex": "#979F9C",
+    "name": "Sunwater 400",
+    "role": null
+   },
+   {
+    "hex": "#7D8481",
+    "name": "Sunwater 500",
+    "role": null
+   },
+   {
+    "hex": "#646A68",
+    "name": "Sunwater 600",
+    "role": null
+   },
+   {
+    "hex": "#4B514F",
+    "name": "Sunwater 700",
+    "role": null
+   },
+   {
+    "hex": "#353A38",
+    "name": "Sunwater 800",
+    "role": null
+   },
+   {
+    "hex": "#1F2422",
+    "name": "Sunwater 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 2,
+  "title": "Shallows Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F1FBF9",
+    "name": "Shallows 50",
+    "role": null
+   },
+   {
+    "hex": "#DCF3EE",
+    "name": "Shallows 100",
+    "role": null
+   },
+   {
+    "hex": "#BFE3DC",
+    "name": "Shallows 200",
+    "role": null
+   },
+   {
+    "hex": "#A5C8C2",
+    "name": "Shallows 300",
+    "role": null
+   },
+   {
+    "hex": "#8CACA7",
+    "name": "Shallows 400",
+    "role": null
+   },
+   {
+    "hex": "#718F8C",
+    "name": "Shallows 500",
+    "role": null
+   },
+   {
+    "hex": "#587371",
+    "name": "Shallows 600",
+    "role": null
+   },
+   {
+    "hex": "#415857",
+    "name": "Shallows 700",
+    "role": null
+   },
+   {
+    "hex": "#2A3F3E",
+    "name": "Shallows 800",
+    "role": null
+   },
+   {
+    "hex": "#152727",
+    "name": "Shallows 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 3,
+  "title": "Parrotfish Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#FFF5E7",
+    "name": "Parrotfish 50",
+    "role": null
+   },
+   {
+    "hex": "#FFE4C3",
+    "name": "Parrotfish 100",
+    "role": null
+   },
+   {
+    "hex": "#FFC789",
+    "name": "Parrotfish 200",
+    "role": null
+   },
+   {
+    "hex": "#F2A65A",
+    "name": "Parrotfish 300",
+    "role": null
+   },
+   {
+    "hex": "#D78A48",
+    "name": "Parrotfish 400",
+    "role": null
+   },
+   {
+    "hex": "#B96E38",
+    "name": "Parrotfish 500",
+    "role": null
+   },
+   {
+    "hex": "#9A542A",
+    "name": "Parrotfish 600",
+    "role": null
+   },
+   {
+    "hex": "#7C3C1D",
+    "name": "Parrotfish 700",
+    "role": null
+   },
+   {
+    "hex": "#5E2511",
+    "name": "Parrotfish 800",
+    "role": null
+   },
+   {
+    "hex": "#401005",
+    "name": "Parrotfish 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 4,
+  "title": "Elkhorn Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#E4FBF5",
+    "name": "Elkhorn 50",
+    "role": null
+   },
+   {
+    "hex": "#C6F1E6",
+    "name": "Elkhorn 100",
+    "role": null
+   },
+   {
+    "hex": "#9AE0D1",
+    "name": "Elkhorn 200",
+    "role": null
+   },
+   {
+    "hex": "#6FC7B8",
+    "name": "Elkhorn 300",
+    "role": null
+   },
+   {
+    "hex": "#57ACA0",
+    "name": "Elkhorn 400",
+    "role": null
+   },
+   {
+    "hex": "#3F9087",
+    "name": "Elkhorn 500",
+    "role": null
+   },
+   {
+    "hex": "#29756E",
+    "name": "Elkhorn 600",
+    "role": null
+   },
+   {
+    "hex": "#125B56",
+    "name": "Elkhorn 700",
+    "role": null
+   },
+   {
+    "hex": "#00413F",
+    "name": "Elkhorn 800",
+    "role": null
+   },
+   {
+    "hex": "#002927",
+    "name": "Elkhorn 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 5,
+  "title": "Zooxanthellae Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F0FBE1",
+    "name": "Zooxanthellae 50",
+    "role": null
+   },
+   {
+    "hex": "#DEEFC5",
+    "name": "Zooxanthellae 100",
+    "role": null
+   },
+   {
+    "hex": "#C5DC9A",
+    "name": "Zooxanthellae 200",
+    "role": null
+   },
+   {
+    "hex": "#A9C469",
+    "name": "Zooxanthellae 300",
+    "role": null
+   },
+   {
+    "hex": "#8FA83C",
+    "name": "Zooxanthellae 400",
+    "role": null
+   },
+   {
+    "hex": "#788C20",
+    "name": "Zooxanthellae 500",
+    "role": null
+   },
+   {
+    "hex": "#627000",
+    "name": "Zooxanthellae 600",
+    "role": null
+   },
+   {
+    "hex": "#4C5500",
+    "name": "Zooxanthellae 700",
+    "role": null
+   },
+   {
+    "hex": "#373C00",
+    "name": "Zooxanthellae 800",
+    "role": null
+   },
+   {
+    "hex": "#222500",
+    "name": "Zooxanthellae 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 6,
+  "title": "Gorgonian Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#FFF5F5",
+    "name": "Gorgonian 50",
+    "role": null
+   },
+   {
+    "hex": "#FFE5E3",
+    "name": "Gorgonian 100",
+    "role": null
+   },
+   {
+    "hex": "#FFC8C5",
+    "name": "Gorgonian 200",
+    "role": null
+   },
+   {
+    "hex": "#F4A8A6",
+    "name": "Gorgonian 300",
+    "role": null
+   },
+   {
+    "hex": "#E28889",
+    "name": "Gorgonian 400",
+    "role": null
+   },
+   {
+    "hex": "#C96A6E",
+    "name": "Gorgonian 500",
+    "role": null
+   },
+   {
+    "hex": "#A65156",
+    "name": "Gorgonian 600",
+    "role": null
+   },
+   {
+    "hex": "#833940",
+    "name": "Gorgonian 700",
+    "role": null
+   },
+   {
+    "hex": "#61242C",
+    "name": "Gorgonian 800",
+    "role": null
+   },
+   {
+    "hex": "#411018",
+    "name": "Gorgonian 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 7,
+  "title": "Reefrock Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F2F5F4",
+    "name": "Reefrock 50",
+    "role": null
+   },
+   {
+    "hex": "#E0E6E5",
+    "name": "Reefrock 100",
+    "role": null
+   },
+   {
+    "hex": "#C7D0CD",
+    "name": "Reefrock 200",
+    "role": null
+   },
+   {
+    "hex": "#A9B5B1",
+    "name": "Reefrock 300",
+    "role": null
+   },
+   {
+    "hex": "#8B9995",
+    "name": "Reefrock 400",
+    "role": null
+   },
+   {
+    "hex": "#6E7C78",
+    "name": "Reefrock 500",
+    "role": null
+   },
+   {
+    "hex": "#576461",
+    "name": "Reefrock 600",
+    "role": null
+   },
+   {
+    "hex": "#424D4A",
+    "name": "Reefrock 700",
+    "role": null
+   },
+   {
+    "hex": "#2E3735",
+    "name": "Reefrock 800",
+    "role": null
+   },
+   {
+    "hex": "#1B2321",
+    "name": "Reefrock 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 8,
+  "title": "Trench Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#EEF7F9",
+    "name": "Trench 50",
+    "role": null
+   },
+   {
+    "hex": "#DDE8EB",
+    "name": "Trench 100",
+    "role": null
+   },
+   {
+    "hex": "#C2D2D7",
+    "name": "Trench 200",
+    "role": null
+   },
+   {
+    "hex": "#A3B8BE",
+    "name": "Trench 300",
+    "role": null
+   },
+   {
+    "hex": "#839CA5",
+    "name": "Trench 400",
+    "role": null
+   },
+   {
+    "hex": "#64808A",
+    "name": "Trench 500",
+    "role": null
+   },
+   {
+    "hex": "#476570",
+    "name": "Trench 600",
+    "role": null
+   },
+   {
+    "hex": "#2C4A56",
+    "name": "Trench 700",
+    "role": null
+   },
+   {
+    "hex": "#1D3540",
+    "name": "Trench 800",
+    "role": null
+   },
+   {
+    "hex": "#11222A",
+    "name": "Trench 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127531239615971571",
+  "index": 9,
+  "title": "Abyss Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F3F6F8",
+    "name": "Abyss 50",
+    "role": null
+   },
+   {
+    "hex": "#E3E8EB",
+    "name": "Abyss 100",
+    "role": null
+   },
+   {
+    "hex": "#CCD3D6",
+    "name": "Abyss 200",
+    "role": null
+   },
+   {
+    "hex": "#AFB8BD",
+    "name": "Abyss 300",
+    "role": null
+   },
+   {
+    "hex": "#939DA2",
+    "name": "Abyss 400",
+    "role": null
+   },
+   {
+    "hex": "#758287",
+    "name": "Abyss 500",
+    "role": null
+   },
+   {
+    "hex": "#5A676D",
+    "name": "Abyss 600",
+    "role": null
+   },
+   {
+    "hex": "#3F4D53",
+    "name": "Abyss 700",
+    "role": null
+   },
+   {
+    "hex": "#27353B",
+    "name": "Abyss 800",
+    "role": null
+   },
+   {
+    "hex": "#101E24",
+    "name": "Abyss 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "ocean"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

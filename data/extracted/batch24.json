@@ -1,0 +1,401 @@
+[
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 0,
+  "title": "Surface",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#D9F7F2",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#86DED6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2BB8C6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0E86A8",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#D9F7F2",
+    "#86DED6",
+    "#2BB8C6",
+    "#0E86A8"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "teal",
+   "minimal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 1,
+  "title": "Shallows",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#A8EDE6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4FC6CF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#1A93B6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0B6A93",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#A8EDE6",
+    "#4FC6CF",
+    "#1A93B6",
+    "#0B6A93"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "teal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 2,
+  "title": "Reef",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#6CCFD6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2C9FC0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#1573A3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0B5283",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#6CCFD6",
+    "#2C9FC0",
+    "#1573A3",
+    "#0B5283"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 3,
+  "title": "Open Blue",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#2F8FCB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#1767A8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0C4A88",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#08356A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#2F8FCB",
+    "#1767A8",
+    "#0C4A88",
+    "#08356A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 4,
+  "title": "Twilight Zone",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#145A96",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0E4277",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0A2F5C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#072044",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#145A96",
+    "#0E4277",
+    "#0A2F5C",
+    "#072044"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "blue",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 5,
+  "title": "Deep Twilight",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#0C3A6C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#092A54",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#071D3D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#04142C",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0C3A6C",
+    "#092A54",
+    "#071D3D",
+    "#04142C"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "blue",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 6,
+  "title": "Midnight Zone",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#082546",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#061A35",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#041226",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#020B19",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#082546",
+    "#061A35",
+    "#041226",
+    "#020B19"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 7,
+  "title": "Abyss",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#051833",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#041026",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#030A1A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#020611",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#051833",
+    "#041026",
+    "#030A1A",
+    "#020611"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/ercankeskinx/status/2127777840619987154",
+  "index": 8,
+  "title": "Hadal",
+  "code": null,
+  "credit": "@ercankeskinx",
+  "colors": [
+   {
+    "hex": "#04102A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#030B1D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#020714",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#01040C",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#04102A",
+    "#030B1D",
+    "#020714",
+    "#01040C"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

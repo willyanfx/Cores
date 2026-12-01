@@ -1,0 +1,1015 @@
+[
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 0,
+  "title": "Shiro Mist",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F2F3F1",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D9DEDC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#AEBDBB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#728A89",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#34494B",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F2F3F1",
+    "#D9DEDC",
+    "#AEBDBB",
+    "#728A89",
+    "#34494B"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 1,
+  "title": "Indigo Flower",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#E8EDF8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A9BDE8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4D80E6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#294B91",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#17284D",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E8EDF8",
+    "#A9BDE8",
+    "#4D80E6",
+    "#294B91",
+    "#17284D"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 2,
+  "title": "Rust Grey",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#E8E4DF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B9B0A7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7C7770",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#47585C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#263438",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E8E4DF",
+    "#B9B0A7",
+    "#7C7770",
+    "#47585C",
+    "#263438"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "neutral"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 3,
+  "title": "Willow Cloud",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F1F2EC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#DCE3D5",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C8D5BB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8FA58B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#526B62",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F1F2EC",
+    "#DCE3D5",
+    "#C8D5BB",
+    "#8FA58B",
+    "#526B62"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 4,
+  "title": "Plum Ash",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F0EDEF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D8CDD4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B8A6B8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#806D84",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#493E50",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F0EDEF",
+    "#D8CDD4",
+    "#B8A6B8",
+    "#806D84",
+    "#493E50"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "purple"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 5,
+  "title": "Sakura Haze",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#FFF0F2",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F6C9D2",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E89BAD",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C96D8A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#85445F",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFF0F2",
+    "#F6C9D2",
+    "#E89BAD",
+    "#C96D8A",
+    "#85445F"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "pink"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 6,
+  "title": "Sea Glass",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#EAF2F0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C7DCD7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8EB8B2",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4F8584",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#28565B",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#EAF2F0",
+    "#C7DCD7",
+    "#8EB8B2",
+    "#4F8584",
+    "#28565B"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "teal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 7,
+  "title": "Moss Shadow",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#E9EBDD",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C5CBAA",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#929B72",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#59664D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#303D35",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E9EBDD",
+    "#C5CBAA",
+    "#929B72",
+    "#59664D",
+    "#303D35"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 8,
+  "title": "Indigo Rain",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#E6EAF3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B5C1D8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#788BAF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#465B83",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#202D4A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E6EAF3",
+    "#B5C1D8",
+    "#788BAF",
+    "#465B83",
+    "#202D4A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 9,
+  "title": "Wisteria Dusk",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F1EDF5",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D5C7E3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A992C4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#78618F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#40334F",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F1EDF5",
+    "#D5C7E3",
+    "#A992C4",
+    "#78618F",
+    "#40334F"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "purple"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 10,
+  "title": "Persimmon Smoke",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F4E9DF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E0BFA8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C88769",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#985B4C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#533C3B",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F4E9DF",
+    "#E0BFA8",
+    "#C88769",
+    "#985B4C",
+    "#533C3B"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "warm",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 11,
+  "title": "Moonlit Slate",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#E9EEEE",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#BCC8C9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#87999C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#53686D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#293B43",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E9EEEE",
+    "#BCC8C9",
+    "#87999C",
+    "#53686D",
+    "#293B43"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 12,
+  "title": "Matcha Milk",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F3F2E8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#DDE0C7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B4C29A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#82966C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#46583F",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F3F2E8",
+    "#DDE0C7",
+    "#B4C29A",
+    "#82966C",
+    "#46583F"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 13,
+  "title": "Blue Porcelain",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#EDF2F7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C5D7E7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8EAFCC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#527D9D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2C4B65",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#EDF2F7",
+    "#C5D7E7",
+    "#8EAFCC",
+    "#527D9D",
+    "#2C4B65"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 14,
+  "title": "Ume Blossom",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F8E9EA",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E9BFC7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D98C9C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B65E79",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#713B55",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F8E9EA",
+    "#E9BFC7",
+    "#D98C9C",
+    "#B65E79",
+    "#713B55"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "pink"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 15,
+  "title": "Sandstone Ink",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F1EBDD",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D8C9A9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B5A17D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#81745D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#49463D",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F1EBDD",
+    "#D8C9A9",
+    "#B5A17D",
+    "#81745D",
+    "#49463D"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "earthy",
+   "neutral"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 16,
+  "title": "Teal Twilight",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#E6F0ED",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B2D0C9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#72A69D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3D7774",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#234B50",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E6F0ED",
+    "#B2D0C9",
+    "#72A69D",
+    "#3D7774",
+    "#234B50"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "teal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 17,
+  "title": "Lavender Stone",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F0EEF3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D1C9D8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A69AAF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#766B85",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#443D50",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F0EEF3",
+    "#D1C9D8",
+    "#A69AAF",
+    "#766B85",
+    "#443D50"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "purple"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 18,
+  "title": "Autumn Maple",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F4E8D9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D8B18D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B97855",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8D5143",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4C3437",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F4E8D9",
+    "#D8B18D",
+    "#B97855",
+    "#8D5143",
+    "#4C3437"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "warm",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/Osmbproduction/status/2127558769651663272",
+  "index": 19,
+  "title": "Ink & Cloud",
+  "code": null,
+  "credit": "@Osmbproduction",
+  "colors": [
+   {
+    "hex": "#F1F2F2",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C9D0D2",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8D9A9E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#59696F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#252F39",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F1F2F2",
+    "#C9D0D2",
+    "#8D9A9E",
+    "#59696F",
+    "#252F39"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "muted",
+   "neutral"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

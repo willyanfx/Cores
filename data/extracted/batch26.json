@@ -1,0 +1,402 @@
+[
+ {
+  "source": "x.com/zahragr8r/status/2127646641952026714",
+  "index": 0,
+  "title": "Afterglow",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#1A0B2E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6127C0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B457B8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F9766E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFC371",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#1A0B2E",
+    "#6127C0",
+    "#B457B8",
+    "#F9766E",
+    "#FFC371"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sunset",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127646641952026714",
+  "index": 1,
+  "title": "Abyss Cyan",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#020617",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#061F50",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0B3D91",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0087C8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#00D4FF",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#020617",
+    "#061F50",
+    "#0B3D91",
+    "#0087C8",
+    "#00D4FF"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "ocean",
+   "blue",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127646641952026714",
+  "index": 2,
+  "title": "Neon Tokyo",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#0D0221",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#BA255B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#BF5ABA",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7181FB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#05D9E8",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0D0221",
+    "#BA255B",
+    "#BF5ABA",
+    "#7181FB",
+    "#05D9E8"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "neon",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127646641952026714",
+  "index": 3,
+  "title": "Molten",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#1B0000",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#890011",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D94116",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF8600",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFD000",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#1B0000",
+    "#890011",
+    "#D94116",
+    "#FF8600",
+    "#FFD000"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "warm",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127646641952026714",
+  "index": 4,
+  "title": "Matcha",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#0F2A1D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#255135",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3E7B4F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#83AE79",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C9E4A6",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0F2A1D",
+    "#255135",
+    "#3E7B4F",
+    "#83AE79",
+    "#C9E4A6"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "green",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127646641952026714",
+  "index": 5,
+  "title": "Lavender Fog",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#F3E8FF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D4C2FF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B69CFF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7F62C1",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4C2A85",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F3E8FF",
+    "#D4C2FF",
+    "#B69CFF",
+    "#7F62C1",
+    "#4C2A85"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "purple",
+   "pastel"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127646641952026714",
+  "index": 6,
+  "title": "Ocean Glass",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#E0FFF7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#98EADB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2DD4BF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#1C8F8C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0E4F5C",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E0FFF7",
+    "#98EADB",
+    "#2DD4BF",
+    "#1C8F8C",
+    "#0E4F5C"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "teal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/zahragr8r/status/2127646641952026714",
+  "index": 7,
+  "title": "Rose Gold",
+  "code": null,
+  "credit": "@zahragr8r",
+  "colors": [
+   {
+    "hex": "#FFF1EB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F6BAB2",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C97C7D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#85434C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3B1820",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFF1EB",
+    "#F6BAB2",
+    "#C97C7D",
+    "#85434C",
+    "#3B1820"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "pink",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

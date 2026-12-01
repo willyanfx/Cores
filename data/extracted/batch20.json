@@ -1,0 +1,571 @@
+[
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 0,
+  "title": "Magma",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#FCFDBF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FE9F6D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#DE4968",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8C2981",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3B0F70",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#000004",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FCFDBF",
+    "#FE9F6D",
+    "#DE4968",
+    "#8C2981",
+    "#3B0F70",
+    "#000004"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 1,
+  "title": "Inferno",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#FCFFA4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FCA50A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#DD513A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#932667",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#420A68",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#000004",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FCFFA4",
+    "#FCA50A",
+    "#DD513A",
+    "#932667",
+    "#420A68",
+    "#000004"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 2,
+  "title": "Rocket",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#FAEBDD",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F69C73",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E83F3F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A11A5B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4C1D4B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#03051A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FAEBDD",
+    "#F69C73",
+    "#E83F3F",
+    "#A11A5B",
+    "#4C1D4B",
+    "#03051A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 3,
+  "title": "Flare",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#EDB081",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E77E63",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D64F5F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#AA3A6E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7A2E70",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4B2362",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#EDB081",
+    "#E77E63",
+    "#D64F5F",
+    "#AA3A6E",
+    "#7A2E70",
+    "#4B2362"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 4,
+  "title": "Plasma",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#F0F921",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FCA636",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E16462",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B12A90",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6A00A8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0D0887",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F0F921",
+    "#FCA636",
+    "#E16462",
+    "#B12A90",
+    "#6A00A8",
+    "#0D0887"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 5,
+  "title": "Cividis",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#FEE838",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C8B866",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#948E77",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#666970",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#35456C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#00224E",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FEE838",
+    "#C8B866",
+    "#948E77",
+    "#666970",
+    "#35456C",
+    "#00224E"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific",
+   "accessible"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 6,
+  "title": "Viridis",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#FDE725",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7AD151",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#22A884",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2A788E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#414487",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#440154",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FDE725",
+    "#7AD151",
+    "#22A884",
+    "#2A788E",
+    "#414487",
+    "#440154"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 7,
+  "title": "Crest",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#A5CD90",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6DB290",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#44948F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#24768B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#215584",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2C3172",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#A5CD90",
+    "#6DB290",
+    "#44948F",
+    "#24768B",
+    "#215584",
+    "#2C3172"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 8,
+  "title": "Mako",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#DEF5E5",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#60CEAC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3497A9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#395D9C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#382A54",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0B0405",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#DEF5E5",
+    "#60CEAC",
+    "#3497A9",
+    "#395D9C",
+    "#382A54",
+    "#0B0405"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/double_burger_2/status/2127600726876864908",
+  "index": 9,
+  "title": "Turbo",
+  "code": null,
+  "credit": "@double_burger_2",
+  "colors": [
+   {
+    "hex": "#30123B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3E9BFE",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#46F884",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E1DD37",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F05B12",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7A0403",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#30123B",
+    "#3E9BFE",
+    "#46F884",
+    "#E1DD37",
+    "#F05B12",
+    "#7A0403"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "colormap",
+   "scientific",
+   "vibrant",
+   "rainbow"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]
