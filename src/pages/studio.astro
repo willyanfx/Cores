@@ -194,6 +194,12 @@ const tileText = (k: number) => {
                 <button type="button" class="clear" data-clear={slot} aria-label={`Remove ${label.toLowerCase()}`} hidden>
                   Remove
                 </button>
+                {slot === 'sym' && (
+                  <label class="skip">
+                    <input type="checkbox" data-skip-sym />
+                    <span>No symbol, use the logo</span>
+                  </label>
+                )}
               </div>
             ))
           }
@@ -540,7 +546,7 @@ const tileText = (k: number) => {
               <BrandLockup />
             </div>
             <div class="poster p3" style="background:var(--deep);color:var(--on-deep)">
-              <p class="p-head big" data-name>{name}</p>
+              <p class="p-head big"><span data-name>{name}</span><i class="lock poster-lock" /></p>
               <svg class="arches" viewBox="0 0 240 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
                 {arches.map((d, i) => <path d={d} pathLength="1" style={`--n:${i}`} />)}
               </svg>
@@ -650,12 +656,12 @@ const tileText = (k: number) => {
 <script>
   import { brandRoles, brandTokens, brandVars, logoContrast } from '../lib/brand';
   import { slugify } from '../lib/color';
+  import { readArt, type Art } from '../lib/art';
   import { editedTitle, getWorking, setWorking, type Working } from '../lib/working';
 
   type Color = { hex: string; name: string | null };
   type Palette = { id: string; title: string; url: string; colors: Color[] };
   type Slot = 'sym' | 'lock';
-  type Art = { src: string; mask: string; ratio: number };
   type Pairing = { name: string; heading: string; body: string; weight: number; track: number };
   type FontRole = 'heading' | 'body';
   type FontChoice = { source: 'google' | 'file'; family: string; label?: string; data?: string };
@@ -837,78 +843,11 @@ const tileText = (k: number) => {
     store.set('tagline', tagInput.value);
   });
 
-  // Symbol and logo artwork, kept in its original colors and also used as a one-color mask.
-  // An opaque image has its background knocked out first, so both versions sit on any ground.
-  const load = (src: string) =>
-    new Promise<HTMLImageElement>((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = src;
-    });
-
-  async function readArt(file: File): Promise<Art> {
-    if (file.type === 'image/svg+xml' || file.name.endsWith('.svg')) {
-      const text = await file.text();
-      const src = `data:image/svg+xml,${encodeURIComponent(text)}`;
-      const img = await load(src);
-      let ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0;
-      if (!ratio) {
-        const box = text.match(/viewBox=["']\s*[\d.-]+[\s,]+[\d.-]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
-        ratio = box ? +box[1] / +box[2] : 1;
-      }
-      return { src, mask: src, ratio };
-    }
-
-    const url = URL.createObjectURL(file);
-    const img = await load(url).finally(() => URL.revokeObjectURL(url));
-    const scale = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
-    const w = Math.round(img.naturalWidth * scale);
-    const h = Math.round(img.naturalHeight * scale);
-    const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
-    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-    ctx.drawImage(img, 0, 0, w, h);
-    const px = ctx.getImageData(0, 0, w, h);
-    const d = px.data;
-    const lum = (i: number) => (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
-
-    let opaque = true;
-    for (let i = 3; i < d.length; i += 28) {
-      if (d[i] < 250) {
-        opaque = false;
-        break;
-      }
-    }
-
-    if (opaque) {
-      // Background is whatever the corners agree on; distance from it becomes alpha.
-      const corners = [0, (w - 1) * 4, (h - 1) * w * 4, (h * w - 1) * 4];
-      const bg = corners.reduce((s, i) => s + lum(i), 0) / 4;
-      for (let i = 0; i < d.length; i += 4) {
-        d[i + 3] = Math.min(255, Math.max(0, (Math.abs(lum(i) - bg) - 0.08) * 1.6 * 255));
-      }
-    }
-
-    // Trim empty margins so the artwork sits on its own bounds.
-    let [x0, y0, x1, y1] = [w, h, -1, -1];
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++)
-        if (d[(y * w + x) * 4 + 3] > 10) {
-          if (x < x0) x0 = x;
-          if (x > x1) x1 = x;
-          if (y < y0) y0 = y;
-          if (y > y1) y1 = y;
-        }
-    if (x1 < 0) [x0, y0, x1, y1] = [0, 0, w - 1, h - 1];
-    const cw = x1 - x0 + 1;
-    const ch = y1 - y0 + 1;
-    const out = Object.assign(document.createElement('canvas'), { width: cw, height: ch });
-    out.getContext('2d')!.putImageData(px, -x0, -y0);
-    const src = out.toDataURL('image/png');
-    return { src, mask: src, ratio: cw / ch };
-  }
-
   const toneGroup = studio.querySelector<HTMLElement>('[data-tone-group]')!;
+  const skipSym = studio.querySelector<HTMLInputElement>('[data-skip-sym]')!;
+  const symHint = studio.querySelector<HTMLElement>('[data-drop=sym] [data-hint]')!;
+  const hasArt: Record<Slot, boolean> = { sym: false, lock: false };
+
   function setArt(slot: Slot, art: Art | null) {
     const s = studio.style;
     if (art) {
@@ -916,10 +855,28 @@ const tileText = (k: number) => {
       s.setProperty(`--${slot}-src`, `url("${art.src}")`);
       s.setProperty(`--${slot}-ratio`, String(art.ratio));
     } else ['mask', 'src', 'ratio'].forEach((p) => s.removeProperty(`--${slot}-${p}`));
-    studio.dataset[slot] = art ? 'img' : slot === 'sym' ? 'default' : 'none';
+    hasArt[slot] = !!art;
     studio.querySelector<HTMLElement>(`[data-clear=${slot}]`)!.hidden = !art;
-    toneGroup.hidden = studio.dataset.sym !== 'img' && studio.dataset.lock !== 'img';
+    syncArt();
   }
+
+  /**
+   * data-sym: 'img' (uploaded symbol), 'default' (the Cores chevrons), 'logo' (no symbol: the logo
+   * stands in wherever the symbol goes) or 'none' (no symbol and no logo to stand in, so it's left out).
+   */
+  function syncArt() {
+    const skip = skipSym.checked;
+    studio.dataset.sym = skip ? (hasArt.lock ? 'logo' : 'none') : hasArt.sym ? 'img' : 'default';
+    studio.dataset.lock = hasArt.lock ? 'img' : 'none';
+    studio.querySelector('[data-drop=sym]')!.toggleAttribute('data-skipped', skip);
+    symHint.textContent = !skip ? 'Square mark, SVG or PNG' : hasArt.lock ? 'Using the logo instead' : 'Left out until there is a logo';
+    toneGroup.hidden = !hasArt.sym && !hasArt.lock;
+  }
+
+  skipSym.addEventListener('change', () => {
+    store.set('no-sym', skipSym.checked ? '1' : null);
+    syncArt();
+  });
 
   async function upload(slot: Slot, file: File | undefined) {
     if (!file || !file.type.startsWith('image/')) return;
@@ -1282,12 +1239,14 @@ const tileText = (k: number) => {
   tagInput.value = store.get('tagline') ?? tagInput.value;
   applyName();
   applyTagline();
+  skipSym.checked = store.get('no-sym') === '1';
   for (const slot of ['sym', 'lock'] as Slot[]) {
     try {
       const art = JSON.parse(store.get(slot) ?? 'null');
       if (art) setArt(slot, art);
     } catch {}
   }
+  syncArt();
   setTone(store.get('tone') ?? 'mono');
   try {
     const saved = JSON.parse(store.get('type') ?? 'null') as TypeState | null;
@@ -1419,6 +1378,32 @@ const tileText = (k: number) => {
     aspect-ratio: var(--lock-ratio);
   }
 
+  /* No symbol: the logo takes its place, sized a little wider than the square symbol it replaces. */
+  .studio[data-sym='logo'] {
+    --sym-mask: var(--lock-mask);
+    --sym-src: var(--lock-src);
+  }
+
+  .studio[data-sym='logo'] .sym {
+    width: 1.6em;
+    height: auto;
+    aspect-ratio: var(--lock-ratio);
+  }
+
+  .studio[data-sym='none'] .sym {
+    display: none;
+  }
+
+  /* Where the symbol is drawn large, a wide logo shrinks to fit its pane. */
+  .studio[data-sym='logo'] .hero-sym {
+    width: min(1.6em, 100%);
+  }
+
+  .studio[data-sym='logo'] .sizes span {
+    font-size: min(48px, 19cqi);
+  }
+
+  .studio[data-tone='original'][data-sym='logo'] .sym,
   .studio[data-tone='original'][data-sym='img'] .sym {
     background: var(--sym-src) center / contain no-repeat;
     mask: none;
@@ -1566,6 +1551,25 @@ const tileText = (k: number) => {
   .drop-text small {
     color: var(--muted);
     font-size: 0.75rem;
+  }
+
+  .skip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+    padding-left: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .skip input {
+    accent-color: var(--ink);
+  }
+
+  .drop[data-skipped] label {
+    opacity: 0.55;
   }
 
   .clear {
@@ -2613,6 +2617,20 @@ const tileText = (k: number) => {
     max-width: none;
     overflow-wrap: anywhere;
   }
+  /* The poster's headline is the logo once there is one, and the typed name until then. */
+  .poster-lock {
+    display: none;
+    width: calc(1.2em * var(--lock-ratio));
+  }
+
+  .studio[data-lock='img'] .p-head.big .poster-lock {
+    display: block;
+  }
+
+  .studio[data-lock='img'] .p-head.big [data-name] {
+    display: none;
+  }
+
 
   .p-head.small {
     align-self: end;
