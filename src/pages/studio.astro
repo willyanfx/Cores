@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
+import App from '../layouts/App.astro';
 import BrandLockup from '../components/BrandLockup.astro';
 import BrandSlide from '../components/BrandSlide.astro';
 import { BANNER_GROW, BANNER_RAMP, bannerT, brandTokens, brandVars, logoContrast } from '../lib/brand';
@@ -138,7 +138,7 @@ const tileText = (k: number) => {
 };
 ---
 
-<Base title="Brand studio · Cores" description="Try your logo on every palette in the collection, with a guidelines board that redraws as the colors change.">
+<App title="Brand studio · Cores" description="Try your logo on every palette in the collection, with a guidelines board that redraws as the colors change.">
   <Fragment slot="head">
     <style is:inline set:html={registry + bannerCss}></style>
     <link
@@ -147,13 +147,6 @@ const tileText = (k: number) => {
     />
   </Fragment>
 
-  <nav class="wrap top">
-    <a href={home}>Cores</a>
-    <span class="top-links">
-      <a href={`${home}brand/`}>Brand lab</a>
-      <a href={`${home}today/`}>Color of the day</a>
-    </span>
-  </nav>
 
   <div
     class="studio"
@@ -652,11 +645,12 @@ const tileText = (k: number) => {
       </BrandSlide>
     </main>
   </div>
-</Base>
+</App>
 
 <script>
   import { brandRoles, brandTokens, brandVars, logoContrast } from '../lib/brand';
   import { slugify } from '../lib/color';
+  import { editedTitle, getWorking, setWorking, type Working } from '../lib/working';
 
   type Color = { hex: string; name: string | null };
   type Palette = { id: string; title: string; url: string; colors: Color[] };
@@ -695,7 +689,15 @@ const tileText = (k: number) => {
     },
   };
 
-  const state = { index: +studio.dataset.start!, colors: [] as Color[], shift: 0, edited: false };
+  const state = {
+    index: +studio.dataset.start!,
+    colors: [] as Color[],
+    shift: 0,
+    edited: false,
+    // Where the colors came from: the palette on show, or the working palette when picked up from it
+    // ('' for colors made in the brand lab).
+    source: { id: '', title: '' },
+  };
 
   const all = <T extends Element = HTMLElement>(sel: string) => studio.querySelectorAll<T>(sel);
   const setText = (sel: string, text: string) => all(sel).forEach((el) => (el.textContent = text));
@@ -719,10 +721,10 @@ const tileText = (k: number) => {
       `${nameOf(roles.primary)} leads and carries a page on its own. ${nameOf(roles.accent)} is the signal, used once. ${nameOf(roles.paper)} is the paper and ${nameOf(roles.deep)} the ink.`,
     );
 
-    const title = state.edited ? `${p.title}, edited` : p.title;
+    const title = state.edited ? editedTitle(state.source) : p.title;
     setText('[data-ptitle]', title);
     pname.textContent = title;
-    pname.href = p.url;
+    pname.href = state.source.id ? p.url : `${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand/`;
 
     all('[data-k]').forEach((el) => {
       const k = +el.dataset.k!;
@@ -748,15 +750,18 @@ const tileText = (k: number) => {
       if (input && document.activeElement !== input) input.value = c.hex.toLowerCase();
     });
     tokens.dataset.copy = brandTokens(state.colors, state.shift);
-    studio.querySelector<HTMLElement>('[data-act=reset]')!.hidden = !state.edited;
+    // Colors from the brand lab have no library original to go back to.
+    studio.querySelector<HTMLElement>('[data-act=reset]')!.hidden = !state.edited || !state.source.id;
   }
 
-  function select(i: number, { scroll = true } = {}) {
+  /** `pin` makes the pick the app-wide working palette; autoplay and the first load leave it alone. */
+  function select(i: number, { scroll = true, pin = true } = {}) {
     state.index = (i + palettes.length) % palettes.length;
     const p = palettes[state.index];
     state.colors = p.colors.map((c) => ({ ...c }));
     state.shift = 0;
     state.edited = false;
+    state.source = { id: p.id, title: p.title };
     render();
     minis.forEach((m, j) => m.setAttribute('aria-selected', String(j === state.index)));
     if (scroll) {
@@ -767,6 +772,7 @@ const tileText = (k: number) => {
       });
     }
     store.set('palette', p.id);
+    if (pin) setWorking({ id: p.id, title: p.title, colors: p.colors.map((c) => c.hex) });
     const url = new URL(location.href);
     url.searchParams.set('p', p.id);
     history.replaceState(null, '', url);
@@ -1221,8 +1227,8 @@ const tileText = (k: number) => {
       if (playing) return stop();
       playButton.setAttribute('aria-pressed', 'true');
       playButton.querySelector('span')!.textContent = 'Pause';
-      select(state.index + 1);
-      playing = window.setInterval(() => !document.hidden && select(state.index + 1), 3200);
+      select(state.index + 1, { pin: false });
+      playing = window.setInterval(() => !document.hidden && select(state.index + 1, { pin: false }), 3200);
     }
   });
 
@@ -1237,6 +1243,13 @@ const tileText = (k: number) => {
     state.colors[k] = { hex: input.value.toUpperCase(), name: null };
     state.edited = true;
     render();
+    // The edit becomes the working palette, so the sidebar and the brand lab follow.
+    setWorking({
+      id: state.source.id,
+      title: editedTitle(state.source),
+      colors: [...new Set(state.colors.map((c) => c.hex))],
+      edited: true,
+    });
   });
   studio.addEventListener('change', (e) => {
     if ((e.target as HTMLElement).dataset.edit !== undefined) delete studio.dataset.instant;
@@ -1300,9 +1313,26 @@ const tileText = (k: number) => {
       applyType();
     });
   }
-  const wanted = new URLSearchParams(location.search).get('p') ?? store.get('palette');
+  /** Show a working palette edited in the brand lab or here, on top of the palette it came from. */
+  function adopt(w: Working) {
+    const names = new Map(palettes[state.index].colors.map((c) => [c.hex.toUpperCase(), c.name]));
+    state.colors = w.colors.map((hex) => ({ hex: hex.toUpperCase(), name: names.get(hex.toUpperCase()) ?? null }));
+    state.source = { id: w.id, title: w.title };
+    state.edited = true;
+    render();
+  }
+
+  const asked = new URLSearchParams(location.search).get('p');
+  const working = getWorking();
+  const wanted = asked ?? (working?.id || store.get('palette'));
   const found = palettes.findIndex((p) => p.id === wanted);
-  select(found >= 0 ? found : state.index);
+  select(found >= 0 ? found : state.index, { pin: false });
+  // With ?p too, since the studio keeps ?p in the URL: a reload should still show the edits.
+  if (working?.edited && (working.id ? working.id === palettes[state.index].id : asked === null)) {
+    adopt(working);
+    // Colors made in the lab aren't any library palette, so don't name one in the URL.
+    if (!working.id) history.replaceState(null, '', location.pathname);
+  }
   studio.dataset.ready = '';
 </script>
 

@@ -1,8 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import { mix, mutedFor, oklch } from '../lib/color';
+import App from '../layouts/App.astro';
 import { BANDS as LOGO_BANDS, MONO, SHAPE, SIZE } from '../lib/logo';
-import { assignRoles, getPalettes } from '../lib/palettes';
+import { getPalettes } from '../lib/palettes';
+import { labColors } from '../lib/roles';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -26,19 +26,12 @@ const BANDS = ROLES.map(([role, label], i) => {
 
 // Every palette in the collection, mapped onto the six UI roles.
 const starters = (await getPalettes())
-  .map(({ palette }) => {
-    const { colors, title } = palette.data;
-    const { background, surface, text, accent } = assignRoles(colors);
-    const taken = [background, surface, text, accent];
-    const accent2 =
-      [...new Set(colors.map((c) => c.hex))]
-        .filter((h) => !taken.includes(h))
-        .sort((a, b) => oklch(b).c - oklch(a).c)[0] ?? mix(accent, background, 0.5);
-    return {
-      title,
-      colors: { bg: background, surface, text, muted: mutedFor(text, background), accent, accent2 },
-    };
-  })
+  .map(({ palette }) => ({
+    id: palette.id,
+    title: palette.data.title,
+    hexes: [...new Set(palette.data.colors.map((c) => c.hex))],
+    colors: labColors(palette.data.colors),
+  }))
   .sort((a, b) => a.title.localeCompare(b.title));
 
 const MARKS = ['petals', 'arcs', 'blocks'] as const;
@@ -85,20 +78,7 @@ const PAIRINGS = [
 ];
 ---
 
-<Base title="Brand lab · Cores" description="Try a palette and a type pairing on a live brand mock, with Google Fonts or your own font files.">
-  <nav class="wrap top">
-    <a class="home" href={`${base}/`}>
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
-        <defs><clipPath id="home-clip"><path d={SHAPE} /></clipPath></defs>
-        <g clip-path="url(#home-clip)">
-          <rect class="tone" width={SIZE} height={SIZE} style={`fill:${MONO.ground}`} />
-          {LOGO_BANDS.map((points, i) => <polygon class="tone" points={points} style={`fill:${MONO.bands[i]}`} />)}
-        </g>
-      </svg>
-      Cores
-    </a>
-    <span>Brand lab</span>
-  </nav>
+<App title="Brand lab · Cores" description="Try a palette and a type pairing on a live brand mock, with Google Fonts or your own font files.">
 
   <header class="wrap head">
     <h1>Brand lab</h1>
@@ -513,11 +493,13 @@ const PAIRINGS = [
   <script type="application/json" id="starters" set:html={JSON.stringify(starters)} />
   <script type="application/json" id="default-brand" set:html={JSON.stringify(defaultBrand)} />
   <script type="application/json" id="pairings" set:html={JSON.stringify(PAIRINGS)} />
-</Base>
+</App>
 
 <script>
   import { contrast, inkOn, mix, mutedFor, oklch, oklchToHex, slugify, wcagLevel } from '../lib/color';
   import { logoRamp } from '../lib/logo';
+  import { labColors } from '../lib/roles';
+  import { SCRATCH_TITLE, editedTitle, getWorking, sameColors, setWorking } from '../lib/working';
 
   type Role = 'bg' | 'surface' | 'text' | 'muted' | 'accent' | 'accent2';
   type Slot = 'head' | 'body';
@@ -544,13 +526,14 @@ const PAIRINGS = [
 
   const json = <T,>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
   const DEFAULT = json<Brand>('default-brand');
-  const starters = json<{ title: string; colors: Record<Role, string> }[]>('starters');
+  const starters = json<{ id: string; title: string; hexes: string[]; colors: Record<Role, string> }[]>('starters');
   const pairings = json<[string, string][]>('pairings');
 
   const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
     root.querySelector<T>(sel)!;
   const preview = $('#preview');
-  const homeTones = [...document.querySelectorAll<SVGElement>('.home .tone')];
+  // The sidebar mark (ground, then bands) takes on the brand's colors while the lab is open.
+  const homeTones = [...document.querySelectorAll<SVGElement>('.app-mark [data-ground], .app-mark [data-band]')];
   const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9A-F]{6}$/.test(v);
 
   /** Fill gaps in a stored or shared brand from the default. */
@@ -601,6 +584,7 @@ const PAIRINGS = [
     return valid(DEFAULT);
   }
 
+  const sharedLink = location.hash.startsWith('#b=');
   let state = initial();
   const locked = new Set<Role>();
 
@@ -932,7 +916,7 @@ const PAIRINGS = [
 
     // The Cores mark in the nav wears the palette being tested.
     const ramp = logoRamp(ROLES.map((r) => colors[r]));
-    [ramp.ground, ...ramp.bands].forEach((fill, i) => (homeTones[i].style.fill = fill));
+    [ramp.ground, ...ramp.bands].forEach((fill, i) => homeTones[i]?.style.setProperty('fill', fill));
 
     const uploadedLogo = state.logo === 'upload' && logoUrl;
     preview.dataset.logo = uploadedLogo ? 'upload' : 'mark';
@@ -1034,6 +1018,7 @@ const PAIRINGS = [
         $('.saved-load', li).addEventListener('click', () => {
           wipe();
           useBrand(b);
+          syncWorking({ id: '', title: b.name ? `${b.name} colors` : SCRATCH_TITLE });
           notify(`Loaded ${b.name || 'Untitled'}`);
         });
         const del = $('.saved-del', li);
@@ -1052,6 +1037,21 @@ const PAIRINGS = [
     render();
   };
 
+  /** Where the lab's colors came from: a library palette, or '' for colors made here. */
+  let origin = { id: '', title: SCRATCH_TITLE };
+
+  /**
+   * After the visitor changes colors, make them the working palette, so the sidebar and the studio
+   * follow. Pass `from` when the change also gives the colors a new origin (Generate, a saved brand).
+   * Opening the lab, or changing anything but colors, leaves the working palette alone.
+   */
+  function syncWorking(from = origin) {
+    origin = from;
+    remember(FROM, null);
+    const colors = [...new Set(ROLES.map((r) => state.colors[r]))];
+    setWorking({ id: from.id, title: editedTitle(from), colors, edited: true });
+  }
+
   document.querySelectorAll<HTMLButtonElement>('[data-logo]').forEach((b) =>
     b.addEventListener('click', () => update(() => (state.logo = b.dataset.logo as Logo))),
   );
@@ -1066,15 +1066,18 @@ const PAIRINGS = [
 
   for (const role of ROLES) {
     const row = $(`.role[data-role=${role}]`);
-    $('input[type=color]', row).addEventListener('input', (e) =>
-      update(() => (state.colors[role] = (e.target as HTMLInputElement).value.toUpperCase())),
-    );
+    $('input[type=color]', row).addEventListener('input', (e) => {
+      update(() => (state.colors[role] = (e.target as HTMLInputElement).value.toUpperCase()));
+      syncWorking();
+    });
     const hex = $<HTMLInputElement>('.hex-in', row);
     hex.addEventListener('input', () => {
       let v = hex.value.trim().replace(/^#?/, '#').toUpperCase();
       if (/^#[0-9A-F]{3}$/.test(v)) v = `#${[...v.slice(1)].map((c) => c + c).join('')}`;
-      if (isHex(v)) update(() => (state.colors[role] = v));
-      else hex.setAttribute('aria-invalid', 'true');
+      if (isHex(v)) {
+        update(() => (state.colors[role] = v));
+        syncWorking();
+      } else hex.setAttribute('aria-invalid', 'true');
     });
     hex.addEventListener('blur', render);
     $('.lock', row).addEventListener('click', () =>
@@ -1100,18 +1103,63 @@ const PAIRINGS = [
     if (!s) return;
     wipe();
     update(() => (state.colors = { ...s.colors }));
+    origin = { id: s.id, title: s.title };
+    setWorking({ id: s.id, title: s.title, colors: s.hexes });
+    remember(FROM, s.id);
   });
+
+  // ?p=<id> (from the sidebar or a palette page) starts the lab from that palette, unless the lab
+  // already started from it, so coming back keeps any colors edited since.
+  const FROM = 'cores-brand-from';
+  function remember(key: string, value: string | null) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch {}
+  }
+  const askedId = new URLSearchParams(location.search).get('p');
+  const asked = starters.findIndex((s) => s.id === askedId);
+  let from: string | null = null;
+  try {
+    from = localStorage.getItem(FROM);
+  } catch {}
+  if (asked >= 0) {
+    starterSelect.value = String(asked);
+    origin = { id: starters[asked].id, title: starters[asked].title };
+    if (from !== askedId) starterSelect.dispatchEvent(new Event('change'));
+  }
+  // Opened without ?p, the lab picks up a working palette edited elsewhere (in the studio, say).
+  // Only when its colors aren't already the lab's own, since re-deriving roles would undo an Invert.
+  const working = getWorking();
+  const labHexes = () => ROLES.map((r) => state.colors[r]);
+  if (askedId === null && !sharedLink && working?.edited && !sameColors(working.colors, labHexes())) {
+    starterSelect.value = '';
+    const next = labColors(working.colors.map((hex) => ({ hex: hex.toUpperCase() })));
+    update(() => (state.colors = Object.fromEntries(ROLES.map((r) => [r, next[r].toUpperCase()])) as Record<Role, string>));
+    origin = working;
+  }
+  // Otherwise the colors on show still belong to the working palette when they match it (edited),
+  // or when the lab last applied it as a starter and nothing has changed since.
+  else if (asked < 0 && working && (working.edited ? sameColors(working.colors, labHexes()) : from === working.id))
+    origin = working;
+  if (askedId !== null) {
+    const url = new URL(location.href);
+    url.searchParams.delete('p');
+    history.replaceState(null, '', url);
+  }
 
   const regenerate = () => {
     starterSelect.value = '';
     wipe();
     update(generate);
+    syncWorking({ id: '', title: SCRATCH_TITLE });
   };
   $('#generate').addEventListener('click', regenerate);
   $('#invert').addEventListener('click', () => {
     starterSelect.value = '';
     wipe();
     update(invert);
+    syncWorking();
   });
   document.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;
@@ -1222,7 +1270,7 @@ const PAIRINGS = [
   .head {
     display: grid;
     gap: 0.5rem;
-    padding-block: clamp(0.5rem, 2vw, 1.25rem) clamp(1rem, 2vw, 1.5rem);
+    padding-block: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 2vw, 1.5rem);
   }
 
   h1 {

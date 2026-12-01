@@ -1,0 +1,581 @@
+---
+import Base from './Base.astro';
+import { BANDS, MONO, SHAPE, SIZE } from '../lib/logo';
+import { getPalettes } from '../lib/palettes';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = '/' + Astro.url.pathname.slice(base.length).replace(/^\/+/, '');
+const count = (await getPalettes()).length;
+
+const ICONS = {
+  library: '<rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="3.5" y="11" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="11" width="5.5" height="5.5" rx="1.2"/>',
+  today: '<circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/>',
+  lab: '<path d="M4 5.5h7M14.5 5.5H16M4 10h2M9.5 10H16M4 14.5h5M12.5 14.5H16"/><circle cx="12.75" cy="5.5" r="1.75"/><circle cx="7.75" cy="10" r="1.75"/><circle cx="10.75" cy="14.5" r="1.75"/>',
+  studio: '<path d="m10 3 7 3.75-7 3.75-7-3.75z"/><path d="m3 10.25 7 3.75 7-3.75M3 13.75l7 3.75 7-3.75"/>',
+  system: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5z"/><path d="M4 16.5A1.5 1.5 0 0 0 5.5 18H16v-3"/><path d="M8 7h5"/>',
+} as const;
+
+const GROUPS: { label: string; items: { key: keyof typeof ICONS; label: string; href: string; on: boolean; badge?: number }[] }[] = [
+  {
+    label: 'Explore',
+    items: [
+      { key: 'library', label: 'Library', href: '/', on: path === '/' || path.startsWith('/p/'), badge: count },
+      { key: 'today', label: 'Color of the day', href: '/today/', on: path.startsWith('/today') },
+    ],
+  },
+  {
+    label: 'Brand',
+    items: [
+      { key: 'lab', label: 'Brand lab', href: '/brand/', on: path.startsWith('/brand') },
+      { key: 'studio', label: 'Brand studio', href: '/studio/', on: path.startsWith('/studio') },
+    ],
+  },
+  {
+    label: 'Reference',
+    items: [{ key: 'system', label: 'Design system', href: '/system/', on: path.startsWith('/system') }],
+  },
+];
+---
+
+<Base title={title} description={description}>
+  <slot name="head" slot="head" />
+  <script is:inline>
+    try {
+      const side = localStorage.getItem('cores-side');
+      if (side === 'mini' || side === 'full') document.documentElement.dataset.side = side;
+    } catch {}
+  </script>
+
+  <div class="app">
+    <aside class="app-side" aria-label="Cores">
+      <div class="app-brand">
+        <a class="app-home" href={`${base}/`} aria-label="Cores, home">
+          <svg class="app-mark" viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
+            <defs><clipPath id="app-mark-clip"><path d={SHAPE} /></clipPath></defs>
+            <g clip-path="url(#app-mark-clip)">
+              <rect data-ground width={SIZE} height={SIZE} fill={MONO.ground} />
+              {BANDS.map((points, i) => <polygon data-band points={points} fill={MONO.bands[i]} />)}
+            </g>
+          </svg>
+          <span class="app-label app-name">Cores</span>
+        </a>
+        <button type="button" class="app-collapse" id="app-collapse" aria-label="Collapse sidebar" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="2.5" /><path d="M8 3.5v13" /></svg>
+        </button>
+      </div>
+
+      <nav class="app-nav" aria-label="Main">
+        {
+          GROUPS.map((g) => (
+            <div class="app-group">
+              <p class="app-label app-group-label">{g.label}</p>
+              <ul>
+                {g.items.map((it) => (
+                  <li>
+                    <a
+                      class="app-link"
+                      href={`${base}${it.href}`}
+                      aria-current={it.on ? 'page' : undefined}
+                      title={it.label}
+                    >
+                      <svg viewBox="0 0 20 20" aria-hidden="true" set:html={ICONS[it.key]} />
+                      <span class="app-label">{it.label}</span>
+                      {it.badge !== undefined && <span class="app-label app-badge">{it.badge}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+
+      <section class="app-working" id="app-working" aria-label="Working palette" data-empty>
+        <p class="app-label app-group-label">Working palette</p>
+        <a class="app-strip" id="app-strip" href={`${base}/`} title="Pick a palette in the library">
+          <span class="app-strip-empty"></span>
+        </a>
+        <div class="app-label app-working-body">
+          <p class="app-working-title" id="app-working-title">None yet</p>
+          <p class="app-working-hint" id="app-working-hint">Pick one in the library and it follows you into the brand lab and studio.</p>
+          <div class="app-working-actions" id="app-working-actions" hidden>
+            <a data-to="lab" href={`${base}/brand/`}>Brand lab</a>
+            <a data-to="studio" href={`${base}/studio/`}>Studio</a>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <div class="app-main">
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { logoRamp } from '../lib/logo';
+  import { onWorking, setWorking, type Working } from '../lib/working';
+
+  const root = document.documentElement;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+  // Collapse to an icon rail; remembered per browser. Below 1200px the rail is the default.
+  const collapse = document.getElementById('app-collapse')!;
+  const side = document.querySelector<HTMLElement>('.app-side')!;
+  const isMini = () => side.offsetWidth < 120;
+  const syncCollapse = () => {
+    const mini = isMini();
+    collapse.setAttribute('aria-pressed', String(mini));
+    collapse.setAttribute('aria-label', mini ? 'Expand sidebar' : 'Collapse sidebar');
+  };
+  syncCollapse();
+  matchMedia('(max-width: 1200px)').addEventListener('change', syncCollapse);
+  collapse.addEventListener('click', () => {
+    const next = isMini() ? 'full' : 'mini';
+    root.dataset.side = next;
+    try {
+      localStorage.setItem('cores-side', next);
+    } catch {}
+    syncCollapse();
+  });
+
+  // Any [data-use] element holding {id,title,colors} makes that palette the working one.
+  document.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-use]');
+    if (!el) return;
+    e.preventDefault();
+    try {
+      setWorking(JSON.parse(el.dataset.use!));
+    } catch {}
+  });
+
+  const card = document.getElementById('app-working')!;
+  const strip = document.getElementById('app-strip') as HTMLAnchorElement;
+  const titleEl = document.getElementById('app-working-title')!;
+  const hint = document.getElementById('app-working-hint')!;
+  const actions = document.getElementById('app-working-actions')!;
+  const ground = document.querySelector<SVGRectElement>('.app-mark [data-ground]')!;
+  const bands = [...document.querySelectorAll<SVGPolygonElement>('.app-mark [data-band]')];
+  const monoGround = ground.getAttribute('fill')!;
+  const monoBands = bands.map((b) => b.getAttribute('fill')!);
+
+  function render(w: Working | null) {
+    // The sidebar mark takes on the working palette, like the logo on the library page.
+    const ramp = w ? logoRamp(w.colors) : null;
+    ground.setAttribute('fill', ramp?.ground ?? monoGround);
+    bands.forEach((b, i) => b.setAttribute('fill', ramp?.bands[i] ?? monoBands[i]));
+
+    document.querySelectorAll<HTMLElement>('[data-use]').forEach((el) => {
+      let id = '';
+      try {
+        id = JSON.parse(el.dataset.use!).id;
+      } catch {}
+      // An edited palette is no longer the library one, so its button offers to pin the original again.
+      el.setAttribute('aria-pressed', String(!!w && !w.edited && id === w.id));
+    });
+
+    if (!w) {
+      card.setAttribute('data-empty', '');
+      return;
+    }
+    card.removeAttribute('data-empty');
+    strip.replaceChildren(
+      ...w.colors.map((hex) => {
+        const i = document.createElement('i');
+        i.style.background = hex;
+        return i;
+      }),
+    );
+    // Colors made from scratch have no library page; open them in the lab instead.
+    strip.href = w.id ? `${base}/p/${w.id}/` : `${base}/brand/`;
+    strip.title = w.id ? `Open ${w.title.replace(/, edited$/, '')}` : 'Open in the brand lab';
+    titleEl.textContent = w.title;
+    hint.textContent = `${w.colors.length} colors`;
+    actions.hidden = false;
+    // ?p= asks for the library palette as it is, so an edited one opens without it and each tool
+    // picks the edits up from the working palette.
+    const q = w.id && !w.edited ? `?p=${encodeURIComponent(w.id)}` : '';
+    actions.querySelector<HTMLAnchorElement>('[data-to=lab]')!.href = `${base}/brand/${q}`;
+    actions.querySelector<HTMLAnchorElement>('[data-to=studio]')!.href = `${base}/studio/${q}`;
+  }
+
+  onWorking(render);
+</script>
+
+<style>
+  :global(html) {
+    --app-side: 15.5rem;
+  }
+
+  :global(html[data-side='mini']) {
+    --app-side: 4.25rem;
+  }
+
+  @media (max-width: 1200px) {
+    :global(html:not([data-side='full'])) {
+      --app-side: 4.25rem;
+    }
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: var(--app-side) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .app-main {
+    min-width: 0;
+  }
+
+  /* Sidebar: sticky against the window, so every page keeps scrolling the document. */
+  .app-side {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 0.85rem 0.75rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--raised);
+    border-right: 1px solid var(--rule);
+  }
+
+  .app-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+  }
+
+  .app-home {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    padding: 0.15rem;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  .app-mark {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .app-mark rect,
+  .app-mark polygon {
+    transition: fill 600ms cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .app-name {
+    font-weight: 800;
+    font-size: var(--step-1);
+    letter-spacing: -0.04em;
+  }
+
+  .app-collapse {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .app-collapse:hover {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .app-collapse svg,
+  .app-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .app-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .app-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .app-group-label {
+    padding: 0 0.6rem 0.35rem;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .app-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .app-link svg {
+    flex: none;
+  }
+
+  .app-link:hover {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .app-link[aria-current='page'] {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .app-badge {
+    margin-left: auto;
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+
+  /* Working palette */
+  .app-working {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .app-working .app-group-label {
+    padding-inline: 0.25rem;
+    padding-bottom: 0;
+  }
+
+  .app-strip {
+    display: flex;
+    height: 3.25rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .app-strip :global(i) {
+    flex: 1 1 0;
+    transition: flex-grow 200ms ease;
+  }
+
+  .app-strip:hover :global(i:hover) {
+    flex-grow: 2.2;
+  }
+
+  .app-strip-empty {
+    flex: 1;
+    background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px);
+  }
+
+  .app-working-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-inline: 0.25rem;
+  }
+
+  .app-working-title {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .app-working-hint {
+    color: var(--muted);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+
+  .app-working-actions {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+
+  .app-working-actions[hidden] {
+    display: none;
+  }
+
+  .app-working-actions a {
+    flex: 1;
+    padding: 0.4rem 0.5rem;
+    border-radius: 7px;
+    background: var(--ground);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .app-working-actions a:hover {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  /* Collapsed: an icon rail. Chosen with the button, or the default below 1200px. */
+  :global(html[data-side='mini']) .app-label {
+    display: none;
+  }
+
+  :global(html[data-side='mini']) .app-brand {
+    flex-direction: column;
+  }
+
+  :global(html[data-side='mini']) .app-link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  :global(html[data-side='mini']) .app-strip {
+    flex-direction: column;
+    height: 6rem;
+  }
+
+  @media (min-width: 761px) and (max-width: 1200px) {
+    :global(html:not([data-side='full'])) .app-label {
+      display: none;
+    }
+
+    :global(html:not([data-side='full'])) .app-brand {
+      flex-direction: column;
+    }
+
+    :global(html:not([data-side='full'])) .app-link {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    :global(html:not([data-side='full'])) .app-strip {
+      flex-direction: column;
+      height: 6rem;
+    }
+  }
+
+  /* The copy toast centres on the content, not the window. */
+  :global(.toast) {
+    left: calc(50% + var(--app-side) / 2) !important;
+  }
+
+  /* Narrow screens: the sidebar becomes a bar across the top that scrolls away. */
+  @media (max-width: 760px) {
+    :global(html),
+    :global(html[data-side]),
+    :global(html:not([data-side='full'])) {
+      --app-side: 0px;
+    }
+
+    .app {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app-side {
+      position: relative;
+      height: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1rem;
+      overflow: visible;
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .app-collapse,
+    .app-group-label,
+    .app-badge,
+    .app-name {
+      display: none;
+    }
+
+    .app-nav {
+      flex: 1;
+      min-width: 0;
+      flex-direction: row;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .app-nav ul {
+      flex-direction: row;
+      gap: 2px;
+    }
+
+    .app-link {
+      padding: 0.35rem 0.55rem;
+    }
+
+    .app-link .app-label {
+      display: none;
+    }
+
+    .app-link[aria-current='page'] .app-label:not(.app-badge) {
+      display: inline;
+    }
+
+    .app-working {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .app-working-body {
+      display: none;
+    }
+
+    .app-strip,
+    :global(html[data-side='mini']) .app-strip {
+      flex-direction: row;
+      width: 3.5rem;
+      height: 2rem;
+    }
+
+    :global(html[data-side='mini']) .app-label.app-name {
+      display: none;
+    }
+  }
+</style>

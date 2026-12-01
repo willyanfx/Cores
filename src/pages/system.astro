@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
+import App from '../layouts/App.astro';
 import Logo from '../components/Logo.astro';
 import PaletteCard from '../components/PaletteCard.astro';
 import globalCss from '../styles/global.css?raw';
@@ -166,7 +166,7 @@ const nav = NAV.map((g) => ({ ...g, items: g.items.map(([id, label]) => ({ id, l
 const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.num])));
 ---
 
-<Base title="Design system · Cores" description="The tokens, type, components and rules behind Cores.">
+<App title="Design system · Cores" description="The tokens, type, components and rules behind Cores.">
   <link
     slot="head"
     rel="stylesheet"
@@ -175,10 +175,6 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
 
   <div class="shell">
     <aside class="rail" aria-label="Design system contents">
-      <a class="home" href={`${base}/`}>
-        <b>Cores</b>
-        <span>Design system</span>
-      </a>
       <nav class="toc">
         {
           nav.map((g) => (
@@ -198,7 +194,6 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
           ))
         }
       </nav>
-      <a class="cta" href={`${base}/`}>Browse the palettes</a>
     </aside>
 
     <main class="doc">
@@ -891,7 +886,7 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
       </nav>
     </main>
   </div>
-</Base>
+</App>
 
 <script>
   // Scroll-spy: mark the rail link for the section nearest the top.
@@ -2301,7 +2296,8 @@ const num = Object.fromEntries(nav.flatMap((g) => g.items.map((i) => [i.id, i.nu
     }
   }
 
-  @media (max-width: 900px) {
+  /* 900px of content, plus the app sidebar. */
+  @media (max-width: 1150px) {
     .shell {
       grid-template-columns: minmax(0, 1fr);
     }

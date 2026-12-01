@@ -13,6 +13,10 @@ A static Astro site that collects color palettes extracted from a folder of refe
 
 The source images are git-ignored. Only the extracted colors are published.
 
+## App shell and the working palette
+
+Every page renders inside `src/layouts/App.astro`: a sidebar with the nav (Explore, Brand, Reference), a collapse button that shrinks it to an icon rail, and the **working palette**. Pin a palette with the round button on a library card or "Use as working palette" on its page. It then shows in the sidebar, tints the sidebar mark, and opens in the brand lab and studio through `?p=<id>`. Stepping through palettes in the studio, or picking a starter in the brand lab, updates it too. So does editing colors in either tool: the working palette becomes "<name>, edited" and the other tool opens on the edited colors (the lab maps them to its six roles with `labColors()` from `src/lib/roles.ts`). Generate in the lab makes "Brand lab colors", with no library palette behind it. The state is one localStorage key, `cores-palette`, managed by `src/lib/working.ts`. On phones the sidebar becomes a bar across the top.
+
 ## Logo
 
 The mark is nested chevron bands on an iOS-style squircle with the outlined "Cores" wordmark, defined in `src/lib/logo.ts`. `logoRamp()` turns any palette into a dark-to-light ramp, one color per band. On the home page `src/components/Logo.astro` starts in monochrome and then moves through every palette in the collection, linking to the one on show. `src/pages/logo.svg.ts` builds a standalone `/logo.svg` that animates through eight palettes on its own, for use outside the site.
