@@ -16,6 +16,7 @@ const count = (await getPalettes()).length;
 const ICONS = {
   library: '<rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="3.5" y="11" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="11" width="5.5" height="5.5" rx="1.2"/>',
   today: '<circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/>',
+  effects: '<circle cx="4.75" cy="4.75" r="2"/><circle cx="10" cy="4.75" r="1.4"/><circle cx="15.25" cy="4.75" r=".8"/><circle cx="4.75" cy="10" r="1.4"/><circle cx="10" cy="10" r=".8"/><circle cx="4.75" cy="15.25" r=".8"/><path d="M15.25 10h.01M10 15.25h.01M15.25 15.25h.01"/>',
   lab: '<path d="M4 5.5h7M14.5 5.5H16M4 10h2M9.5 10H16M4 14.5h5M12.5 14.5H16"/><circle cx="12.75" cy="5.5" r="1.75"/><circle cx="7.75" cy="10" r="1.75"/><circle cx="10.75" cy="14.5" r="1.75"/>',
   studio: '<path d="m10 3 7 3.75-7 3.75-7-3.75z"/><path d="m3 10.25 7 3.75 7-3.75M3 13.75l7 3.75 7-3.75"/>',
   system: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5z"/><path d="M4 16.5A1.5 1.5 0 0 0 5.5 18H16v-3"/><path d="M8 7h5"/>',
@@ -27,6 +28,7 @@ const GROUPS: { label: string; items: { key: keyof typeof ICONS; label: string; 
     items: [
       { key: 'library', label: 'Library', href: '/', on: path === '/' || path.startsWith('/p/'), badge: count },
       { key: 'today', label: 'Color of the day', href: '/today/', on: path.startsWith('/today') },
+      { key: 'effects', label: 'Effects', href: '/effects/', on: path.startsWith('/effects') },
     ],
   },
   {
