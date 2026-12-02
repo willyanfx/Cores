@@ -77,6 +77,24 @@ export function paletteGradients(colors: Colors, source: string[][]): { stops: s
   return { stops, built: true };
 }
 
+/**
+ * Gradient table: every pair of palette colors blended once. Colors run light to
+ * dark; past `max`, an even spread by lightness is kept. `fromSource` holds the
+ * pairs that sit next to each other in one of the source's own gradients (a
+ * three-stop gradient marks two pairs), keyed by `pairKey`.
+ */
+export const pairKey = (a: string, b: string) => [a, b].sort().join('|');
+
+export function pairTable(colors: Colors, source: string[][], max = 8) {
+  const all = byLightness([...new Set(colors.map((c) => c.hex))]);
+  const hexes =
+    all.length <= max
+      ? all
+      : [...new Set(Array.from({ length: max }, (_, i) => all[Math.round((i * (all.length - 1)) / (max - 1))]))];
+  const fromSource = new Set(source.flatMap((g) => g.slice(1).map((h, i) => pairKey(g[i], h))));
+  return { hexes, fromSource, total: all.length };
+}
+
 export const linear = (stops: string[], angle = 180) => `linear-gradient(${angle}deg in oklab, ${stops.join(', ')})`;
 
 /**

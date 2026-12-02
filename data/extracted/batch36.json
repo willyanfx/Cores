@@ -1,0 +1,1017 @@
+[
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 0,
+  "title": "Glacier Mint",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#F2FFFB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#BFF5E6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6FD8D0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2E8FB0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#173E6B",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F2FFFB",
+    "#BFF5E6",
+    "#6FD8D0",
+    "#2E8FB0",
+    "#173E6B"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "cool",
+   "teal",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 1,
+  "title": "Persimmon",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#FFE9D6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFB27A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF6F3C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C9372C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6B1D2A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFE9D6",
+    "#FFB27A",
+    "#FF6F3C",
+    "#C9372C",
+    "#6B1D2A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "warm",
+   "orange",
+   "red"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 2,
+  "title": "Ultraviolet",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#05040F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#1C1350",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4B2BD1",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8F6BFF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D9CCFF",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#05040F",
+    "#1C1350",
+    "#4B2BD1",
+    "#8F6BFF",
+    "#D9CCFF"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "night",
+   "purple",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 3,
+  "title": "Pistachio",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#F7FBE8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#DDEFB1",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A9D46F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#5FA052",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2C5A3A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F7FBE8",
+    "#DDEFB1",
+    "#A9D46F",
+    "#5FA052",
+    "#2C5A3A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "fresh",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 4,
+  "title": "Blush Clay",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#FFF4EF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F8D3C5",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E4A391",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B86F63",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6E3B3B",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFF4EF",
+    "#F8D3C5",
+    "#E4A391",
+    "#B86F63",
+    "#6E3B3B"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "soft",
+   "pink",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 5,
+  "title": "Abyss Teal",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#010B0E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#05303A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0A5C68",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#14979A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7FE0D4",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#010B0E",
+    "#05303A",
+    "#0A5C68",
+    "#14979A",
+    "#7FE0D4"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "dark",
+   "teal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 6,
+  "title": "Lemon Sorbet",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#FFFDE6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFF3A8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFE073",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFC6A0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F6A5C0",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFFDE6",
+    "#FFF3A8",
+    "#FFE073",
+    "#FFC6A0",
+    "#F6A5C0"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "pastel",
+   "yellow",
+   "pink"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 7,
+  "title": "Indigo Ink",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#E3E8FF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#9AA8F5",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4D5BD6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#25288F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0D0B3D",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E3E8FF",
+    "#9AA8F5",
+    "#4D5BD6",
+    "#25288F",
+    "#0D0B3D"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "deep",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 8,
+  "title": "Moss Gold",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#1F2614",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#46522A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8A8A3A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C9A84C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F1DDA0",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#1F2614",
+    "#46522A",
+    "#8A8A3A",
+    "#C9A84C",
+    "#F1DDA0"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "earthy",
+   "green",
+   "yellow"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 9,
+  "title": "Flamingo",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#FFE0EC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF8FB8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF3D7F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D1135A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7A0A3C",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFE0EC",
+    "#FF8FB8",
+    "#FF3D7F",
+    "#D1135A",
+    "#7A0A3C"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "bold",
+   "pink",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 10,
+  "title": "Twilight Haze",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#F6EEF8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D9C6EA",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A99AD6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6E7BB8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3B4A7A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F6EEF8",
+    "#D9C6EA",
+    "#A99AD6",
+    "#6E7BB8",
+    "#3B4A7A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "calm",
+   "purple",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 11,
+  "title": "Copper Rust",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#FBE3CF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E7A574",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C26B3A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8A3E1F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3E1C12",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FBE3CF",
+    "#E7A574",
+    "#C26B3A",
+    "#8A3E1F",
+    "#3E1C12"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "rustic",
+   "brown",
+   "orange"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 12,
+  "title": "Radioactive",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#030A05",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0A3B14",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#15A33A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#5BFF6B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E3FFB0",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#030A05",
+    "#0A3B14",
+    "#15A33A",
+    "#5BFF6B",
+    "#E3FFB0"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "neon",
+   "green",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 13,
+  "title": "Mauve Silk",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#F9F6F4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#EADDE3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#CDB4C6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#9C8099",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#5B4660",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F9F6F4",
+    "#EADDE3",
+    "#CDB4C6",
+    "#9C8099",
+    "#5B4660"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "elegant",
+   "purple",
+   "muted"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 14,
+  "title": "Cobalt Sun",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#0B2A8F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#1F55E0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7FA0F0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F2C46D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF8A1F",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0B2A8F",
+    "#1F55E0",
+    "#7FA0F0",
+    "#F2C46D",
+    "#FF8A1F"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "vivid",
+   "blue",
+   "orange"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 15,
+  "title": "Olive Smoke",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#F2F1EA",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D5D3C4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A7A48F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6D6B5C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#302F29",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F2F1EA",
+    "#D5D3C4",
+    "#A7A48F",
+    "#6D6B5C",
+    "#302F29"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "neutral",
+   "muted"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 16,
+  "title": "Jewel Box",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#0D3B3A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0F6E6A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3B4F8F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6B2A75",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2C0E33",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0D3B3A",
+    "#0F6E6A",
+    "#3B4F8F",
+    "#6B2A75",
+    "#2C0E33"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "jewel",
+   "teal",
+   "purple"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 17,
+  "title": "Peach Fizz",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#FFF6EC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFD9B8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFB199",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F4877F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D9607A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFF6EC",
+    "#FFD9B8",
+    "#FFB199",
+    "#F4877F",
+    "#D9607A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sweet",
+   "pink",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 18,
+  "title": "Sorrento",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#FFF8D6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFE15C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#9ED9F5",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3A9BDC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0D4C92",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFF8D6",
+    "#FFE15C",
+    "#9ED9F5",
+    "#3A9BDC",
+    "#0D4C92"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "bright",
+   "yellow",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/reelfolio/status/2127931774101581908",
+  "index": 19,
+  "title": "Rainforest",
+  "code": null,
+  "credit": "@reelfolio",
+  "colors": [
+   {
+    "hex": "#E6F7D9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#9FD88B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3FA36B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#117A6E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#06363A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E6F7D9",
+    "#9FD88B",
+    "#3FA36B",
+    "#117A6E",
+    "#06363A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "lush",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

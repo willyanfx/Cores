@@ -3,7 +3,7 @@ import App from '../../layouts/App.astro';
 import ScaleCards from '../../components/ScaleCards.astro';
 import { contrast, formatOklch, formatRgb, inkOn, mix, slugify, wcagLevel } from '../../lib/color';
 import { scaleCards } from '../../lib/scales';
-import { assignRoles, conic, getPalettes, href, linear, paletteGradients, squareLayout } from '../../lib/palettes';
+import { assignRoles, conic, getPalettes, href, linear, pairKey, pairTable, paletteGradients, squareLayout } from '../../lib/palettes';
 
 export async function getStaticPaths() {
   const infos = await getPalettes();
@@ -91,6 +91,12 @@ const blendInk = blend.length
     })[0]
   : '';
 const stopName = (hex: string) => colors.find((c) => c.hex === hex)?.name;
+
+// Gradient table: each pair of colors blended once, light to dark down the
+// diagonal. Skipped for single-hue ramps, where every cell is the same blend.
+const table = tags.includes('scale') ? null : pairTable(colors, gradients);
+const showTable = table && table.hexes.length >= 3;
+const label = (hex: string) => stopName(hex) ?? hex;
 
 const exports = {
   css:`:root {\n${colors.map((c, i) => `  --${prefix}-${names[i]}: ${c.hex};`).join('\n')}\n}`,
@@ -216,6 +222,7 @@ pairs.sort((x, y) => y.ratio - x.ratio);
                   <span class="pct">{Math.round((i / (blend.length - 1)) * 100)}%</span>
                   {stopName(h) && <span class="stop-name">{stopName(h)}</span>}
                   <span class="hex">{h}</span>
+                  <span class="lch">{formatOklch(h).slice(6, -1)}</span>
                 </button>
               </li>
             ))}
@@ -275,6 +282,59 @@ pairs.sort((x, y) => y.ratio - x.ratio);
                 </button>
               );
             })}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      showTable && (
+        <section class="block">
+          <h2>Gradient table</h2>
+          <p class="note">
+            Every pair of colors blended once, row color into column color, lightest at the top left.
+            {table.fromSource.size > 0 && ' Pairs marked with a dot appear in the source’s own gradients.'}
+            {table.total > table.hexes.length && ` ${table.hexes.length} of ${table.total} colors, spread by lightness.`}
+            {' '}Click a blend to copy its CSS.
+          </p>
+          <div class="pair-scroll">
+            <div class="pair-table" style={`--n:${table.hexes.length}`}>
+              {table.hexes.flatMap((a, r) =>
+                table.hexes.map((b, c) => {
+                  const at = `grid-row:${r + 1};grid-column:${c + 1}`;
+                  if (c < r) return null;
+                  if (c === r)
+                    return (
+                      <button
+                        type="button"
+                        class="pair-head"
+                        style={`${at};--c:${a};--on:${inkOn(a)}`}
+                        data-copy={a}
+                        data-swatch={a}
+                        aria-label={`Copy ${stopName(a) ? `${stopName(a)}, ` : ''}${a}`}
+                      >
+                        {stopName(a) && <span class="stop-name">{stopName(a)}</span>}
+                        <span class="hex">{a}</span>
+                      </button>
+                    );
+                  const css = linear([a, b], 90);
+                  const src = table.fromSource.has(pairKey(a, b));
+                  return (
+                    <button
+                      type="button"
+                      class="pair-cell"
+                      style={`${at};background:${css}`}
+                      data-copy={css}
+                      data-label="gradient CSS"
+                      title={`${label(a)} → ${label(b)}`}
+                      aria-label={`Copy gradient ${label(a)} to ${label(b)}${src ? ', from the source' : ''}`}
+                    >
+                      {src && <span class="pair-dot" style={`--on:${inkOn(mix(a, b, 0.5))}`} aria-hidden="true" />}
+                    </button>
+                  );
+                }),
+              )}
+            </div>
           </div>
         </section>
       )
@@ -687,6 +747,13 @@ pairs.sort((x, y) => y.ratio - x.ratio);
     font-weight: 500;
   }
 
+  /* L, C and H under each stop's hex, the way gradient-palette cards list them */
+  .lch {
+    font-size: 0.85em;
+    opacity: 0.78;
+    font-variant-numeric: tabular-nums;
+  }
+
   .blend {
     position: relative;
     border: 0;
@@ -837,6 +904,71 @@ pairs.sort((x, y) => y.ratio - x.ratio);
     border-radius: 14px;
     cursor: copy;
     box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+
+  /* Gradient table: upper triangle of pair blends, the colors down the diagonal.
+     Scrolls inside its own box on narrow screens. */
+  .pair-scroll {
+    overflow-x: auto;
+    max-width: 60rem;
+  }
+
+  .pair-table {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(3.5rem, 1fr));
+    gap: 3px;
+    min-width: calc(var(--n) * 3.5rem);
+  }
+
+  .pair-head,
+  .pair-cell {
+    position: relative;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 6px;
+    cursor: copy;
+  }
+
+  .pair-head {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 0.1rem;
+    padding: 0.5rem;
+    background: var(--c);
+    color: var(--on);
+    font-size: clamp(0.625rem, 1vw, 0.75rem);
+    text-align: left;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+
+  .pair-head .stop-name {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pair-cell:hover,
+  .pair-head:hover {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+
+  .pair-head:focus-visible,
+  .pair-cell:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+
+  .pair-dot {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--on);
   }
 
   .stop {

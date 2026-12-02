@@ -1,0 +1,304 @@
+[
+ {
+  "source": "x.com/aftermagics/status/2128150140624269556",
+  "index": 0,
+  "title": "Kyoto Dusk",
+  "code": null,
+  "credit": "@aftermagics",
+  "colors": [
+   {
+    "hex": "#0A1633",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#1E3D6E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8294A8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#EBAE7E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E66C27",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0A1633",
+    "#1E3D6E",
+    "#8294A8",
+    "#EBAE7E",
+    "#E66C27"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "blue",
+   "orange",
+   "sunset"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aftermagics/status/2128150140624269556",
+  "index": 1,
+  "title": "Sage Horizon",
+  "code": null,
+  "credit": "@aftermagics",
+  "colors": [
+   {
+    "hex": "#0E1A31",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2B4872",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#7C9FC4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#9DBB87",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6F9658",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0E1A31",
+    "#2B4872",
+    "#7C9FC4",
+    "#9DBB87",
+    "#6F9658"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "blue",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aftermagics/status/2128150140624269556",
+  "index": 2,
+  "title": "Moon Haze",
+  "code": null,
+  "credit": "@aftermagics",
+  "colors": [
+   {
+    "hex": "#3A404E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A19D98",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E2D8C7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#747883",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#232836",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#3A404E",
+    "#A19D98",
+    "#E2D8C7",
+    "#747883",
+    "#232836"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "neutral",
+   "muted"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aftermagics/status/2128150140624269556",
+  "index": 3,
+  "title": "Persimmon Haze",
+  "code": null,
+  "credit": "@aftermagics",
+  "colors": [
+   {
+    "hex": "#C4CCD3",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D3BEB8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E0A68F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E28058",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D45530",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#C4CCD3",
+    "#D3BEB8",
+    "#E0A68F",
+    "#E28058",
+    "#D45530"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "orange",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aftermagics/status/2128150140624269556",
+  "index": 4,
+  "title": "Autumn Ridge",
+  "code": null,
+  "credit": "@aftermagics",
+  "colors": [
+   {
+    "hex": "#24160F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#5D2E1C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A45631",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D38D5C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#EAC08C",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#24160F",
+    "#5D2E1C",
+    "#A45631",
+    "#D38D5C",
+    "#EAC08C"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "brown",
+   "earthy",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/aftermagics/status/2128150140624269556",
+  "index": 5,
+  "title": "Aurora Field",
+  "code": null,
+  "credit": "@aftermagics",
+  "colors": [
+   {
+    "hex": "#8AAEDB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#9BC79F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#487F48",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0F271A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#050807",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#8AAEDB",
+    "#9BC79F",
+    "#487F48",
+    "#0F271A",
+    "#050807"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "green",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

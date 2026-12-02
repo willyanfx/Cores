@@ -1,0 +1,517 @@
+[
+ {
+  "source": "x.com/jawadjalal/status/2127843356457807949",
+  "index": 0,
+  "title": "Vatnajökull Ice",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#DCEEF2",
+    "name": "Glacier",
+    "role": null
+   },
+   {
+    "hex": "#C9D96B",
+    "name": "Sulphur",
+    "role": null
+   },
+   {
+    "hex": "#A9CDD6",
+    "name": "Rime",
+    "role": null
+   },
+   {
+    "hex": "#6BA3B4",
+    "name": "Meltwater",
+    "role": null
+   },
+   {
+    "hex": "#3E7A8C",
+    "name": "Crevasse",
+    "role": null
+   },
+   {
+    "hex": "#2E4650",
+    "name": "Basalt",
+    "role": null
+   },
+   {
+    "hex": "#1B3340",
+    "name": "Vatnajökull",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "cool",
+   "blue",
+   "muted",
+   "brand"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127843356457807949",
+  "index": 1,
+  "title": "Glacier Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F0F9FB",
+    "name": "Glacier 50",
+    "role": null
+   },
+   {
+    "hex": "#DCEEF2",
+    "name": "Glacier 100",
+    "role": null
+   },
+   {
+    "hex": "#C7D8DC",
+    "name": "Glacier 200",
+    "role": null
+   },
+   {
+    "hex": "#AEBEC2",
+    "name": "Glacier 300",
+    "role": null
+   },
+   {
+    "hex": "#94A4A7",
+    "name": "Glacier 400",
+    "role": null
+   },
+   {
+    "hex": "#7A888B",
+    "name": "Glacier 500",
+    "role": null
+   },
+   {
+    "hex": "#616D70",
+    "name": "Glacier 600",
+    "role": null
+   },
+   {
+    "hex": "#495456",
+    "name": "Glacier 700",
+    "role": null
+   },
+   {
+    "hex": "#323B3D",
+    "name": "Glacier 800",
+    "role": null
+   },
+   {
+    "hex": "#1D2426",
+    "name": "Glacier 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127843356457807949",
+  "index": 2,
+  "title": "Sulphur Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F1FAD4",
+    "name": "Sulphur 50",
+    "role": null
+   },
+   {
+    "hex": "#E0EFA3",
+    "name": "Sulphur 100",
+    "role": null
+   },
+   {
+    "hex": "#C9D96B",
+    "name": "Sulphur 200",
+    "role": null
+   },
+   {
+    "hex": "#B3BF53",
+    "name": "Sulphur 300",
+    "role": null
+   },
+   {
+    "hex": "#9CA33C",
+    "name": "Sulphur 400",
+    "role": null
+   },
+   {
+    "hex": "#838724",
+    "name": "Sulphur 500",
+    "role": null
+   },
+   {
+    "hex": "#6C6C06",
+    "name": "Sulphur 600",
+    "role": null
+   },
+   {
+    "hex": "#545200",
+    "name": "Sulphur 700",
+    "role": null
+   },
+   {
+    "hex": "#3D3A00",
+    "name": "Sulphur 800",
+    "role": null
+   },
+   {
+    "hex": "#262300",
+    "name": "Sulphur 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127843356457807949",
+  "index": 3,
+  "title": "Rime Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F3FCFD",
+    "name": "Rime 50",
+    "role": null
+   },
+   {
+    "hex": "#E2F3F7",
+    "name": "Rime 100",
+    "role": null
+   },
+   {
+    "hex": "#C6E3E9",
+    "name": "Rime 200",
+    "role": null
+   },
+   {
+    "hex": "#A9CDD6",
+    "name": "Rime 300",
+    "role": null
+   },
+   {
+    "hex": "#8EB0B9",
+    "name": "Rime 400",
+    "role": null
+   },
+   {
+    "hex": "#74929B",
+    "name": "Rime 500",
+    "role": null
+   },
+   {
+    "hex": "#5A757E",
+    "name": "Rime 600",
+    "role": null
+   },
+   {
+    "hex": "#425962",
+    "name": "Rime 700",
+    "role": null
+   },
+   {
+    "hex": "#2C3F47",
+    "name": "Rime 800",
+    "role": null
+   },
+   {
+    "hex": "#17272D",
+    "name": "Rime 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127843356457807949",
+  "index": 4,
+  "title": "Meltwater Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#E9F9FC",
+    "name": "Meltwater 50",
+    "role": null
+   },
+   {
+    "hex": "#D3ECF2",
+    "name": "Meltwater 100",
+    "role": null
+   },
+   {
+    "hex": "#B1D8E2",
+    "name": "Meltwater 200",
+    "role": null
+   },
+   {
+    "hex": "#8CBECD",
+    "name": "Meltwater 300",
+    "role": null
+   },
+   {
+    "hex": "#6BA3B4",
+    "name": "Meltwater 400",
+    "role": null
+   },
+   {
+    "hex": "#548899",
+    "name": "Meltwater 500",
+    "role": null
+   },
+   {
+    "hex": "#406E7E",
+    "name": "Meltwater 600",
+    "role": null
+   },
+   {
+    "hex": "#2D5463",
+    "name": "Meltwater 700",
+    "role": null
+   },
+   {
+    "hex": "#1B3C49",
+    "name": "Meltwater 800",
+    "role": null
+   },
+   {
+    "hex": "#0A2631",
+    "name": "Meltwater 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127843356457807949",
+  "index": 5,
+  "title": "Crevasse Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#EDFBFD",
+    "name": "Crevasse 50",
+    "role": null
+   },
+   {
+    "hex": "#DCF0F4",
+    "name": "Crevasse 100",
+    "role": null
+   },
+   {
+    "hex": "#C0DDE4",
+    "name": "Crevasse 200",
+    "role": null
+   },
+   {
+    "hex": "#9EC6D1",
+    "name": "Crevasse 300",
+    "role": null
+   },
+   {
+    "hex": "#7DAEBB",
+    "name": "Crevasse 400",
+    "role": null
+   },
+   {
+    "hex": "#5C94A4",
+    "name": "Crevasse 500",
+    "role": null
+   },
+   {
+    "hex": "#3E7A8C",
+    "name": "Crevasse 600",
+    "role": null
+   },
+   {
+    "hex": "#285D6E",
+    "name": "Crevasse 700",
+    "role": null
+   },
+   {
+    "hex": "#164251",
+    "name": "Crevasse 800",
+    "role": null
+   },
+   {
+    "hex": "#062834",
+    "name": "Crevasse 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127843356457807949",
+  "index": 6,
+  "title": "Basalt Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F3F9FB",
+    "name": "Basalt 50",
+    "role": null
+   },
+   {
+    "hex": "#E5EEF0",
+    "name": "Basalt 100",
+    "role": null
+   },
+   {
+    "hex": "#CEDADE",
+    "name": "Basalt 200",
+    "role": null
+   },
+   {
+    "hex": "#B3C2C7",
+    "name": "Basalt 300",
+    "role": null
+   },
+   {
+    "hex": "#97AAB0",
+    "name": "Basalt 400",
+    "role": null
+   },
+   {
+    "hex": "#7A9097",
+    "name": "Basalt 500",
+    "role": null
+   },
+   {
+    "hex": "#5F767F",
+    "name": "Basalt 600",
+    "role": null
+   },
+   {
+    "hex": "#465E67",
+    "name": "Basalt 700",
+    "role": null
+   },
+   {
+    "hex": "#2E4650",
+    "name": "Basalt 800",
+    "role": null
+   },
+   {
+    "hex": "#192A31",
+    "name": "Basalt 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/jawadjalal/status/2127843356457807949",
+  "index": 7,
+  "title": "Vatnajökull Ramp",
+  "code": null,
+  "credit": "@jawadjalal",
+  "colors": [
+   {
+    "hex": "#F0F7F9",
+    "name": "Vatnajökull 50",
+    "role": null
+   },
+   {
+    "hex": "#DFE9EC",
+    "name": "Vatnajökull 100",
+    "role": null
+   },
+   {
+    "hex": "#C6D3D8",
+    "name": "Vatnajökull 200",
+    "role": null
+   },
+   {
+    "hex": "#A8B9BF",
+    "name": "Vatnajökull 300",
+    "role": null
+   },
+   {
+    "hex": "#899DA6",
+    "name": "Vatnajökull 400",
+    "role": null
+   },
+   {
+    "hex": "#6B818C",
+    "name": "Vatnajökull 500",
+    "role": null
+   },
+   {
+    "hex": "#4E6672",
+    "name": "Vatnajökull 600",
+    "role": null
+   },
+   {
+    "hex": "#344C59",
+    "name": "Vatnajökull 700",
+    "role": null
+   },
+   {
+    "hex": "#1B3340",
+    "name": "Vatnajökull 800",
+    "role": null
+   },
+   {
+    "hex": "#11212A",
+    "name": "Vatnajökull 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

@@ -1625,7 +1625,7 @@
     "id": "neon-carnival",
     "title": "Neon Carnival",
     "code": "MP225",
-    "credit": null,
+    "credit": "@AlexCristache",
     "origin": "palette",
     "colors": [
       {
@@ -1664,6 +1664,26 @@
         "#EEEE77",
         "#F77FBE",
         "#6A31CA"
+      ],
+      [
+        "#EADFD0",
+        "#EEEE77"
+      ],
+      [
+        "#EEEE77",
+        "#6ADC99"
+      ],
+      [
+        "#EEEE77",
+        "#F77FBE"
+      ],
+      [
+        "#6ADC99",
+        "#6A31CA"
+      ],
+      [
+        "#6A31CA",
+        "#1C1B1A"
       ]
     ],
     "tags": [
@@ -13734,6 +13754,1234 @@
     "source": "x.com/aecyydesign/status/2127416232051613829"
   },
   {
+    "id": "kyoto-dusk",
+    "title": "Kyoto Dusk",
+    "code": null,
+    "credit": "@aftermagics",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#0A1633",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1E3D6E",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8294A8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#EBAE7E",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E66C27",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#0A1633",
+        "#1E3D6E",
+        "#8294A8",
+        "#EBAE7E",
+        "#E66C27"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "blue",
+      "orange",
+      "sunset"
+    ],
+    "confidence": "printed",
+    "source": "x.com/aftermagics/status/2128150140624269556"
+  },
+  {
+    "id": "sage-horizon",
+    "title": "Sage Horizon",
+    "code": null,
+    "credit": "@aftermagics",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#0E1A31",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2B4872",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7C9FC4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#9DBB87",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#6F9658",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#0E1A31",
+        "#2B4872",
+        "#7C9FC4",
+        "#9DBB87",
+        "#6F9658"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "blue",
+      "green"
+    ],
+    "confidence": "printed",
+    "source": "x.com/aftermagics/status/2128150140624269556"
+  },
+  {
+    "id": "moon-haze",
+    "title": "Moon Haze",
+    "code": null,
+    "credit": "@aftermagics",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#3A404E",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A19D98",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E2D8C7",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#747883",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#232836",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#3A404E",
+        "#A19D98",
+        "#E2D8C7",
+        "#747883",
+        "#232836"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "neutral",
+      "muted"
+    ],
+    "confidence": "printed",
+    "source": "x.com/aftermagics/status/2128150140624269556"
+  },
+  {
+    "id": "persimmon-haze",
+    "title": "Persimmon Haze",
+    "code": null,
+    "credit": "@aftermagics",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#C4CCD3",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D3BEB8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E0A68F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E28058",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D45530",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#C4CCD3",
+        "#D3BEB8",
+        "#E0A68F",
+        "#E28058",
+        "#D45530"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "orange",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/aftermagics/status/2128150140624269556"
+  },
+  {
+    "id": "autumn-ridge",
+    "title": "Autumn Ridge",
+    "code": null,
+    "credit": "@aftermagics",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#24160F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#5D2E1C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A45631",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D38D5C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#EAC08C",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#24160F",
+        "#5D2E1C",
+        "#A45631",
+        "#D38D5C",
+        "#EAC08C"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "brown",
+      "earthy",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/aftermagics/status/2128150140624269556"
+  },
+  {
+    "id": "aurora-field",
+    "title": "Aurora Field",
+    "code": null,
+    "credit": "@aftermagics",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#8AAEDB",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#9BC79F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#487F48",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0F271A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#050807",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#8AAEDB",
+        "#9BC79F",
+        "#487F48",
+        "#0F271A",
+        "#050807"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "green",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/aftermagics/status/2128150140624269556"
+  },
+  {
+    "id": "dusk-mesh",
+    "title": "Dusk Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFD79B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F2994A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D44F70",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7A2B8E",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#241047",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFD79B",
+        "#F2994A",
+        "#D44F70",
+        "#7A2B8E",
+        "#241047"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "orange",
+      "purple",
+      "sunset"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "sunset-mesh",
+    "title": "Sunset Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFE0A8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFB25C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF7B4F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E2526F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8A3FA8",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFE0A8",
+        "#FFB25C",
+        "#FF7B4F",
+        "#E2526F",
+        "#8A3FA8"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "orange",
+      "pink",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "citrus-mesh",
+    "title": "Citrus Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FDF6CD",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F6E14B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#B6E04A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFB02E",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7FD4A0",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FDF6CD",
+        "#F6E14B",
+        "#B6E04A",
+        "#FFB02E",
+        "#7FD4A0"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "yellow",
+      "green"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "matcha-mesh",
+    "title": "Matcha Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F3F0DC",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D4E0A8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C9D98F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A9C46C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7D9C47",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F3F0DC",
+        "#D4E0A8",
+        "#C9D98F",
+        "#A9C46C",
+        "#7D9C47"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "green",
+      "muted"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "lagoon-mesh",
+    "title": "Lagoon Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F4F1E8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#9BE7D8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#19A7A8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2A6DF4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0B3D4F",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F4F1E8",
+        "#9BE7D8",
+        "#19A7A8",
+        "#2A6DF4",
+        "#0B3D4F"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "teal",
+      "blue"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "neon-mesh",
+    "title": "Neon Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#39FF9E",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#25D5FF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF2E88",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1A1030",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0A0A12",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#39FF9E",
+        "#25D5FF",
+        "#FF2E88",
+        "#1A1030",
+        "#0A0A12"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "vibrant",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "indigo-mesh",
+    "title": "Indigo Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#A8AEF0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#6B6FD0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3B3F8C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1B1F4B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#151735",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#A8AEF0",
+        "#6B6FD0",
+        "#3B3F8C",
+        "#1B1F4B",
+        "#151735"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "blue",
+      "purple"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "digital-lavender",
+    "title": "Digital Lavender",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EFEAFC",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D9D2F5",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A3C4F0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#B9AEE8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8578C9",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#EFEAFC",
+        "#D9D2F5",
+        "#A3C4F0",
+        "#B9AEE8",
+        "#8578C9"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "purple",
+      "pastel"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "orchid-mesh",
+    "title": "Orchid Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFC2E2",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF5FA2",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8A2BE2",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2A0A3D",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#120624",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFC2E2",
+        "#FF5FA2",
+        "#8A2BE2",
+        "#2A0A3D",
+        "#120624"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "pink",
+      "purple"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "silk-mesh",
+    "title": "Silk Mesh",
+    "code": null,
+    "credit": "@amananimates",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFD9C2",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFB38A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF6B3D",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7A2CFF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1A1440",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFD9C2",
+        "#FFB38A",
+        "#FF6B3D",
+        "#7A2CFF",
+        "#1A1440"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "mesh",
+      "orange",
+      "purple"
+    ],
+    "confidence": "printed",
+    "source": "x.com/amananimates/status/2128148639621288031"
+  },
+  {
+    "id": "signal-combo",
+    "title": "Signal Combo",
+    "code": null,
+    "credit": "@creativemints",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#3065EF",
+        "name": "Electric Blue",
+        "role": null
+      },
+      {
+        "hex": "#378AF7",
+        "name": "Azure Blue",
+        "role": null
+      },
+      {
+        "hex": "#C8F22C",
+        "name": "Lime Green",
+        "role": null
+      },
+      {
+        "hex": "#FFFF21",
+        "name": "Signal Yellow",
+        "role": null
+      },
+      {
+        "hex": "#D3EAEF",
+        "name": "Botticelli",
+        "role": null
+      },
+      {
+        "hex": "#1F2C2E",
+        "name": "Seashell",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "vibrant",
+      "blue",
+      "yellow",
+      "brand"
+    ],
+    "confidence": "printed",
+    "source": "x.com/creativemints/status/2128171415627051493"
+  },
+  {
+    "id": "electric-blue-ramp",
+    "title": "Electric Blue Ramp",
+    "code": null,
+    "credit": "@creativemints",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EAF0FD",
+        "name": "Electric Blue 100",
+        "role": null
+      },
+      {
+        "hex": "#BFCFFA",
+        "name": "Electric Blue 200",
+        "role": null
+      },
+      {
+        "hex": "#A0B8F8",
+        "name": "Electric Blue 300",
+        "role": null
+      },
+      {
+        "hex": "#5984F2",
+        "name": "Electric Blue 400",
+        "role": null
+      },
+      {
+        "hex": "#3065EF",
+        "name": "Electric Blue 500",
+        "role": null
+      },
+      {
+        "hex": "#2C5CD9",
+        "name": "Electric Blue 600",
+        "role": null
+      },
+      {
+        "hex": "#2248AA",
+        "name": "Electric Blue 700",
+        "role": null
+      },
+      {
+        "hex": "#1A3883",
+        "name": "Electric Blue 800",
+        "role": null
+      },
+      {
+        "hex": "#142A64",
+        "name": "Electric Blue 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "blue"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/creativemints/status/2128171415627051493"
+  },
+  {
+    "id": "azure-blue-ramp",
+    "title": "Azure Blue Ramp",
+    "code": null,
+    "credit": "@creativemints",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EBF3FE",
+        "name": "Azure Blue 100",
+        "role": null
+      },
+      {
+        "hex": "#C1DBFD",
+        "name": "Azure Blue 200",
+        "role": null
+      },
+      {
+        "hex": "#79B1FA",
+        "name": "Azure Blue 300",
+        "role": null
+      },
+      {
+        "hex": "#5FA1F9",
+        "name": "Azure Blue 400",
+        "role": null
+      },
+      {
+        "hex": "#378AF7",
+        "name": "Azure Blue 500",
+        "role": null
+      },
+      {
+        "hex": "#327EE1",
+        "name": "Azure Blue 600",
+        "role": null
+      },
+      {
+        "hex": "#2762AF",
+        "name": "Azure Blue 700",
+        "role": null
+      },
+      {
+        "hex": "#1E4C88",
+        "name": "Azure Blue 800",
+        "role": null
+      },
+      {
+        "hex": "#173A68",
+        "name": "Azure Blue 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "blue"
+    ],
+    "confidence": "printed",
+    "source": "x.com/creativemints/status/2128171415627051493"
+  },
+  {
+    "id": "lime-green-ramp",
+    "title": "Lime Green Ramp",
+    "code": null,
+    "credit": "@creativemints",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FAFEEA",
+        "name": "Lime Green 100",
+        "role": null
+      },
+      {
+        "hex": "#EEFBBE",
+        "name": "Lime Green 200",
+        "role": null
+      },
+      {
+        "hex": "#E6F99E",
+        "name": "Lime Green 300",
+        "role": null
+      },
+      {
+        "hex": "#DAF672",
+        "name": "Lime Green 400",
+        "role": null
+      },
+      {
+        "hex": "#C8F22C",
+        "name": "Lime Green 500",
+        "role": null
+      },
+      {
+        "hex": "#B6DC28",
+        "name": "Lime Green 600",
+        "role": null
+      },
+      {
+        "hex": "#8EAC1F",
+        "name": "Lime Green 700",
+        "role": null
+      },
+      {
+        "hex": "#6E8518",
+        "name": "Lime Green 800",
+        "role": null
+      },
+      {
+        "hex": "#546612",
+        "name": "Lime Green 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "green"
+    ],
+    "confidence": "printed",
+    "source": "x.com/creativemints/status/2128171415627051493"
+  },
+  {
+    "id": "signal-yellow-ramp",
+    "title": "Signal Yellow Ramp",
+    "code": null,
+    "credit": "@creativemints",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFFFE9",
+        "name": "Signal Yellow 100",
+        "role": null
+      },
+      {
+        "hex": "#FFFFBA",
+        "name": "Signal Yellow 200",
+        "role": null
+      },
+      {
+        "hex": "#FFFF99",
+        "name": "Signal Yellow 300",
+        "role": null
+      },
+      {
+        "hex": "#FFFF6A",
+        "name": "Signal Yellow 400",
+        "role": null
+      },
+      {
+        "hex": "#FFFF21",
+        "name": "Signal Yellow 500",
+        "role": null
+      },
+      {
+        "hex": "#E8E81E",
+        "name": "Signal Yellow 600",
+        "role": null
+      },
+      {
+        "hex": "#B5B517",
+        "name": "Signal Yellow 700",
+        "role": null
+      },
+      {
+        "hex": "#8C8C12",
+        "name": "Signal Yellow 800",
+        "role": null
+      },
+      {
+        "hex": "#6B6B0E",
+        "name": "Signal Yellow 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "yellow"
+    ],
+    "confidence": "printed",
+    "source": "x.com/creativemints/status/2128171415627051493"
+  },
+  {
+    "id": "botticelli-ramp",
+    "title": "Botticelli Ramp",
+    "code": null,
+    "credit": "@creativemints",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FBFDFD",
+        "name": "Botticelli 100",
+        "role": null
+      },
+      {
+        "hex": "#F1F8FA",
+        "name": "Botticelli 200",
+        "role": null
+      },
+      {
+        "hex": "#EBF5F8",
+        "name": "Botticelli 300",
+        "role": null
+      },
+      {
+        "hex": "#E2F1F4",
+        "name": "Botticelli 400",
+        "role": null
+      },
+      {
+        "hex": "#D3EAEF",
+        "name": "Botticelli 500",
+        "role": null
+      },
+      {
+        "hex": "#C0D5D9",
+        "name": "Botticelli 600",
+        "role": null
+      },
+      {
+        "hex": "#96A6AA",
+        "name": "Botticelli 700",
+        "role": null
+      },
+      {
+        "hex": "#748183",
+        "name": "Botticelli 800",
+        "role": null
+      },
+      {
+        "hex": "#596264",
+        "name": "Botticelli 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/creativemints/status/2128171415627051493"
+  },
+  {
+    "id": "seashell-ramp",
+    "title": "Seashell Ramp",
+    "code": null,
+    "credit": "@creativemints",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#D4D7D7",
+        "name": "Seashell 100",
+        "role": null
+      },
+      {
+        "hex": "#939B9C",
+        "name": "Seashell 200",
+        "role": null
+      },
+      {
+        "hex": "#687374",
+        "name": "Seashell 300",
+        "role": null
+      },
+      {
+        "hex": "#273739",
+        "name": "Seashell 400",
+        "role": null
+      },
+      {
+        "hex": "#1F2C2E",
+        "name": "Seashell 500",
+        "role": null
+      },
+      {
+        "hex": "#1D292B",
+        "name": "Seashell 600",
+        "role": null
+      },
+      {
+        "hex": "#172122",
+        "name": "Seashell 700",
+        "role": null
+      },
+      {
+        "hex": "#12191A",
+        "name": "Seashell 800",
+        "role": null
+      },
+      {
+        "hex": "#0E1314",
+        "name": "Seashell 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "dark"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/creativemints/status/2128171415627051493"
+  },
+  {
     "id": "magma",
     "title": "Magma",
     "code": null,
@@ -18380,6 +19628,521 @@
     "source": "x.com/jawadjalal/status/2127531239615971571"
   },
   {
+    "id": "vatnajokull-ice",
+    "title": "Vatnajökull Ice",
+    "code": null,
+    "credit": "@jawadjalal",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#DCEEF2",
+        "name": "Glacier",
+        "role": null
+      },
+      {
+        "hex": "#C9D96B",
+        "name": "Sulphur",
+        "role": null
+      },
+      {
+        "hex": "#A9CDD6",
+        "name": "Rime",
+        "role": null
+      },
+      {
+        "hex": "#6BA3B4",
+        "name": "Meltwater",
+        "role": null
+      },
+      {
+        "hex": "#3E7A8C",
+        "name": "Crevasse",
+        "role": null
+      },
+      {
+        "hex": "#2E4650",
+        "name": "Basalt",
+        "role": null
+      },
+      {
+        "hex": "#1B3340",
+        "name": "Vatnajökull",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "cool",
+      "blue",
+      "muted",
+      "brand"
+    ],
+    "confidence": "printed",
+    "source": "x.com/jawadjalal/status/2127843356457807949"
+  },
+  {
+    "id": "glacier-ramp",
+    "title": "Glacier Ramp",
+    "code": null,
+    "credit": "@jawadjalal",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F0F9FB",
+        "name": "Glacier 50",
+        "role": null
+      },
+      {
+        "hex": "#DCEEF2",
+        "name": "Glacier 100",
+        "role": null
+      },
+      {
+        "hex": "#C7D8DC",
+        "name": "Glacier 200",
+        "role": null
+      },
+      {
+        "hex": "#AEBEC2",
+        "name": "Glacier 300",
+        "role": null
+      },
+      {
+        "hex": "#94A4A7",
+        "name": "Glacier 400",
+        "role": null
+      },
+      {
+        "hex": "#7A888B",
+        "name": "Glacier 500",
+        "role": null
+      },
+      {
+        "hex": "#616D70",
+        "name": "Glacier 600",
+        "role": null
+      },
+      {
+        "hex": "#495456",
+        "name": "Glacier 700",
+        "role": null
+      },
+      {
+        "hex": "#323B3D",
+        "name": "Glacier 800",
+        "role": null
+      },
+      {
+        "hex": "#1D2426",
+        "name": "Glacier 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/jawadjalal/status/2127843356457807949"
+  },
+  {
+    "id": "sulphur-ramp",
+    "title": "Sulphur Ramp",
+    "code": null,
+    "credit": "@jawadjalal",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F1FAD4",
+        "name": "Sulphur 50",
+        "role": null
+      },
+      {
+        "hex": "#E0EFA3",
+        "name": "Sulphur 100",
+        "role": null
+      },
+      {
+        "hex": "#C9D96B",
+        "name": "Sulphur 200",
+        "role": null
+      },
+      {
+        "hex": "#B3BF53",
+        "name": "Sulphur 300",
+        "role": null
+      },
+      {
+        "hex": "#9CA33C",
+        "name": "Sulphur 400",
+        "role": null
+      },
+      {
+        "hex": "#838724",
+        "name": "Sulphur 500",
+        "role": null
+      },
+      {
+        "hex": "#6C6C06",
+        "name": "Sulphur 600",
+        "role": null
+      },
+      {
+        "hex": "#545200",
+        "name": "Sulphur 700",
+        "role": null
+      },
+      {
+        "hex": "#3D3A00",
+        "name": "Sulphur 800",
+        "role": null
+      },
+      {
+        "hex": "#262300",
+        "name": "Sulphur 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "green"
+    ],
+    "confidence": "printed",
+    "source": "x.com/jawadjalal/status/2127843356457807949"
+  },
+  {
+    "id": "rime-ramp",
+    "title": "Rime Ramp",
+    "code": null,
+    "credit": "@jawadjalal",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F3FCFD",
+        "name": "Rime 50",
+        "role": null
+      },
+      {
+        "hex": "#E2F3F7",
+        "name": "Rime 100",
+        "role": null
+      },
+      {
+        "hex": "#C6E3E9",
+        "name": "Rime 200",
+        "role": null
+      },
+      {
+        "hex": "#A9CDD6",
+        "name": "Rime 300",
+        "role": null
+      },
+      {
+        "hex": "#8EB0B9",
+        "name": "Rime 400",
+        "role": null
+      },
+      {
+        "hex": "#74929B",
+        "name": "Rime 500",
+        "role": null
+      },
+      {
+        "hex": "#5A757E",
+        "name": "Rime 600",
+        "role": null
+      },
+      {
+        "hex": "#425962",
+        "name": "Rime 700",
+        "role": null
+      },
+      {
+        "hex": "#2C3F47",
+        "name": "Rime 800",
+        "role": null
+      },
+      {
+        "hex": "#17272D",
+        "name": "Rime 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/jawadjalal/status/2127843356457807949"
+  },
+  {
+    "id": "meltwater-ramp",
+    "title": "Meltwater Ramp",
+    "code": null,
+    "credit": "@jawadjalal",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#E9F9FC",
+        "name": "Meltwater 50",
+        "role": null
+      },
+      {
+        "hex": "#D3ECF2",
+        "name": "Meltwater 100",
+        "role": null
+      },
+      {
+        "hex": "#B1D8E2",
+        "name": "Meltwater 200",
+        "role": null
+      },
+      {
+        "hex": "#8CBECD",
+        "name": "Meltwater 300",
+        "role": null
+      },
+      {
+        "hex": "#6BA3B4",
+        "name": "Meltwater 400",
+        "role": null
+      },
+      {
+        "hex": "#548899",
+        "name": "Meltwater 500",
+        "role": null
+      },
+      {
+        "hex": "#406E7E",
+        "name": "Meltwater 600",
+        "role": null
+      },
+      {
+        "hex": "#2D5463",
+        "name": "Meltwater 700",
+        "role": null
+      },
+      {
+        "hex": "#1B3C49",
+        "name": "Meltwater 800",
+        "role": null
+      },
+      {
+        "hex": "#0A2631",
+        "name": "Meltwater 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/jawadjalal/status/2127843356457807949"
+  },
+  {
+    "id": "crevasse-ramp",
+    "title": "Crevasse Ramp",
+    "code": null,
+    "credit": "@jawadjalal",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EDFBFD",
+        "name": "Crevasse 50",
+        "role": null
+      },
+      {
+        "hex": "#DCF0F4",
+        "name": "Crevasse 100",
+        "role": null
+      },
+      {
+        "hex": "#C0DDE4",
+        "name": "Crevasse 200",
+        "role": null
+      },
+      {
+        "hex": "#9EC6D1",
+        "name": "Crevasse 300",
+        "role": null
+      },
+      {
+        "hex": "#7DAEBB",
+        "name": "Crevasse 400",
+        "role": null
+      },
+      {
+        "hex": "#5C94A4",
+        "name": "Crevasse 500",
+        "role": null
+      },
+      {
+        "hex": "#3E7A8C",
+        "name": "Crevasse 600",
+        "role": null
+      },
+      {
+        "hex": "#285D6E",
+        "name": "Crevasse 700",
+        "role": null
+      },
+      {
+        "hex": "#164251",
+        "name": "Crevasse 800",
+        "role": null
+      },
+      {
+        "hex": "#062834",
+        "name": "Crevasse 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/jawadjalal/status/2127843356457807949"
+  },
+  {
+    "id": "basalt-ramp",
+    "title": "Basalt Ramp",
+    "code": null,
+    "credit": "@jawadjalal",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F3F9FB",
+        "name": "Basalt 50",
+        "role": null
+      },
+      {
+        "hex": "#E5EEF0",
+        "name": "Basalt 100",
+        "role": null
+      },
+      {
+        "hex": "#CEDADE",
+        "name": "Basalt 200",
+        "role": null
+      },
+      {
+        "hex": "#B3C2C7",
+        "name": "Basalt 300",
+        "role": null
+      },
+      {
+        "hex": "#97AAB0",
+        "name": "Basalt 400",
+        "role": null
+      },
+      {
+        "hex": "#7A9097",
+        "name": "Basalt 500",
+        "role": null
+      },
+      {
+        "hex": "#5F767F",
+        "name": "Basalt 600",
+        "role": null
+      },
+      {
+        "hex": "#465E67",
+        "name": "Basalt 700",
+        "role": null
+      },
+      {
+        "hex": "#2E4650",
+        "name": "Basalt 800",
+        "role": null
+      },
+      {
+        "hex": "#192A31",
+        "name": "Basalt 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/jawadjalal/status/2127843356457807949"
+  },
+  {
+    "id": "vatnajokull-ramp",
+    "title": "Vatnajökull Ramp",
+    "code": null,
+    "credit": "@jawadjalal",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F0F7F9",
+        "name": "Vatnajökull 50",
+        "role": null
+      },
+      {
+        "hex": "#DFE9EC",
+        "name": "Vatnajökull 100",
+        "role": null
+      },
+      {
+        "hex": "#C6D3D8",
+        "name": "Vatnajökull 200",
+        "role": null
+      },
+      {
+        "hex": "#A8B9BF",
+        "name": "Vatnajökull 300",
+        "role": null
+      },
+      {
+        "hex": "#899DA6",
+        "name": "Vatnajökull 400",
+        "role": null
+      },
+      {
+        "hex": "#6B818C",
+        "name": "Vatnajökull 500",
+        "role": null
+      },
+      {
+        "hex": "#4E6672",
+        "name": "Vatnajökull 600",
+        "role": null
+      },
+      {
+        "hex": "#344C59",
+        "name": "Vatnajökull 700",
+        "role": null
+      },
+      {
+        "hex": "#1B3340",
+        "name": "Vatnajökull 800",
+        "role": null
+      },
+      {
+        "hex": "#11212A",
+        "name": "Vatnajökull 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/jawadjalal/status/2127843356457807949"
+  },
+  {
     "id": "origin-to-void",
     "title": "Origin to Void",
     "code": null,
@@ -19466,6 +21229,576 @@
     ],
     "confidence": "printed",
     "source": "x.com/Osmbproduction/status/2127558769651663272"
+  },
+  {
+    "id": "inter-periwinkle",
+    "title": "Inter Periwinkle",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#DAE5FD",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#CADAFC",
+        "name": "Weight 100",
+        "role": null
+      },
+      {
+        "hex": "#AFC6FA",
+        "name": "Weight 200",
+        "role": null
+      },
+      {
+        "hex": "#94B1F5",
+        "name": "Weight 300",
+        "role": null
+      },
+      {
+        "hex": "#7B9EF2",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#6385DC",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#4D69B3",
+        "name": "Weight 600",
+        "role": null
+      },
+      {
+        "hex": "#364E8C",
+        "name": "Weight 700",
+        "role": null
+      },
+      {
+        "hex": "#223367",
+        "name": "Weight 800",
+        "role": null
+      },
+      {
+        "hex": "#0F1D44",
+        "name": "Weight 900",
+        "role": "text"
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "blue"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "geist-lavender",
+    "title": "Geist Lavender",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FAEBEC",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#E1D9FF",
+        "name": "Weight 100",
+        "role": null
+      },
+      {
+        "hex": "#CFC4FF",
+        "name": "Weight 200",
+        "role": null
+      },
+      {
+        "hex": "#BCADFE",
+        "name": "Weight 300",
+        "role": null
+      },
+      {
+        "hex": "#AD96FE",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#957EE8",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#7662BB",
+        "name": "Weight 600",
+        "role": null
+      },
+      {
+        "hex": "#58478E",
+        "name": "Weight 700",
+        "role": null
+      },
+      {
+        "hex": "#3C2D64",
+        "name": "Weight 800",
+        "role": null
+      },
+      {
+        "hex": "#22163E",
+        "name": "Weight 900",
+        "role": "text"
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "purple"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "satoshi-coral",
+    "title": "Satoshi Coral",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FEEBE3",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#FFA492",
+        "name": "Weight 300",
+        "role": null
+      },
+      {
+        "hex": "#FF8874",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#E86D5E",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#8C3C3F",
+        "name": "Weight 700",
+        "role": null
+      },
+      {
+        "hex": "#3E0F1F",
+        "name": "Weight 900",
+        "role": "text"
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "red",
+      "warm"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "clash-display-tangerine",
+    "title": "Clash Display Tangerine",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FEEADC",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#2A0E00",
+        "name": "Ink",
+        "role": "text"
+      },
+      {
+        "hex": "#FEB896",
+        "name": "Weight 200",
+        "role": null
+      },
+      {
+        "hex": "#FF9969",
+        "name": "Weight 300",
+        "role": null
+      },
+      {
+        "hex": "#FF7836",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#E55B00",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#B24700",
+        "name": "Weight 600",
+        "role": null
+      },
+      {
+        "hex": "#803201",
+        "name": "Weight 700",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "orange",
+      "warm"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "instrument-serif-lilac",
+    "title": "Instrument Serif Lilac",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F1EDF6",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#2B2740",
+        "name": "Ink",
+        "role": "text"
+      },
+      {
+        "hex": "#B1A9DC",
+        "name": "Weight 400",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "purple",
+      "muted"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "jetbrains-mono-mint",
+    "title": "JetBrains Mono Mint",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#DCF3EB",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#0B3029",
+        "name": "Ink",
+        "role": "text"
+      },
+      {
+        "hex": "#CCECE1",
+        "name": "Weight 100",
+        "role": null
+      },
+      {
+        "hex": "#B0E0D2",
+        "name": "Weight 200",
+        "role": null
+      },
+      {
+        "hex": "#91D4C2",
+        "name": "Weight 300",
+        "role": null
+      },
+      {
+        "hex": "#71C9B3",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#54B09B",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#418E7C",
+        "name": "Weight 600",
+        "role": null
+      },
+      {
+        "hex": "#2E6C5F",
+        "name": "Weight 700",
+        "role": null
+      },
+      {
+        "hex": "#1B4D42",
+        "name": "Weight 800",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "green",
+      "cool"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "fraunces-lime",
+    "title": "Fraunces Lime",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#ECF9CC",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#DEF2BF",
+        "name": "Weight 100",
+        "role": null
+      },
+      {
+        "hex": "#C7E99D",
+        "name": "Weight 200",
+        "role": null
+      },
+      {
+        "hex": "#B0DF79",
+        "name": "Weight 300",
+        "role": null
+      },
+      {
+        "hex": "#9AD350",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#81BC30",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#669523",
+        "name": "Weight 600",
+        "role": null
+      },
+      {
+        "hex": "#496F18",
+        "name": "Weight 700",
+        "role": null
+      },
+      {
+        "hex": "#314E0E",
+        "name": "Weight 800",
+        "role": null
+      },
+      {
+        "hex": "#1C2E06",
+        "name": "Weight 900",
+        "role": "text"
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "green"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "bricolage-grotesque-rose",
+    "title": "Bricolage Grotesque Rose",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F5E5EA",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#2B0F26",
+        "name": "Ink",
+        "role": "text"
+      },
+      {
+        "hex": "#EBB0C2",
+        "name": "Weight 200",
+        "role": null
+      },
+      {
+        "hex": "#DF91AB",
+        "name": "Weight 300",
+        "role": null
+      },
+      {
+        "hex": "#D47094",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#B7557C",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#934366",
+        "name": "Weight 600",
+        "role": null
+      },
+      {
+        "hex": "#6D3051",
+        "name": "Weight 700",
+        "role": null
+      },
+      {
+        "hex": "#4B1E3B",
+        "name": "Weight 800",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "pink"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "lora-caramel",
+    "title": "Lora Caramel",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F4ECDB",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#2D1D0E",
+        "name": "Ink",
+        "role": "text"
+      },
+      {
+        "hex": "#D4956A",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#BB7E52",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#956340",
+        "name": "Weight 600",
+        "role": null
+      },
+      {
+        "hex": "#6F4A2F",
+        "name": "Weight 700",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "brown",
+      "warm"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
+  },
+  {
+    "id": "space-grotesk-violet",
+    "title": "Space Grotesk Violet",
+    "code": null,
+    "credit": "@polymetai",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#ECEBFE",
+        "name": "Paper",
+        "role": "background"
+      },
+      {
+        "hex": "#1A1241",
+        "name": "Ink",
+        "role": "text"
+      },
+      {
+        "hex": "#9F9AFF",
+        "name": "Weight 300",
+        "role": null
+      },
+      {
+        "hex": "#887BFF",
+        "name": "Weight 400",
+        "role": null
+      },
+      {
+        "hex": "#7161E8",
+        "name": "Weight 500",
+        "role": null
+      },
+      {
+        "hex": "#594BBA",
+        "name": "Weight 600",
+        "role": null
+      },
+      {
+        "hex": "#43368E",
+        "name": "Weight 700",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "typography",
+      "scale",
+      "purple"
+    ],
+    "confidence": "sampled",
+    "source": "x.com/polymetai/status/2127865455050166503"
   },
   {
     "id": "garnet-ramp",
@@ -20707,6 +23040,1467 @@
     ],
     "confidence": "printed",
     "source": "x.com/prem_uiux/status/2127751261823131767"
+  },
+  {
+    "id": "glacier-mint",
+    "title": "Glacier Mint",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F2FFFB",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#BFF5E6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#6FD8D0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2E8FB0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#173E6B",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F2FFFB",
+        "#BFF5E6",
+        "#6FD8D0",
+        "#2E8FB0",
+        "#173E6B"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "cool",
+      "teal",
+      "blue"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "persimmon",
+    "title": "Persimmon",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFE9D6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFB27A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF6F3C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C9372C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#6B1D2A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFE9D6",
+        "#FFB27A",
+        "#FF6F3C",
+        "#C9372C",
+        "#6B1D2A"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "warm",
+      "orange",
+      "red"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "ultraviolet",
+    "title": "Ultraviolet",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#05040F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1C1350",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#4B2BD1",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8F6BFF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D9CCFF",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#05040F",
+        "#1C1350",
+        "#4B2BD1",
+        "#8F6BFF",
+        "#D9CCFF"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "night",
+      "purple",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "pistachio",
+    "title": "Pistachio",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F7FBE8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#DDEFB1",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A9D46F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#5FA052",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2C5A3A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F7FBE8",
+        "#DDEFB1",
+        "#A9D46F",
+        "#5FA052",
+        "#2C5A3A"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "fresh",
+      "green"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "blush-clay",
+    "title": "Blush Clay",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFF4EF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F8D3C5",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E4A391",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#B86F63",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#6E3B3B",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFF4EF",
+        "#F8D3C5",
+        "#E4A391",
+        "#B86F63",
+        "#6E3B3B"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "soft",
+      "pink",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "abyss-teal",
+    "title": "Abyss Teal",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#010B0E",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#05303A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0A5C68",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#14979A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7FE0D4",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#010B0E",
+        "#05303A",
+        "#0A5C68",
+        "#14979A",
+        "#7FE0D4"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "dark",
+      "teal"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "lemon-sorbet",
+    "title": "Lemon Sorbet",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFFDE6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFF3A8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFE073",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFC6A0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F6A5C0",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFFDE6",
+        "#FFF3A8",
+        "#FFE073",
+        "#FFC6A0",
+        "#F6A5C0"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "pastel",
+      "yellow",
+      "pink"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "indigo-ink",
+    "title": "Indigo Ink",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#E3E8FF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#9AA8F5",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#4D5BD6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#25288F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0D0B3D",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#E3E8FF",
+        "#9AA8F5",
+        "#4D5BD6",
+        "#25288F",
+        "#0D0B3D"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "deep",
+      "blue"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "moss-gold",
+    "title": "Moss Gold",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#1F2614",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#46522A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8A8A3A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C9A84C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F1DDA0",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#1F2614",
+        "#46522A",
+        "#8A8A3A",
+        "#C9A84C",
+        "#F1DDA0"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "earthy",
+      "green",
+      "yellow"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "flamingo",
+    "title": "Flamingo",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFE0EC",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF8FB8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF3D7F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D1135A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7A0A3C",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFE0EC",
+        "#FF8FB8",
+        "#FF3D7F",
+        "#D1135A",
+        "#7A0A3C"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "bold",
+      "pink",
+      "vibrant"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "twilight-haze",
+    "title": "Twilight Haze",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F6EEF8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D9C6EA",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A99AD6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#6E7BB8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3B4A7A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F6EEF8",
+        "#D9C6EA",
+        "#A99AD6",
+        "#6E7BB8",
+        "#3B4A7A"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "calm",
+      "purple",
+      "blue"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "copper-rust",
+    "title": "Copper Rust",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FBE3CF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E7A574",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C26B3A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8A3E1F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3E1C12",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FBE3CF",
+        "#E7A574",
+        "#C26B3A",
+        "#8A3E1F",
+        "#3E1C12"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "rustic",
+      "brown",
+      "orange"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "radioactive",
+    "title": "Radioactive",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#030A05",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0A3B14",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#15A33A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#5BFF6B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E3FFB0",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#030A05",
+        "#0A3B14",
+        "#15A33A",
+        "#5BFF6B",
+        "#E3FFB0"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "neon",
+      "green",
+      "vibrant"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "mauve-silk",
+    "title": "Mauve Silk",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F9F6F4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#EADDE3",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#CDB4C6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#9C8099",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#5B4660",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F9F6F4",
+        "#EADDE3",
+        "#CDB4C6",
+        "#9C8099",
+        "#5B4660"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "elegant",
+      "purple",
+      "muted"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "cobalt-sun",
+    "title": "Cobalt Sun",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#0B2A8F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1F55E0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7FA0F0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F2C46D",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF8A1F",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#0B2A8F",
+        "#1F55E0",
+        "#7FA0F0",
+        "#F2C46D",
+        "#FF8A1F"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "vivid",
+      "blue",
+      "orange"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "olive-smoke",
+    "title": "Olive Smoke",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F2F1EA",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D5D3C4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A7A48F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#6D6B5C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#302F29",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F2F1EA",
+        "#D5D3C4",
+        "#A7A48F",
+        "#6D6B5C",
+        "#302F29"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "neutral",
+      "muted"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "jewel-box",
+    "title": "Jewel Box",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#0D3B3A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0F6E6A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3B4F8F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#6B2A75",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2C0E33",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#0D3B3A",
+        "#0F6E6A",
+        "#3B4F8F",
+        "#6B2A75",
+        "#2C0E33"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "jewel",
+      "teal",
+      "purple"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "peach-fizz",
+    "title": "Peach Fizz",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFF6EC",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFD9B8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFB199",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F4877F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D9607A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFF6EC",
+        "#FFD9B8",
+        "#FFB199",
+        "#F4877F",
+        "#D9607A"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "sweet",
+      "pink",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "sorrento",
+    "title": "Sorrento",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFF8D6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FFE15C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#9ED9F5",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3A9BDC",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0D4C92",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFF8D6",
+        "#FFE15C",
+        "#9ED9F5",
+        "#3A9BDC",
+        "#0D4C92"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "bright",
+      "yellow",
+      "blue"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "rainforest",
+    "title": "Rainforest",
+    "code": null,
+    "credit": "@reelfolio",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#E6F7D9",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#9FD88B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3FA36B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#117A6E",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#06363A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#E6F7D9",
+        "#9FD88B",
+        "#3FA36B",
+        "#117A6E",
+        "#06363A"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "lush",
+      "green"
+    ],
+    "confidence": "printed",
+    "source": "x.com/reelfolio/status/2127931774101581908"
+  },
+  {
+    "id": "akane",
+    "title": "Akane",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#DCD7D8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F44F62",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#382442",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#111327",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#DCD7D8",
+        "#F44F62",
+        "#382442",
+        "#111327"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "red",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "seiji",
+    "title": "Seiji",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#153E3B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#4F897A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A4C9B0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E7E9CF",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#153E3B",
+        "#4F897A",
+        "#A4C9B0",
+        "#E7E9CF"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "green"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "kohaku",
+    "title": "Kohaku",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#C9A080",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F4C779",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C47B36",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#57342C",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#C9A080",
+        "#F4C779",
+        "#C47B36",
+        "#57342C"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "orange",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "fuji",
+    "title": "Fuji",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#463D62",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8A7FA9",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C5BBD4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#EEDCDE",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#463D62",
+        "#8A7FA9",
+        "#C5BBD4",
+        "#EEDCDE"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "purple"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "koke",
+    "title": "Koke",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#DDE2B7",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#AAB771",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#637549",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#283C32",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#DDE2B7",
+        "#AAB771",
+        "#637549",
+        "#283C32"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "green",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "benibana",
+    "title": "Benibana",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#552438",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#BE4155",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#EE8577",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F3CFAC",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#552438",
+        "#BE4155",
+        "#EE8577",
+        "#F3CFAC"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "red",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "ruri",
+    "title": "Ruri",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#19213D",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3E60BC",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#87AEDE",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E4E8E4",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#19213D",
+        "#3E60BC",
+        "#87AEDE",
+        "#E4E8E4"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "blue"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "hinoki",
+    "title": "Hinoki",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F1E9CE",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D7BE94",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#AB8665",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#654E40",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F1E9CE",
+        "#D7BE94",
+        "#AB8665",
+        "#654E40"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "brown",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "shiso",
+    "title": "Shiso",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#E5DADF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C493AB",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8B4F72",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3F2847",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#E5DADF",
+        "#C493AB",
+        "#8B4F72",
+        "#3F2847"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "purple",
+      "pink"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
+  },
+  {
+    "id": "sumi",
+    "title": "Sumi",
+    "code": null,
+    "credit": "@rubenhume",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#222525",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#51595B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#A2A8A4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E5E3D9",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#222525",
+        "#51595B",
+        "#A2A8A4",
+        "#E5E3D9"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "japanese",
+      "neutral"
+    ],
+    "confidence": "printed",
+    "source": "x.com/rubenhume/status/2127897375889076346"
   },
   {
     "id": "blockbase",

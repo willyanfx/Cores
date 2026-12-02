@@ -1,0 +1,448 @@
+[
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 0,
+  "title": "Akane",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#DCD7D8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F44F62",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#382442",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#111327",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#DCD7D8",
+    "#F44F62",
+    "#382442",
+    "#111327"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "red",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 1,
+  "title": "Seiji",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#153E3B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4F897A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A4C9B0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E7E9CF",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#153E3B",
+    "#4F897A",
+    "#A4C9B0",
+    "#E7E9CF"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 2,
+  "title": "Kohaku",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#C9A080",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F4C779",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C47B36",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#57342C",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#C9A080",
+    "#F4C779",
+    "#C47B36",
+    "#57342C"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "orange",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 3,
+  "title": "Fuji",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#463D62",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8A7FA9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C5BBD4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#EEDCDE",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#463D62",
+    "#8A7FA9",
+    "#C5BBD4",
+    "#EEDCDE"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "purple"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 4,
+  "title": "Koke",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#DDE2B7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#AAB771",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#637549",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#283C32",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#DDE2B7",
+    "#AAB771",
+    "#637549",
+    "#283C32"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "green",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 5,
+  "title": "Benibana",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#552438",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#BE4155",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#EE8577",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F3CFAC",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#552438",
+    "#BE4155",
+    "#EE8577",
+    "#F3CFAC"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "red",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 6,
+  "title": "Ruri",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#19213D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3E60BC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#87AEDE",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E4E8E4",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#19213D",
+    "#3E60BC",
+    "#87AEDE",
+    "#E4E8E4"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 7,
+  "title": "Hinoki",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#F1E9CE",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D7BE94",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#AB8665",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#654E40",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F1E9CE",
+    "#D7BE94",
+    "#AB8665",
+    "#654E40"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "brown",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 8,
+  "title": "Shiso",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#E5DADF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C493AB",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8B4F72",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3F2847",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#E5DADF",
+    "#C493AB",
+    "#8B4F72",
+    "#3F2847"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "purple",
+   "pink"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/rubenhume/status/2127897375889076346",
+  "index": 9,
+  "title": "Sumi",
+  "code": null,
+  "credit": "@rubenhume",
+  "colors": [
+   {
+    "hex": "#222525",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#51595B",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A2A8A4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E5E3D9",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#222525",
+    "#51595B",
+    "#A2A8A4",
+    "#E5E3D9"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "japanese",
+   "neutral"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]
