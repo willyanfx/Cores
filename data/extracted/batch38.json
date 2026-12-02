@@ -1,0 +1,76 @@
+[
+ {
+  "source": "x.com/AlexCristache/status/2128187378808283376",
+  "index": 0,
+  "title": "Tomorrow We Party",
+  "code": "MP225",
+  "credit": "@AlexCristache",
+  "colors": [
+   {
+    "hex": "#EADFD0",
+    "name": "Bobcat Whiskers",
+    "role": "background"
+   },
+   {
+    "hex": "#6ADC99",
+    "name": "Aurora Green",
+    "role": null
+   },
+   {
+    "hex": "#EEEE77",
+    "name": "Illuminating",
+    "role": null
+   },
+   {
+    "hex": "#F77FBE",
+    "name": "Persian Pink",
+    "role": "accent"
+   },
+   {
+    "hex": "#6A31CA",
+    "name": "Sagat Purple",
+    "role": "primary"
+   },
+   {
+    "hex": "#1C1B1A",
+    "name": "Siyâh Black",
+    "role": "text"
+   }
+  ],
+  "gradients": [
+   [
+    "#EADFD0",
+    "#EEEE77"
+   ],
+   [
+    "#EEEE77",
+    "#6ADC99"
+   ],
+   [
+    "#EEEE77",
+    "#F77FBE"
+   ],
+   [
+    "#EEEE77",
+    "#F77FBE",
+    "#6A31CA"
+   ],
+   [
+    "#6ADC99",
+    "#6A31CA"
+   ],
+   [
+    "#6A31CA",
+    "#1C1B1A"
+   ]
+  ],
+  "tags": [
+   "risograph",
+   "vibrant",
+   "gradient",
+   "brand"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

@@ -1,0 +1,416 @@
+[
+ {
+  "source": "x.com/creativemints/status/2128171415627051493",
+  "index": 0,
+  "title": "Signal Combo",
+  "code": null,
+  "credit": "@creativemints",
+  "colors": [
+   {
+    "hex": "#3065EF",
+    "name": "Electric Blue",
+    "role": null
+   },
+   {
+    "hex": "#378AF7",
+    "name": "Azure Blue",
+    "role": null
+   },
+   {
+    "hex": "#C8F22C",
+    "name": "Lime Green",
+    "role": null
+   },
+   {
+    "hex": "#FFFF21",
+    "name": "Signal Yellow",
+    "role": null
+   },
+   {
+    "hex": "#D3EAEF",
+    "name": "Botticelli",
+    "role": null
+   },
+   {
+    "hex": "#1F2C2E",
+    "name": "Seashell",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "vibrant",
+   "blue",
+   "yellow",
+   "brand"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/creativemints/status/2128171415627051493",
+  "index": 1,
+  "title": "Electric Blue Ramp",
+  "code": null,
+  "credit": "@creativemints",
+  "colors": [
+   {
+    "hex": "#EAF0FD",
+    "name": "Electric Blue 100",
+    "role": null
+   },
+   {
+    "hex": "#BFCFFA",
+    "name": "Electric Blue 200",
+    "role": null
+   },
+   {
+    "hex": "#A0B8F8",
+    "name": "Electric Blue 300",
+    "role": null
+   },
+   {
+    "hex": "#5984F2",
+    "name": "Electric Blue 400",
+    "role": null
+   },
+   {
+    "hex": "#3065EF",
+    "name": "Electric Blue 500",
+    "role": null
+   },
+   {
+    "hex": "#2C5CD9",
+    "name": "Electric Blue 600",
+    "role": null
+   },
+   {
+    "hex": "#2248AA",
+    "name": "Electric Blue 700",
+    "role": null
+   },
+   {
+    "hex": "#1A3883",
+    "name": "Electric Blue 800",
+    "role": null
+   },
+   {
+    "hex": "#142A64",
+    "name": "Electric Blue 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/creativemints/status/2128171415627051493",
+  "index": 2,
+  "title": "Azure Blue Ramp",
+  "code": null,
+  "credit": "@creativemints",
+  "colors": [
+   {
+    "hex": "#EBF3FE",
+    "name": "Azure Blue 100",
+    "role": null
+   },
+   {
+    "hex": "#C1DBFD",
+    "name": "Azure Blue 200",
+    "role": null
+   },
+   {
+    "hex": "#79B1FA",
+    "name": "Azure Blue 300",
+    "role": null
+   },
+   {
+    "hex": "#5FA1F9",
+    "name": "Azure Blue 400",
+    "role": null
+   },
+   {
+    "hex": "#378AF7",
+    "name": "Azure Blue 500",
+    "role": null
+   },
+   {
+    "hex": "#327EE1",
+    "name": "Azure Blue 600",
+    "role": null
+   },
+   {
+    "hex": "#2762AF",
+    "name": "Azure Blue 700",
+    "role": null
+   },
+   {
+    "hex": "#1E4C88",
+    "name": "Azure Blue 800",
+    "role": null
+   },
+   {
+    "hex": "#173A68",
+    "name": "Azure Blue 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/creativemints/status/2128171415627051493",
+  "index": 3,
+  "title": "Lime Green Ramp",
+  "code": null,
+  "credit": "@creativemints",
+  "colors": [
+   {
+    "hex": "#FAFEEA",
+    "name": "Lime Green 100",
+    "role": null
+   },
+   {
+    "hex": "#EEFBBE",
+    "name": "Lime Green 200",
+    "role": null
+   },
+   {
+    "hex": "#E6F99E",
+    "name": "Lime Green 300",
+    "role": null
+   },
+   {
+    "hex": "#DAF672",
+    "name": "Lime Green 400",
+    "role": null
+   },
+   {
+    "hex": "#C8F22C",
+    "name": "Lime Green 500",
+    "role": null
+   },
+   {
+    "hex": "#B6DC28",
+    "name": "Lime Green 600",
+    "role": null
+   },
+   {
+    "hex": "#8EAC1F",
+    "name": "Lime Green 700",
+    "role": null
+   },
+   {
+    "hex": "#6E8518",
+    "name": "Lime Green 800",
+    "role": null
+   },
+   {
+    "hex": "#546612",
+    "name": "Lime Green 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/creativemints/status/2128171415627051493",
+  "index": 4,
+  "title": "Signal Yellow Ramp",
+  "code": null,
+  "credit": "@creativemints",
+  "colors": [
+   {
+    "hex": "#FFFFE9",
+    "name": "Signal Yellow 100",
+    "role": null
+   },
+   {
+    "hex": "#FFFFBA",
+    "name": "Signal Yellow 200",
+    "role": null
+   },
+   {
+    "hex": "#FFFF99",
+    "name": "Signal Yellow 300",
+    "role": null
+   },
+   {
+    "hex": "#FFFF6A",
+    "name": "Signal Yellow 400",
+    "role": null
+   },
+   {
+    "hex": "#FFFF21",
+    "name": "Signal Yellow 500",
+    "role": null
+   },
+   {
+    "hex": "#E8E81E",
+    "name": "Signal Yellow 600",
+    "role": null
+   },
+   {
+    "hex": "#B5B517",
+    "name": "Signal Yellow 700",
+    "role": null
+   },
+   {
+    "hex": "#8C8C12",
+    "name": "Signal Yellow 800",
+    "role": null
+   },
+   {
+    "hex": "#6B6B0E",
+    "name": "Signal Yellow 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "yellow"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/creativemints/status/2128171415627051493",
+  "index": 5,
+  "title": "Botticelli Ramp",
+  "code": null,
+  "credit": "@creativemints",
+  "colors": [
+   {
+    "hex": "#FBFDFD",
+    "name": "Botticelli 100",
+    "role": null
+   },
+   {
+    "hex": "#F1F8FA",
+    "name": "Botticelli 200",
+    "role": null
+   },
+   {
+    "hex": "#EBF5F8",
+    "name": "Botticelli 300",
+    "role": null
+   },
+   {
+    "hex": "#E2F1F4",
+    "name": "Botticelli 400",
+    "role": null
+   },
+   {
+    "hex": "#D3EAEF",
+    "name": "Botticelli 500",
+    "role": null
+   },
+   {
+    "hex": "#C0D5D9",
+    "name": "Botticelli 600",
+    "role": null
+   },
+   {
+    "hex": "#96A6AA",
+    "name": "Botticelli 700",
+    "role": null
+   },
+   {
+    "hex": "#748183",
+    "name": "Botticelli 800",
+    "role": null
+   },
+   {
+    "hex": "#596264",
+    "name": "Botticelli 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/creativemints/status/2128171415627051493",
+  "index": 6,
+  "title": "Seashell Ramp",
+  "code": null,
+  "credit": "@creativemints",
+  "colors": [
+   {
+    "hex": "#D4D7D7",
+    "name": "Seashell 100",
+    "role": null
+   },
+   {
+    "hex": "#939B9C",
+    "name": "Seashell 200",
+    "role": null
+   },
+   {
+    "hex": "#687374",
+    "name": "Seashell 300",
+    "role": null
+   },
+   {
+    "hex": "#273739",
+    "name": "Seashell 400",
+    "role": null
+   },
+   {
+    "hex": "#1F2C2E",
+    "name": "Seashell 500",
+    "role": null
+   },
+   {
+    "hex": "#1D292B",
+    "name": "Seashell 600",
+    "role": null
+   },
+   {
+    "hex": "#172122",
+    "name": "Seashell 700",
+    "role": null
+   },
+   {
+    "hex": "#12191A",
+    "name": "Seashell 800",
+    "role": null
+   },
+   {
+    "hex": "#0E1314",
+    "name": "Seashell 900",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ }
+]

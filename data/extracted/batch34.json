@@ -1,0 +1,572 @@
+[
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 0,
+  "title": "Inter Periwinkle",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#DAE5FD",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#CADAFC",
+    "name": "Weight 100",
+    "role": null
+   },
+   {
+    "hex": "#AFC6FA",
+    "name": "Weight 200",
+    "role": null
+   },
+   {
+    "hex": "#94B1F5",
+    "name": "Weight 300",
+    "role": null
+   },
+   {
+    "hex": "#7B9EF2",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#6385DC",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#4D69B3",
+    "name": "Weight 600",
+    "role": null
+   },
+   {
+    "hex": "#364E8C",
+    "name": "Weight 700",
+    "role": null
+   },
+   {
+    "hex": "#223367",
+    "name": "Weight 800",
+    "role": null
+   },
+   {
+    "hex": "#0F1D44",
+    "name": "Weight 900",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "blue"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 1,
+  "title": "Geist Lavender",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#FAEBEC",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#E1D9FF",
+    "name": "Weight 100",
+    "role": null
+   },
+   {
+    "hex": "#CFC4FF",
+    "name": "Weight 200",
+    "role": null
+   },
+   {
+    "hex": "#BCADFE",
+    "name": "Weight 300",
+    "role": null
+   },
+   {
+    "hex": "#AD96FE",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#957EE8",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#7662BB",
+    "name": "Weight 600",
+    "role": null
+   },
+   {
+    "hex": "#58478E",
+    "name": "Weight 700",
+    "role": null
+   },
+   {
+    "hex": "#3C2D64",
+    "name": "Weight 800",
+    "role": null
+   },
+   {
+    "hex": "#22163E",
+    "name": "Weight 900",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "purple"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 2,
+  "title": "Satoshi Coral",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#FEEBE3",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#FFA492",
+    "name": "Weight 300",
+    "role": null
+   },
+   {
+    "hex": "#FF8874",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#E86D5E",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#8C3C3F",
+    "name": "Weight 700",
+    "role": null
+   },
+   {
+    "hex": "#3E0F1F",
+    "name": "Weight 900",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "red",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 3,
+  "title": "Clash Display Tangerine",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#FEEADC",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#2A0E00",
+    "name": "Ink",
+    "role": "text"
+   },
+   {
+    "hex": "#FEB896",
+    "name": "Weight 200",
+    "role": null
+   },
+   {
+    "hex": "#FF9969",
+    "name": "Weight 300",
+    "role": null
+   },
+   {
+    "hex": "#FF7836",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#E55B00",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#B24700",
+    "name": "Weight 600",
+    "role": null
+   },
+   {
+    "hex": "#803201",
+    "name": "Weight 700",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "orange",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 4,
+  "title": "Instrument Serif Lilac",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#F1EDF6",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#2B2740",
+    "name": "Ink",
+    "role": "text"
+   },
+   {
+    "hex": "#B1A9DC",
+    "name": "Weight 400",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "purple",
+   "muted"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 5,
+  "title": "JetBrains Mono Mint",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#DCF3EB",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#0B3029",
+    "name": "Ink",
+    "role": "text"
+   },
+   {
+    "hex": "#CCECE1",
+    "name": "Weight 100",
+    "role": null
+   },
+   {
+    "hex": "#B0E0D2",
+    "name": "Weight 200",
+    "role": null
+   },
+   {
+    "hex": "#91D4C2",
+    "name": "Weight 300",
+    "role": null
+   },
+   {
+    "hex": "#71C9B3",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#54B09B",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#418E7C",
+    "name": "Weight 600",
+    "role": null
+   },
+   {
+    "hex": "#2E6C5F",
+    "name": "Weight 700",
+    "role": null
+   },
+   {
+    "hex": "#1B4D42",
+    "name": "Weight 800",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "green",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 6,
+  "title": "Fraunces Lime",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#ECF9CC",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#DEF2BF",
+    "name": "Weight 100",
+    "role": null
+   },
+   {
+    "hex": "#C7E99D",
+    "name": "Weight 200",
+    "role": null
+   },
+   {
+    "hex": "#B0DF79",
+    "name": "Weight 300",
+    "role": null
+   },
+   {
+    "hex": "#9AD350",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#81BC30",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#669523",
+    "name": "Weight 600",
+    "role": null
+   },
+   {
+    "hex": "#496F18",
+    "name": "Weight 700",
+    "role": null
+   },
+   {
+    "hex": "#314E0E",
+    "name": "Weight 800",
+    "role": null
+   },
+   {
+    "hex": "#1C2E06",
+    "name": "Weight 900",
+    "role": "text"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 7,
+  "title": "Bricolage Grotesque Rose",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#F5E5EA",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#2B0F26",
+    "name": "Ink",
+    "role": "text"
+   },
+   {
+    "hex": "#EBB0C2",
+    "name": "Weight 200",
+    "role": null
+   },
+   {
+    "hex": "#DF91AB",
+    "name": "Weight 300",
+    "role": null
+   },
+   {
+    "hex": "#D47094",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#B7557C",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#934366",
+    "name": "Weight 600",
+    "role": null
+   },
+   {
+    "hex": "#6D3051",
+    "name": "Weight 700",
+    "role": null
+   },
+   {
+    "hex": "#4B1E3B",
+    "name": "Weight 800",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "pink"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 8,
+  "title": "Lora Caramel",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#F4ECDB",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#2D1D0E",
+    "name": "Ink",
+    "role": "text"
+   },
+   {
+    "hex": "#D4956A",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#BB7E52",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#956340",
+    "name": "Weight 600",
+    "role": null
+   },
+   {
+    "hex": "#6F4A2F",
+    "name": "Weight 700",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "brown",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ },
+ {
+  "source": "x.com/polymetai/status/2127865455050166503",
+  "index": 9,
+  "title": "Space Grotesk Violet",
+  "code": null,
+  "credit": "@polymetai",
+  "colors": [
+   {
+    "hex": "#ECEBFE",
+    "name": "Paper",
+    "role": "background"
+   },
+   {
+    "hex": "#1A1241",
+    "name": "Ink",
+    "role": "text"
+   },
+   {
+    "hex": "#9F9AFF",
+    "name": "Weight 300",
+    "role": null
+   },
+   {
+    "hex": "#887BFF",
+    "name": "Weight 400",
+    "role": null
+   },
+   {
+    "hex": "#7161E8",
+    "name": "Weight 500",
+    "role": null
+   },
+   {
+    "hex": "#594BBA",
+    "name": "Weight 600",
+    "role": null
+   },
+   {
+    "hex": "#43368E",
+    "name": "Weight 700",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "typography",
+   "scale",
+   "purple"
+  ],
+  "duplicate_of": null,
+  "confidence": "sampled"
+ }
+]
