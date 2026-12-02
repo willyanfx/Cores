@@ -1,0 +1,420 @@
+import { hexToRgb, mix, oklch } from './color';
+
+/**
+ * Ten image effects, each a WebGL fragment shader that reads a source texture and
+ * prints it in the working palette's inks. The registry is plain data so the page can
+ * build its controls from it; the shaders share one prelude (uniforms and helpers).
+ *
+ * Sizes are in reference pixels: 1 means 1px on a 900px-tall frame, so a thumbnail
+ * and the full stage show the same pattern at different scales.
+ */
+
+export interface Param {
+  key: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  /** Named choices instead of a slider; value is the index. */
+  options?: string[];
+}
+
+export interface Effect {
+  id: string;
+  name: string;
+  /** One line under the name, in the cards' small mono type. */
+  tag: string;
+  blurb: string;
+  /** Which inks it prints with, for the panel. */
+  inks: 'ramp' | 'duo' | 'riso' | 'source';
+  params: Param[];
+  /** Fragment shader body: helpers plus `void main()`. */
+  body: string;
+}
+
+export const PRELUDE = /* glsl */ `precision highp float;
+uniform sampler2D uTex;
+uniform sampler2D uGlyphs;
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec3 uInk[8];
+uniform float uN;
+uniform vec3 uPaper;
+uniform vec3 uInkA;
+uniform vec3 uInkB;
+uniform vec4 uP;
+#define S (uRes.y / 900.0)
+#define TAU 6.2831853
+
+float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+vec3 src(vec2 uv) { return texture2D(uTex, clamp(uv, 0.0, 1.0)).rgb; }
+// Palette inks run dark to light; uN of them are set, the rest repeat the lightest.
+vec3 inkAt(float i) {
+  vec3 c = uInk[0];
+  for (int k = 1; k < 8; k++) { if (float(k) <= i + 0.5) c = uInk[k]; }
+  return c;
+}
+vec3 ramp(float t) {
+  float x = clamp(t, 0.0, 1.0) * (uN - 1.0);
+  float i = floor(x);
+  return mix(inkAt(i), inkAt(min(i + 1.0, uN - 1.0)), x - i);
+}
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+`;
+
+export const VERTEX = /* glsl */ `attribute vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+
+/** Glyphs for the ASCII effect, light to dense. */
+export const GLYPHS = ' .:-=+*#%@';
+
+const p = (key: string, label: string, min: number, max: number, step: number, value: number, options?: string[]): Param => ({
+  key,
+  label,
+  min,
+  max,
+  step,
+  value,
+  options,
+});
+
+export const EFFECTS: Effect[] = [
+  {
+    id: 'dither',
+    name: 'Dither',
+    tag: 'bayer 8×8 ordered',
+    blurb: 'Light steps through the palette, dark to light, with an 8×8 Bayer matrix deciding each pixel.',
+    inks: 'ramp',
+    params: [p('pixel', 'Pixel', 1, 10, 1, 3), p('levels', 'Levels', 2, 8, 1, 6), p('contrast', 'Contrast', 0.5, 2, 0.05, 1.15)],
+    body: /* glsl */ `
+float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
+float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+float bayer8(vec2 a) { return bayer4(0.5 * a) * 0.25 + bayer2(a); }
+void main() {
+  float px = max(1.0, floor(uP.x * S + 0.5));
+  vec2 cell = floor(gl_FragCoord.xy / px);
+  vec2 uv = (cell + 0.5) * px / uRes;
+  float l = clamp((luma(src(uv)) - 0.5) * uP.z + 0.5, 0.0, 1.0);
+  float L = max(2.0, min(uP.y, uN));
+  float idx = clamp(floor(l * (L - 1.0) + bayer8(cell)), 0.0, L - 1.0);
+  gl_FragColor = vec4(inkAt(floor(idx / (L - 1.0) * (uN - 1.0) + 0.5)), 1.0);
+}`,
+  },
+  {
+    id: 'ascii',
+    name: 'ASCII',
+    tag: 'tone-mapped glyph grid',
+    blurb: 'Each cell becomes one of ten glyphs by brightness, lit in the palette over its darkest ink.',
+    inks: 'ramp',
+    params: [p('cell', 'Cell', 6, 28, 1, 12), p('contrast', 'Contrast', 0.5, 2, 0.05, 1.25), p('color', 'Color', 0, 1, 0.01, 1)],
+    body: /* glsl */ `
+void main() {
+  float cs = max(4.0, uP.x * S);
+  vec2 cell = floor(gl_FragCoord.xy / cs);
+  vec2 uv = (cell + 0.5) * cs / uRes;
+  float l = clamp((luma(src(uv)) - 0.5) * uP.y + 0.5, 0.0, 1.0);
+  float g = min(floor(l * ${GLYPHS.length}.0), ${GLYPHS.length - 1}.0);
+  vec2 local = fract(gl_FragCoord.xy / cs);
+  float m = texture2D(uGlyphs, vec2((g + local.x) / ${GLYPHS.length}.0, local.y)).r;
+  vec3 fg = mix(inkAt(uN - 1.0), ramp(0.35 + 0.65 * l), uP.z);
+  vec3 bg = mix(uInk[0], ramp(l), 0.12);
+  gl_FragColor = vec4(mix(bg, fg, clamp(m * 1.3, 0.0, 1.0)), 1.0);
+}`,
+  },
+  {
+    id: 'halftone',
+    name: 'Halftone',
+    tag: 'rotated dot screen',
+    blurb: 'A rotated grid of dots in the darkest ink, each sized by how dark the image is under it.',
+    inks: 'duo',
+    params: [p('cell', 'Cell', 4, 32, 0.5, 10), p('angle', 'Angle', 0, 90, 1, 45), p('gain', 'Gain', 0.5, 1.5, 0.01, 1)],
+    body: /* glsl */ `
+void main() {
+  float cs = max(3.0, uP.x * S);
+  float a = radians(uP.y);
+  vec2 q = rot(a) * gl_FragCoord.xy;
+  vec2 cc = (floor(q / cs) + 0.5) * cs;
+  float l = luma(src((rot(-a) * cc) / uRes));
+  float r = sqrt(clamp(1.0 - l, 0.0, 1.0)) * uP.z * cs * 0.72;
+  float m = 1.0 - smoothstep(r - 0.75, r + 0.75, length(q - cc));
+  gl_FragColor = vec4(mix(uPaper, uInk[0], m), 1.0);
+}`,
+  },
+  {
+    id: 'line-screen',
+    name: 'Line screen',
+    tag: 'engraving line screen',
+    blurb: 'Parallel lines that swell in the shadows and bend with the tones, like an engraved banknote.',
+    inks: 'duo',
+    params: [p('spacing', 'Spacing', 3, 24, 0.5, 8), p('angle', 'Angle', 0, 180, 1, 25), p('wave', 'Wave', 0, 1, 0.01, 0.4)],
+    body: /* glsl */ `
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float sp = max(2.0, uP.x * S);
+  vec2 q = rot(radians(uP.y)) * gl_FragCoord.xy;
+  float l = luma(src(uv));
+  float y = q.y / sp + uP.z * 0.6 * sin(q.x / sp * 0.35 + l * 5.0);
+  float f = abs(fract(y) - 0.5) * 2.0;
+  float w = clamp(1.0 - l, 0.0, 1.0) * 1.05;
+  float aa = 1.2 / sp;
+  float m = 1.0 - smoothstep(w - aa, w + aa, f);
+  gl_FragColor = vec4(mix(uPaper, uInk[0], m), 1.0);
+}`,
+  },
+  {
+    id: 'riso',
+    name: 'Riso',
+    tag: 'two-ink print, off register',
+    blurb: 'Two inks from the palette printed one over the other on paper, grainy and slightly off register.',
+    inks: 'riso',
+    params: [p('register', 'Register', 0, 10, 0.1, 3), p('grain', 'Grain', 0, 1, 0.01, 0.6), p('density', 'Density', 0.5, 1.6, 0.01, 1.05)],
+    body: /* glsl */ `
+// Splits a color into the two inks: in optical density (-log) the inks add, so solve
+// a·DA + b·DB ≈ D(color) by least squares. Falls back to darkness when the inks are alike.
+vec2 separate(vec3 c) {
+  vec3 dA = -log(max(uInkA, 0.03));
+  vec3 dB = -log(max(uInkB, 0.03));
+  vec3 d = max(-log(max(c, 0.03) / max(uPaper, 0.03)), 0.0);
+  float aa = dot(dA, dA), ab = dot(dA, dB), bb = dot(dB, dB);
+  float det = aa * bb - ab * ab;
+  if (det < 1e-3 * aa * bb) { float k = 1.0 - luma(c); return vec2(k, k * 0.5); }
+  float xa = dot(dA, d), xb = dot(dB, d);
+  return vec2(bb * xa - ab * xb, aa * xb - ab * xa) / det;
+}
+float layer(float d, vec2 g, float seed) {
+  d = clamp(d * uP.z, 0.0, 1.0);
+  float n = hash(g + seed);
+  return mix(d, smoothstep(n - 0.12, n + 0.12, d), uP.y);
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec2 off = vec2(uP.x, -uP.x * 0.6) * S / uRes;
+  vec2 g = floor(gl_FragCoord.xy / max(1.0, 1.5 * S));
+  float a = layer(separate(src(uv + off)).x, g, 0.0);
+  float b = layer(separate(src(uv - off)).y, g, 17.31);
+  vec3 c = uPaper * mix(vec3(1.0), uInkA, a) * mix(vec3(1.0), uInkB, b);
+  c *= 0.965 + 0.035 * hash(gl_FragCoord.xy * 0.37);
+  gl_FragColor = vec4(c, 1.0);
+}`,
+  },
+  {
+    id: 'scanlines',
+    name: 'Scanlines',
+    tag: 'crt, rolling bar',
+    blurb: 'A curved tube with scanlines, a phosphor mask and a rolling bar, its tones pulled into the palette.',
+    inks: 'ramp',
+    params: [p('line', 'Line', 2, 12, 0.5, 4), p('curve', 'Curve', 0, 1, 0.01, 0.35), p('tint', 'Tint', 0, 1, 0.01, 0.75)],
+    body: /* glsl */ `
+void main() {
+  vec2 cc = gl_FragCoord.xy / uRes * 2.0 - 1.0;
+  cc *= 1.0 + uP.y * 0.16 * dot(cc, cc);
+  if (abs(cc.x) > 1.0 || abs(cc.y) > 1.0) { gl_FragColor = vec4(uInk[0] * 0.5, 1.0); return; }
+  vec2 uv = cc * 0.5 + 0.5;
+  float ca = 1.6 * S / uRes.x;
+  vec3 c = vec3(src(uv + vec2(ca, 0.0)).r, src(uv).g, src(uv - vec2(ca, 0.0)).b);
+  c = mix(c, ramp(luma(c)), uP.z);
+  float lh = max(2.0, uP.x * S);
+  c *= 0.6 + 0.4 * (0.5 + 0.5 * cos(TAU * gl_FragCoord.y / lh));
+  float m = mod(floor(gl_FragCoord.x / max(1.0, S)), 3.0);
+  c *= m < 1.0 ? vec3(1.0, 0.86, 0.86) : (m < 2.0 ? vec3(0.86, 1.0, 0.86) : vec3(0.86, 0.86, 1.0));
+  c += 0.07 * (1.0 - smoothstep(0.0, 0.07, abs(fract(uv.y + uTime / 4.0) - 0.5)));
+  c *= 1.0 - 0.45 * pow(length(cc) * 0.72, 2.6);
+  gl_FragColor = vec4(c * 1.18, 1.0);
+}`,
+  },
+  {
+    id: 'glass',
+    name: 'Glass',
+    tag: 'fluted glass panel',
+    blurb: 'Seen through ribbed glass: each flute flips and squeezes the image, with a frosted edge and a highlight.',
+    inks: 'source',
+    params: [p('ribs', 'Ribs', 4, 48, 1, 16), p('refraction', 'Refraction', 0, 1, 0.01, 0.55), p('frost', 'Frost', 0, 1, 0.01, 0.2)],
+    body: /* glsl */ `
+vec3 look(vec2 uv, float f, float k) {
+  float x = (floor(uv.x * uP.x) + 0.5 + (f - 0.5) * (1.0 - 2.2 * k)) / uP.x;
+  vec2 base = vec2(x, uv.y + sin(f * 3.14159) * 0.012 * k);
+  vec3 acc = vec3(0.0);
+  float rad = uP.z * 7.0 * S;
+  float spin = hash(gl_FragCoord.xy) * TAU;
+  for (int i = 0; i < 8; i++) {
+    float a = float(i) * 2.39996 + spin;
+    float r = sqrt((float(i) + 0.5) / 8.0) * rad;
+    acc += src(base + vec2(cos(a), sin(a)) * r / uRes);
+  }
+  return acc / 8.0;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float f = fract(uv.x * uP.x);
+  float k = uP.y;
+  vec3 c = vec3(look(uv, f, k * 1.04).r, look(uv, f, k).g, look(uv, f, k * 0.96).b);
+  c *= 0.84 + 0.16 * sin(f * 3.14159);
+  float spec = smoothstep(0.75, 1.0, sin((f - 0.12) * 3.14159));
+  c = mix(c, inkAt(uN - 1.0), spec * 0.3 * k);
+  gl_FragColor = vec4(c, 1.0);
+}`,
+  },
+  {
+    id: 'pixel-sort',
+    name: 'Pixel sort',
+    tag: 'threshold streaks',
+    blurb: 'Runs of pixels brighter than the threshold are sorted dark to light, smearing the image into streaks.',
+    inks: 'source',
+    params: [
+      p('threshold', 'Threshold', 0, 1, 0.01, 0.45),
+      p('length', 'Length', 20, 400, 5, 180),
+      p('direction', 'Direction', 0, 3, 1, 0, ['Down', 'Up', 'Right', 'Left']),
+    ],
+    body: /* glsl */ `
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec2 dir = uP.z < 0.5 ? vec2(0.0, -1.0) : uP.z < 1.5 ? vec2(0.0, 1.0) : uP.z < 2.5 ? vec2(1.0, 0.0) : vec2(-1.0, 0.0);
+  vec2 d = dir * (uP.y * S / 80.0) / uRes;
+  vec3 here = src(uv);
+  float th = uP.x;
+  if (luma(here) < th) { gl_FragColor = vec4(here, 1.0); return; }
+  vec3 lo = here, hi = here;
+  float llo = luma(here), lhi = llo, back = 0.0, fwd = 0.0;
+  bool gb = true, gf = true;
+  for (int i = 1; i <= 40; i++) {
+    if (gb) {
+      vec3 c = src(uv - d * float(i)); float l = luma(c);
+      if (l < th) gb = false; else { back += 1.0; if (l < llo) { llo = l; lo = c; } if (l > lhi) { lhi = l; hi = c; } }
+    }
+    if (gf) {
+      vec3 c = src(uv + d * float(i)); float l = luma(c);
+      if (l < th) gf = false; else { fwd += 1.0; if (l < llo) { llo = l; lo = c; } if (l > lhi) { lhi = l; hi = c; } }
+    }
+  }
+  float t = (back + 0.5) / (back + fwd + 1.0);
+  gl_FragColor = vec4(mix(lo, hi, smoothstep(0.0, 1.0, t)), 1.0);
+}`,
+  },
+  {
+    id: 'posterize',
+    name: 'Posterize',
+    tag: 'flat palette bands',
+    blurb: 'Tones collapse into flat bands of palette color, by lightness or by nearest color, with inked edges.',
+    inks: 'ramp',
+    params: [
+      p('bands', 'Bands', 2, 8, 1, 5),
+      p('edges', 'Edges', 0, 1, 0.01, 0.5),
+      p('match', 'Match', 0, 1, 1, 0, ['Lightness', 'Nearest color']),
+    ],
+    body: /* glsl */ `
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec3 c = src(uv);
+  vec3 o;
+  if (uP.z < 0.5) {
+    float B = max(2.0, min(uP.x, uN));
+    float q = clamp(floor(luma(c) * B) / (B - 1.0), 0.0, 1.0);
+    o = inkAt(floor(q * (uN - 1.0) + 0.5));
+  } else {
+    float bd = 1e9;
+    o = uInk[0];
+    for (int k = 0; k < 8; k++) {
+      if (float(k) < uN) { vec3 dd = c - uInk[k]; float dist = dot(dd, dd); if (dist < bd) { bd = dist; o = uInk[k]; } }
+    }
+  }
+  vec2 e = 1.4 * S / uRes;
+  float gx = luma(src(uv + vec2(e.x, 0.0))) - luma(src(uv - vec2(e.x, 0.0)));
+  float gy = luma(src(uv + vec2(0.0, e.y))) - luma(src(uv - vec2(0.0, e.y)));
+  float edge = smoothstep(0.06, 0.18, length(vec2(gx, gy)));
+  gl_FragColor = vec4(mix(o, uInk[0], edge * uP.y), 1.0);
+}`,
+  },
+  {
+    id: 'film-grain',
+    name: 'Film grain',
+    tag: '24 fps grain, halation',
+    blurb: 'Graded toward the palette, with moving grain, a warm halation around highlights and a soft vignette.',
+    inks: 'ramp',
+    params: [p('grain', 'Grain', 0, 1, 0.01, 0.55), p('grade', 'Grade', 0, 1, 0.01, 0.6), p('vignette', 'Vignette', 0, 1, 0.01, 0.5)],
+    body: /* glsl */ `
+void main() {
+  float frame = floor(uTime * 24.0);
+  vec2 uv = gl_FragCoord.xy / uRes;
+  uv += (vec2(hash(vec2(frame, 1.0)), hash(vec2(frame, 7.0))) - 0.5) * 0.0025 * uP.x;
+  vec3 c = src(uv);
+  vec3 glow = vec3(0.0);
+  for (int i = 0; i < 8; i++) {
+    float a = float(i) * 0.7854;
+    glow += max(src(uv + vec2(cos(a), sin(a)) * 9.0 * S / uRes) - 0.62, 0.0);
+  }
+  c += luma(glow / 8.0) * uInkA * 1.4;
+  float l = luma(c);
+  c = mix(c, ramp(l), uP.y * 0.85);
+  float n = hash(floor(gl_FragCoord.xy / max(1.0, 1.3 * S)) + frame * 13.17) - 0.5;
+  c += n * uP.x * 0.3 * (1.0 - 0.5 * l);
+  c *= 1.0 - uP.z * 0.8 * smoothstep(0.35, 1.0, length(uv - 0.5) * 1.3);
+  gl_FragColor = vec4(c, 1.0);
+}`,
+  },
+];
+
+export const fragmentSource = (e: Effect) => PRELUDE + e.body;
+
+export const effectById = (id: string | null) => EFFECTS.find((e) => e.id === id) ?? null;
+
+export type RGB01 = [number, number, number];
+
+export interface Inks {
+  /** Up to eight palette colors, darkest first. Pads with the lightest. */
+  ramp: string[];
+  n: number;
+  paper: string;
+  /** The two riso inks: the most chromatic color and one far from it in hue. */
+  a: string;
+  b: string;
+}
+
+const hueGap = (x: number, y: number) => {
+  const d = Math.abs(x - y) % 360;
+  return d > 180 ? 360 - d : d;
+};
+
+/** Picks the inks each effect prints with from any palette of one or more colors. */
+export function inksFrom(colors: string[]): Inks {
+  let hexes = [...new Set(colors.map((c) => c.toUpperCase()))];
+  if (hexes.length === 1) hexes = [mix(hexes[0], '#000000', 0.7), hexes[0], mix(hexes[0], '#FFFFFF', 0.8)];
+  const sorted = [...hexes].sort((x, y) => oklch(x).l - oklch(y).l);
+  const ramp =
+    sorted.length <= 8 ? sorted : Array.from({ length: 8 }, (_, i) => sorted[Math.round((i * (sorted.length - 1)) / 7)]);
+  const n = ramp.length;
+  const lightest = sorted[sorted.length - 1];
+  const darkest = sorted[0];
+  const paper = oklch(lightest).l > 0.88 ? lightest : mix(lightest, '#F6F3EC', 0.7);
+
+  const inkable = sorted.filter((h) => h !== lightest);
+  const byChroma = [...inkable].sort((x, y) => oklch(y).c - oklch(x).c);
+  let a = byChroma[0] ?? darkest;
+  let b: string | undefined;
+  if (oklch(a).c < 0.04) {
+    a = darkest;
+    b = sorted[Math.floor(sorted.length / 2)];
+  } else {
+    const ha = oklch(a).h;
+    b = byChroma.find((h) => h !== a && oklch(h).c > 0.04 && hueGap(oklch(h).h, ha) > 50);
+    b ??= a === darkest ? sorted[Math.floor(sorted.length / 2)] : darkest;
+  }
+  if (b === a) b = darkest === a ? lightest : darkest;
+  return { ramp: [...ramp, ...Array(8 - n).fill(ramp[n - 1])], n, paper, a, b };
+}
+
+export const rgb01 = (hex: string): RGB01 => hexToRgb(hex).map((v) => v / 255) as RGB01;
+
+/** The inks an effect uses, for the panel's swatches. */
+export function inksFor(e: Effect, inks: Inks): string[] {
+  const ramp = inks.ramp.slice(0, inks.n);
+  if (e.inks === 'duo') return [inks.paper, ramp[0]];
+  if (e.inks === 'riso') return [inks.paper, inks.a, inks.b];
+  return ramp;
+}
