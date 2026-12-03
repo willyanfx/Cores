@@ -1,0 +1,1194 @@
+[
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 0,
+  "title": "Night Sky",
+  "code": "--gradient-night",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#050A17",
+    "name": "Near-black",
+    "role": null
+   },
+   {
+    "hex": "#0B1428",
+    "name": "Ink blue",
+    "role": null
+   },
+   {
+    "hex": "#111E34",
+    "name": "Night navy",
+    "role": null
+   },
+   {
+    "hex": "#192A41",
+    "name": "Dark blue",
+    "role": null
+   },
+   {
+    "hex": "#24354D",
+    "name": "Night haze",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#050A17",
+    "#0B1428",
+    "#111E34",
+    "#192A41",
+    "#24354D"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "dark",
+   "blue",
+   "navy",
+   "night"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 1,
+  "title": "Dusk Sky",
+  "code": "--gradient-dusk",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#080F24",
+    "name": "Deep night",
+    "role": null
+   },
+   {
+    "hex": "#111C37",
+    "name": "Ink navy",
+    "role": null
+   },
+   {
+    "hex": "#1D2B49",
+    "name": "Dusk blue",
+    "role": null
+   },
+   {
+    "hex": "#2B3A59",
+    "name": "Slate blue",
+    "role": null
+   },
+   {
+    "hex": "#3C4965",
+    "name": "Fading blue",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#080F24",
+    "#111C37",
+    "#1D2B49",
+    "#2B3A59",
+    "#3C4965"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "dark",
+   "blue",
+   "navy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 2,
+  "title": "Blue Hour Evening Sky",
+  "code": "--gradient-blue-hour-evening",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#12275B",
+    "name": "Deep cobalt",
+    "role": null
+   },
+   {
+    "hex": "#1C3C7A",
+    "name": "Cobalt blue",
+    "role": null
+   },
+   {
+    "hex": "#325690",
+    "name": "Evening blue",
+    "role": null
+   },
+   {
+    "hex": "#5377AA",
+    "name": "Dusky blue",
+    "role": null
+   },
+   {
+    "hex": "#8098BC",
+    "name": "Blue haze",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#12275B",
+    "#1C3C7A",
+    "#325690",
+    "#5377AA",
+    "#8098BC"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 3,
+  "title": "Sunset Sky",
+  "code": "--gradient-sunset",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#253660",
+    "name": "Deep blue",
+    "role": null
+   },
+   {
+    "hex": "#645181",
+    "name": "Twilight plum",
+    "role": null
+   },
+   {
+    "hex": "#B66E9B",
+    "name": "Rose magenta",
+    "role": null
+   },
+   {
+    "hex": "#F39371",
+    "name": "Coral orange",
+    "role": null
+   },
+   {
+    "hex": "#D95240",
+    "name": "Ember red",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#253660",
+    "#645181",
+    "#B66E9B",
+    "#F39371",
+    "#D95240"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "sunset",
+   "warm",
+   "purple",
+   "orange"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 4,
+  "title": "Golden Hour Sky",
+  "code": "--gradient-golden-hour",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#7BA5CC",
+    "name": "Pale blue",
+    "role": null
+   },
+   {
+    "hex": "#B2C6D7",
+    "name": "Blue haze",
+    "role": null
+   },
+   {
+    "hex": "#E7D4B8",
+    "name": "Champagne",
+    "role": null
+   },
+   {
+    "hex": "#F6BC7D",
+    "name": "Soft orange",
+    "role": null
+   },
+   {
+    "hex": "#EDA24D",
+    "name": "Warm amber",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#7BA5CC",
+    "#B2C6D7",
+    "#E7D4B8",
+    "#F6BC7D",
+    "#EDA24D"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "warm",
+   "orange",
+   "blue",
+   "soft"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 5,
+  "title": "Late Afternoon Sky",
+  "code": "--gradient-late-afternoon",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#528BC2",
+    "name": "Clear blue",
+    "role": null
+   },
+   {
+    "hex": "#7AA8CF",
+    "name": "Soft blue",
+    "role": null
+   },
+   {
+    "hex": "#ABC4DC",
+    "name": "Powder blue",
+    "role": null
+   },
+   {
+    "hex": "#D4D7D7",
+    "name": "Warm haze",
+    "role": null
+   },
+   {
+    "hex": "#EEDCC4",
+    "name": "Warm ivory",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#528BC2",
+    "#7AA8CF",
+    "#ABC4DC",
+    "#D4D7D7",
+    "#EEDCC4"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue",
+   "neutral",
+   "soft"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 6,
+  "title": "Afternoon Sky",
+  "code": "--gradient-afternoon",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#347FCA",
+    "name": "Medium blue",
+    "role": null
+   },
+   {
+    "hex": "#579CD8",
+    "name": "Daylight blue",
+    "role": null
+   },
+   {
+    "hex": "#7EB7E2",
+    "name": "Soft azure",
+    "role": null
+   },
+   {
+    "hex": "#A8CFEA",
+    "name": "Pale blue",
+    "role": null
+   },
+   {
+    "hex": "#D1E6F2",
+    "name": "Blue haze",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#347FCA",
+    "#579CD8",
+    "#7EB7E2",
+    "#A8CFEA",
+    "#D1E6F2"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue",
+   "cool",
+   "soft"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 7,
+  "title": "Noon Sky",
+  "code": "--gradient-noon",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#146BC5",
+    "name": "Zenith blue",
+    "role": null
+   },
+   {
+    "hex": "#248BD7",
+    "name": "Azure",
+    "role": null
+   },
+   {
+    "hex": "#45ABE5",
+    "name": "Cyan blue",
+    "role": null
+   },
+   {
+    "hex": "#7FCBED",
+    "name": "Light cyan",
+    "role": null
+   },
+   {
+    "hex": "#BDE8F6",
+    "name": "Horizon blue",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#146BC5",
+    "#248BD7",
+    "#45ABE5",
+    "#7FCBED",
+    "#BDE8F6"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue",
+   "vibrant",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 8,
+  "title": "Morning Sky",
+  "code": "--gradient-morning",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#4097D6",
+    "name": "Clear blue",
+    "role": null
+   },
+   {
+    "hex": "#65AFE3",
+    "name": "Sky blue",
+    "role": null
+   },
+   {
+    "hex": "#8CC6EC",
+    "name": "Light azure",
+    "role": null
+   },
+   {
+    "hex": "#B4DCF3",
+    "name": "Pale sky",
+    "role": null
+   },
+   {
+    "hex": "#DBEFF9",
+    "name": "Ice blue",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#4097D6",
+    "#65AFE3",
+    "#8CC6EC",
+    "#B4DCF3",
+    "#DBEFF9"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue",
+   "pastel",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 9,
+  "title": "Early Morning Sky",
+  "code": "--gradient-early-morning",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#69A4D6",
+    "name": "Soft azure",
+    "role": null
+   },
+   {
+    "hex": "#94BFDF",
+    "name": "Light blue",
+    "role": null
+   },
+   {
+    "hex": "#BFD7E7",
+    "name": "Powder blue",
+    "role": null
+   },
+   {
+    "hex": "#E5E2D8",
+    "name": "Warm pearl",
+    "role": null
+   },
+   {
+    "hex": "#F6D9B5",
+    "name": "Warm cream",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#69A4D6",
+    "#94BFDF",
+    "#BFD7E7",
+    "#E5E2D8",
+    "#F6D9B5"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue",
+   "pastel",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 10,
+  "title": "Sunrise Sky",
+  "code": "--gradient-sunrise",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#568BC2",
+    "name": "Morning blue",
+    "role": null
+   },
+   {
+    "hex": "#9FBCD9",
+    "name": "Misty blue",
+    "role": null
+   },
+   {
+    "hex": "#DDBBC9",
+    "name": "Rose haze",
+    "role": null
+   },
+   {
+    "hex": "#F7BD98",
+    "name": "Apricot",
+    "role": null
+   },
+   {
+    "hex": "#FFCF7D",
+    "name": "Sunlit gold",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#568BC2",
+    "#9FBCD9",
+    "#DDBBC9",
+    "#F7BD98",
+    "#FFCF7D"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "warm",
+   "pastel",
+   "orange",
+   "pink"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 11,
+  "title": "Dawn Sky",
+  "code": "--gradient-dawn",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#263E70",
+    "name": "Dawn blue",
+    "role": null
+   },
+   {
+    "hex": "#596F9F",
+    "name": "Dusty blue",
+    "role": null
+   },
+   {
+    "hex": "#A29FC5",
+    "name": "Lavender",
+    "role": null
+   },
+   {
+    "hex": "#E4B3C1",
+    "name": "Soft rose",
+    "role": null
+   },
+   {
+    "hex": "#FFD5AE",
+    "name": "Pale peach",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#263E70",
+    "#596F9F",
+    "#A29FC5",
+    "#E4B3C1",
+    "#FFD5AE"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "pink",
+   "lavender",
+   "blue",
+   "pastel"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 12,
+  "title": "Blue Hour Morning Sky",
+  "code": "--gradient-blue-hour-morning",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#182750",
+    "name": "Deep indigo",
+    "role": null
+   },
+   {
+    "hex": "#293E70",
+    "name": "Indigo blue",
+    "role": null
+   },
+   {
+    "hex": "#456396",
+    "name": "Dawn blue",
+    "role": null
+   },
+   {
+    "hex": "#6E8BB5",
+    "name": "Misty blue",
+    "role": null
+   },
+   {
+    "hex": "#A1B4CD",
+    "name": "Pale blue",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#182750",
+    "#293E70",
+    "#456396",
+    "#6E8BB5",
+    "#A1B4CD"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "blue",
+   "muted",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 13,
+  "title": "Wee Hours Sky",
+  "code": "--gradient-wee-hours",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#0B1029",
+    "name": "Night indigo",
+    "role": null
+   },
+   {
+    "hex": "#141D3B",
+    "name": "Deep indigo",
+    "role": null
+   },
+   {
+    "hex": "#1D2C50",
+    "name": "Indigo blue",
+    "role": null
+   },
+   {
+    "hex": "#293D65",
+    "name": "Dusky blue",
+    "role": null
+   },
+   {
+    "hex": "#3B5078",
+    "name": "Muted blue",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#0B1029",
+    "#141D3B",
+    "#1D2C50",
+    "#293D65",
+    "#3B5078"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "dark",
+   "blue",
+   "navy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2128363601052246289",
+  "index": 14,
+  "title": "Midnight Sky",
+  "code": "--gradient-midnight",
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#030611",
+    "name": "Near-black",
+    "role": null
+   },
+   {
+    "hex": "#070D20",
+    "name": "Deep ink",
+    "role": null
+   },
+   {
+    "hex": "#0D1730",
+    "name": "Night navy",
+    "role": null
+   },
+   {
+    "hex": "#14203D",
+    "name": "Deep navy",
+    "role": null
+   },
+   {
+    "hex": "#1C2B49",
+    "name": "Horizon blue",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#030611",
+    "#070D20",
+    "#0D1730",
+    "#14203D",
+    "#1C2B49"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "sky",
+   "dark",
+   "blue",
+   "navy",
+   "night"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 0,
+  "title": "First Blush",
+  "code": "RH-01",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#FFFFFF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF000F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3C0139",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFFFFF",
+    "#FF000F",
+    "#3C0139"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "purple",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 1,
+  "title": "Grapefruit",
+  "code": "RH-02",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#FFECA7",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF4D4D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF0000",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFECA7",
+    "#FF4D4D",
+    "#FF0000"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "warm",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 2,
+  "title": "Midday Heat",
+  "code": "RH-03",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#FFFFFF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF6767",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF2E00",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFFFFF",
+    "#FF6767",
+    "#FF2E00"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "orange",
+   "vibrant"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 3,
+  "title": "Rose Garden",
+  "code": "RH-04",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#400E08",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B90000",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C6D7BD",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#400E08",
+    "#B90000",
+    "#C6D7BD"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "green",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 4,
+  "title": "Last Light",
+  "code": "RH-05",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#F5A34A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF0000",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#000000",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F5A34A",
+    "#FF0000",
+    "#000000"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "orange",
+   "dark",
+   "sunset"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 5,
+  "title": "Harbour Lights",
+  "code": "RH-06",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#FF0000",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF0F00",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#0B3A37",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FF0000",
+    "#FF0F00",
+    "#0B3A37"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "teal",
+   "dark",
+   "bold"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 6,
+  "title": "City Dusk",
+  "code": "RH-07",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#020E1C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#5D1414",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#B63232",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C16764",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFBDBD",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#020E1C",
+    "#5D1414",
+    "#B63232",
+    "#C16764",
+    "#FFBDBD"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "navy",
+   "pink",
+   "moody"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 7,
+  "title": "Velvet Room",
+  "code": "RH-08",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#3C0139",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#DB0D4D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#000000",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#3C0139",
+    "#DB0D4D",
+    "#000000"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "purple",
+   "dark",
+   "moody"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 8,
+  "title": "Neon Sign",
+  "code": "RH-09",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#121325",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C60000",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#582835",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#121325",
+    "#C60000",
+    "#582835"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "dark",
+   "neon"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/peterdev934/status/2128466781320990808",
+  "index": 9,
+  "title": "Afterparty",
+  "code": "RH-10",
+  "credit": "@peterdev934",
+  "colors": [
+   {
+    "hex": "#000000",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF0F00",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FF81F2",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#000000",
+    "#FF0F00",
+    "#FF81F2"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "red",
+   "pink",
+   "dark",
+   "neon"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]
