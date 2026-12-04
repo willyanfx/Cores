@@ -22453,6 +22453,594 @@
     "source": "x.com/kyleanthony/status/2127035729289388162"
   },
   {
+    "id": "wannarace",
+    "title": "Wannarace",
+    "code": "chevron",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#9CC9E6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1F3FA6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E2231A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0E0E0E",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "blue",
+      "red",
+      "bold",
+      "vibrant"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "flume",
+    "title": "Flume",
+    "code": "waves",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EDEDED",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#EA580C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C2410C",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0A0A0A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "orange",
+      "warm",
+      "bold"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "moonlight",
+    "title": "Moonlight",
+    "code": "quarters",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFD84D",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2FD39A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3B2F86",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#12163A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "yellow",
+      "green",
+      "purple",
+      "navy",
+      "vibrant"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "parley",
+    "title": "Parley",
+    "code": "truchet",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F5F3EE",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#FF6B4A",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#3B44E6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#14183A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "orange",
+      "blue",
+      "navy",
+      "vibrant"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "lintas",
+    "title": "Lintas",
+    "code": "maze",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#0F1A14",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C6F135",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "lime",
+      "green",
+      "dark",
+      "neon",
+      "minimal"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "wagerline",
+    "title": "Wagerline",
+    "code": "cubes",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#8F98C2",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#646C8F",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#272B40",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "blue",
+      "muted",
+      "cool",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "mise",
+    "title": "Mise",
+    "code": "gingham",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F4EEE3",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E9A23B",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#17130F",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "yellow",
+      "warm",
+      "minimal"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "cohora",
+    "title": "Cohora",
+    "code": "dotField",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#0C0C14",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#5858B8",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C9D3EE",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "purple",
+      "lavender",
+      "dark",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "evenly",
+    "title": "Evenly",
+    "code": "scales",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#E9E6DF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1F7A4D",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#C2622A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "green",
+      "terracotta",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "waggle",
+    "title": "Waggle",
+    "code": "zigzag",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F5F5F7",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#5016FF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1B1B20",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "purple",
+      "vibrant",
+      "bold"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "dunwell",
+    "title": "Dunwell",
+    "code": "herringbone",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFFFFF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2337D9",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0E0F12",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "blue",
+      "bold",
+      "minimal"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "tidewell",
+    "title": "Tidewell",
+    "code": "rings",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FAFAFA",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#CEE0FF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1067FF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#09090B",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "blue",
+      "cool",
+      "bold"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "daybook",
+    "title": "Daybook",
+    "code": "calendar",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#1D1D1D",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#8965DE",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#7A55D4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#F8F8F8",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "purple",
+      "lavender",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "accord",
+    "title": "Accord",
+    "code": "triangles",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#8B7BFF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#4124FB",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#00B562",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#161616",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "purple",
+      "green",
+      "vibrant",
+      "bold"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "stride",
+    "title": "Stride",
+    "code": "hexagons",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FAFAFA",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#2575FF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0D5FEA",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#121212",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "blue",
+      "bold",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
+    "id": "pixelary",
+    "title": "Pixelary",
+    "code": "pixels",
+    "credit": "@Nuzairb",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F2F2F0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#1B5CF0",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#18181B",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "pattern",
+      "brand",
+      "blue",
+      "bold",
+      "minimal"
+    ],
+    "confidence": "printed",
+    "source": "x.com/Nuzairb/status/2128754453297934515"
+  },
+  {
     "id": "spa",
     "title": "Spa",
     "code": null,
