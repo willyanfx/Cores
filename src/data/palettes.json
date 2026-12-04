@@ -22453,6 +22453,464 @@
     "source": "x.com/kyleanthony/status/2127035729289388162"
   },
   {
+    "id": "spa",
+    "title": "Spa",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFFFFF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#E3F4F4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#B5E2E3",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#FFFFFF",
+        "#E3F4F4",
+        "#B5E2E3",
+        "#85CED1"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "pastel",
+      "minimal",
+      "soft"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "ice",
+    "title": "Ice",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F7FBFB",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#D2EEEF",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#1F5C61",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#F7FBFB",
+        "#D2EEEF",
+        "#85CED1",
+        "#1F5C61"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "night-swim",
+    "title": "Night Swim",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#2D7C83",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0F3337",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#050B0C",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#85CED1",
+        "#2D7C83",
+        "#0F3337",
+        "#050B0C"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "dusk-pool",
+    "title": "Dusk Pool",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EEF4F5",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#3E5C93",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#160F2E",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#EEF4F5",
+        "#85CED1",
+        "#3E5C93",
+        "#160F2E"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "purple",
+      "navy",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "riviera",
+    "title": "Riviera",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#ECF5F7",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#1F6AA6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#07152A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#ECF5F7",
+        "#85CED1",
+        "#1F6AA6",
+        "#07152A"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "blue",
+      "ocean"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "mint-tide",
+    "title": "Mint Tide",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EDF6F1",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#1F7A62",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#061A13",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#EDF6F1",
+        "#85CED1",
+        "#1F7A62",
+        "#061A13"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "green"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "pool-light",
+    "title": "Pool Light",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EEF3FA",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#5767C9",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#0F1033",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#EEF3FA",
+        "#85CED1",
+        "#5767C9",
+        "#0F1033"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "blue",
+      "purple"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "sea-glass-aqua",
+    "title": "Sea Glass Aqua",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EEF2E6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#1D5A63",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#08171A",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#EEF2E6",
+        "#85CED1",
+        "#1D5A63",
+        "#08171A"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "green",
+      "ocean"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "deep-end",
+    "title": "Deep End",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#E8F1F4",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#234C78",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#070E1C",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#E8F1F4",
+        "#85CED1",
+        "#234C78",
+        "#070E1C"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "navy",
+      "dark"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
+    "id": "splash",
+    "title": "Splash",
+    "code": null,
+    "credit": "@oleh_design",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#EAF6F6",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#85CED1",
+        "name": "Aqua Splash",
+        "role": null
+      },
+      {
+        "hex": "#1E6E77",
+        "name": null,
+        "role": null
+      },
+      {
+        "hex": "#061A1D",
+        "name": null,
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#EAF6F6",
+        "#85CED1",
+        "#1E6E77",
+        "#061A1D"
+      ]
+    ],
+    "tags": [
+      "gradient",
+      "aqua",
+      "teal",
+      "ocean"
+    ],
+    "confidence": "printed",
+    "source": "x.com/oleh_design/status/2128911894434156983"
+  },
+  {
     "id": "shiro-mist",
     "title": "Shiro Mist",
     "code": null,
