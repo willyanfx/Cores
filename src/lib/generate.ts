@@ -210,8 +210,10 @@ function harmonySlots(p: HarmonyParams): { l: number; h: number; base: boolean }
   const k = p.rule === 'analogous' ? Math.min(offsets.length, Math.max(3, Math.ceil(p.count / 2))) : offsets.length;
   const slots = Array.from({ length: p.count }, (_, i) => {
     const level = LEVELS[Math.floor(i / k) % LEVELS.length];
-    // Mono has one hue, so every color is a lightness step: spread them evenly.
-    const l = p.rule === 'mono' ? b.l + p.range * (LEVELS[i % LEVELS.length] ?? 0) : b.l + p.range * level;
+    // Mono has one hue, so every color is a lightness step: alternate lighter and darker in even
+    // steps out to ±range, each one distinct however many colors there are.
+    const side = Math.ceil(i / 2) / Math.max(1, Math.ceil((p.count - 1) / 2));
+    const l = p.rule === 'mono' ? b.l + p.range * side * (i % 2 ? 1 : -1) : b.l + p.range * level;
     return { l: clamp(l, 0.14, 0.97), h: wrap(b.h + offsets[i % k]), base: i === 0 };
   });
   // Mono is one hue in steps, so read it light to dark.
@@ -242,8 +244,9 @@ export function scale(p: ScaleParams): string[] {
       const t = (i + 1) / n;
       return color(lerp(b.l, endL, t), b.c * lerp(1, chroma, t), b.h + hue * t);
     });
-  const light = side(p.lighter, Math.max(p.lightL, b.l), p.lightHue, p.lightChroma).reverse();
-  const dark = side(p.darker, Math.min(p.darkL, b.l), p.darkHue, p.darkChroma);
+  // A base already past an end still gets distinct steps: they reach a little beyond it.
+  const light = side(p.lighter, Math.max(p.lightL, Math.min(0.99, b.l + 0.08)), p.lightHue, p.lightChroma).reverse();
+  const dark = side(p.darker, Math.min(p.darkL, Math.max(0.03, b.l - 0.08)), p.darkHue, p.darkChroma);
   return [...light, p.base.toUpperCase(), ...dark];
 }
 

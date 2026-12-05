@@ -175,16 +175,29 @@ const METHOD_TABS = [
 
   const state = load();
 
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch {}
+  /** This page's address for the current method, settings and locks. */
+  function shareUrl(): URL {
     const url = new URL(location.href);
     url.searchParams.set(
       'g',
       encode({ method: state.method, params: state.params[state.method], locks: state.locks[state.method] }),
     );
-    history.replaceState(null, '', url);
+    return url;
+  }
+
+  // Sliders fire on every pixel and browsers limit replaceState (Safari throws past 100 calls in
+  // 30 seconds), so the address bar catches up once input settles.
+  let urlTimer: number | undefined;
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {}
+    clearTimeout(urlTimer);
+    urlTimer = window.setTimeout(() => {
+      try {
+        history.replaceState(null, '', shareUrl());
+      } catch {}
+    }, 250);
   }
 
   /** The method's colors with locked ones in place. */
@@ -700,7 +713,16 @@ const METHOD_TABS = [
   // can't tell them apart: Chrome turns it on for the focused element as soon as a key is pressed.)
   const CONTROL = 'button, a, input, [role=radio], [role=switch]';
   let clicked: Element | null = null;
-  document.addEventListener('pointerdown', (e) => (clicked = (e.target as Element).closest(CONTROL)), true);
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      const t = e.target as Element;
+      // A label's text hands focus to its control, so count that control as clicked.
+      const label = t.closest('label');
+      clicked = t.closest(CONTROL) ?? label?.control ?? null;
+    },
+    true,
+  );
   document.addEventListener('focusin', (e) => {
     if (e.target !== clicked) clicked = null;
   });
@@ -760,7 +782,8 @@ const METHOD_TABS = [
 
   $('gn-link').addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(location.href);
+      // Built from the state, not the address bar, which may still be waiting to catch up.
+      await navigator.clipboard.writeText(shareUrl().href);
       toast('Link copied');
     } catch {
       toast('Copy failed');
