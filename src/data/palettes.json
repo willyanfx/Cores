@@ -14982,6 +14982,418 @@
     "source": "x.com/creativemints/status/2128171415627051493"
   },
   {
+    "id": "linear-indigo",
+    "title": "Linear Indigo",
+    "code": null,
+    "credit": "@DevDsgn",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F4F6FF",
+        "name": "Linear 50",
+        "role": null
+      },
+      {
+        "hex": "#E9EEFF",
+        "name": "Linear 100",
+        "role": null
+      },
+      {
+        "hex": "#D4DCFF",
+        "name": "Linear 200",
+        "role": null
+      },
+      {
+        "hex": "#B3C0FF",
+        "name": "Linear 300",
+        "role": null
+      },
+      {
+        "hex": "#8B9AF2",
+        "name": "Linear 400",
+        "role": null
+      },
+      {
+        "hex": "#5E6AD2",
+        "name": "Linear 500",
+        "role": "primary"
+      },
+      {
+        "hex": "#4D57B6",
+        "name": "Linear 600",
+        "role": null
+      },
+      {
+        "hex": "#363C8E",
+        "name": "Linear 700",
+        "role": null
+      },
+      {
+        "hex": "#22256A",
+        "name": "Linear 800",
+        "role": null
+      },
+      {
+        "hex": "#111047",
+        "name": "Linear 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "brand",
+      "blue",
+      "purple",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/DevDsgn/status/2129130047193927795"
+  },
+  {
+    "id": "preply-pink",
+    "title": "Preply Pink",
+    "code": null,
+    "credit": "@DevDsgn",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFF3F7",
+        "name": "Preply 50",
+        "role": null
+      },
+      {
+        "hex": "#FFE7EE",
+        "name": "Preply 100",
+        "role": null
+      },
+      {
+        "hex": "#FFCFDD",
+        "name": "Preply 200",
+        "role": null
+      },
+      {
+        "hex": "#FFA5C3",
+        "name": "Preply 300",
+        "role": null
+      },
+      {
+        "hex": "#FF7AAC",
+        "name": "Preply 400",
+        "role": "primary"
+      },
+      {
+        "hex": "#C5537F",
+        "name": "Preply 500",
+        "role": null
+      },
+      {
+        "hex": "#9E3A62",
+        "name": "Preply 600",
+        "role": null
+      },
+      {
+        "hex": "#782347",
+        "name": "Preply 700",
+        "role": null
+      },
+      {
+        "hex": "#580E30",
+        "name": "Preply 800",
+        "role": null
+      },
+      {
+        "hex": "#38001A",
+        "name": "Preply 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "brand",
+      "pink",
+      "red",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/DevDsgn/status/2129130047193927795"
+  },
+  {
+    "id": "tally-blue",
+    "title": "Tally Blue",
+    "code": null,
+    "credit": "@DevDsgn",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F1F7FF",
+        "name": "Tally 50",
+        "role": null
+      },
+      {
+        "hex": "#E4F0FF",
+        "name": "Tally 100",
+        "role": null
+      },
+      {
+        "hex": "#C8E0FF",
+        "name": "Tally 200",
+        "role": null
+      },
+      {
+        "hex": "#9CC7FF",
+        "name": "Tally 300",
+        "role": null
+      },
+      {
+        "hex": "#5EA4F9",
+        "name": "Tally 400",
+        "role": null
+      },
+      {
+        "hex": "#0070D7",
+        "name": "Tally 500",
+        "role": "primary"
+      },
+      {
+        "hex": "#0061BC",
+        "name": "Tally 600",
+        "role": null
+      },
+      {
+        "hex": "#00468B",
+        "name": "Tally 700",
+        "role": null
+      },
+      {
+        "hex": "#002F61",
+        "name": "Tally 800",
+        "role": null
+      },
+      {
+        "hex": "#001A3B",
+        "name": "Tally 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "brand",
+      "blue",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/DevDsgn/status/2129130047193927795"
+  },
+  {
+    "id": "base44-orange",
+    "title": "Base44 Orange",
+    "code": null,
+    "credit": "@DevDsgn",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#FFF4F0",
+        "name": "Base44 50",
+        "role": null
+      },
+      {
+        "hex": "#FFE9E0",
+        "name": "Base44 100",
+        "role": null
+      },
+      {
+        "hex": "#FFD3C0",
+        "name": "Base44 200",
+        "role": null
+      },
+      {
+        "hex": "#FFAE89",
+        "name": "Base44 300",
+        "role": null
+      },
+      {
+        "hex": "#FF6A00",
+        "name": "Base44 400",
+        "role": "primary"
+      },
+      {
+        "hex": "#CF5500",
+        "name": "Base44 500",
+        "role": null
+      },
+      {
+        "hex": "#A24100",
+        "name": "Base44 600",
+        "role": null
+      },
+      {
+        "hex": "#772E00",
+        "name": "Base44 700",
+        "role": null
+      },
+      {
+        "hex": "#531D00",
+        "name": "Base44 800",
+        "role": null
+      },
+      {
+        "hex": "#310E00",
+        "name": "Base44 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "brand",
+      "orange",
+      "warm"
+    ],
+    "confidence": "printed",
+    "source": "x.com/DevDsgn/status/2129130047193927795"
+  },
+  {
+    "id": "tines-purple",
+    "title": "Tines Purple",
+    "code": null,
+    "credit": "@DevDsgn",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F7F5FF",
+        "name": "Tines 50",
+        "role": null
+      },
+      {
+        "hex": "#EEECFF",
+        "name": "Tines 100",
+        "role": null
+      },
+      {
+        "hex": "#DED8FF",
+        "name": "Tines 200",
+        "role": null
+      },
+      {
+        "hex": "#C5B9FF",
+        "name": "Tines 300",
+        "role": null
+      },
+      {
+        "hex": "#A491EB",
+        "name": "Tines 400",
+        "role": null
+      },
+      {
+        "hex": "#846BD2",
+        "name": "Tines 500",
+        "role": null
+      },
+      {
+        "hex": "#5D38AE",
+        "name": "Tines 600",
+        "role": "primary"
+      },
+      {
+        "hex": "#4E2A97",
+        "name": "Tines 700",
+        "role": null
+      },
+      {
+        "hex": "#361472",
+        "name": "Tines 800",
+        "role": null
+      },
+      {
+        "hex": "#20004D",
+        "name": "Tines 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "brand",
+      "purple",
+      "lavender",
+      "cool"
+    ],
+    "confidence": "printed",
+    "source": "x.com/DevDsgn/status/2129130047193927795"
+  },
+  {
+    "id": "specimen-neutral",
+    "title": "Specimen Neutral",
+    "code": null,
+    "credit": "@DevDsgn",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#F7F7F7",
+        "name": "Neutral 50",
+        "role": null
+      },
+      {
+        "hex": "#EEEEEE",
+        "name": "Neutral 100",
+        "role": null
+      },
+      {
+        "hex": "#DEDEDE",
+        "name": "Neutral 200",
+        "role": null
+      },
+      {
+        "hex": "#C4C4C4",
+        "name": "Neutral 300",
+        "role": null
+      },
+      {
+        "hex": "#A1A1A1",
+        "name": "Neutral 400",
+        "role": null
+      },
+      {
+        "hex": "#808080",
+        "name": "Neutral 500",
+        "role": null
+      },
+      {
+        "hex": "#636363",
+        "name": "Neutral 600",
+        "role": null
+      },
+      {
+        "hex": "#484848",
+        "name": "Neutral 700",
+        "role": null
+      },
+      {
+        "hex": "#303030",
+        "name": "Neutral 800",
+        "role": null
+      },
+      {
+        "hex": "#1B1B1B",
+        "name": "Neutral 900",
+        "role": null
+      }
+    ],
+    "gradients": [],
+    "tags": [
+      "scale",
+      "brand",
+      "gray",
+      "neutral",
+      "monochrome"
+    ],
+    "confidence": "printed",
+    "source": "x.com/DevDsgn/status/2129130047193927795"
+  },
+  {
     "id": "magma",
     "title": "Magma",
     "code": null,
