@@ -1,0 +1,408 @@
+[
+ {
+  "source": "x.com/johnpricx/status/2129025463565639840",
+  "index": 0,
+  "title": "Deep Cool",
+  "code": null,
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#251D2D",
+    "name": "Deep Shadow",
+    "role": null
+   },
+   {
+    "hex": "#3B2837",
+    "name": "Shadow",
+    "role": null
+   },
+   {
+    "hex": "#543744",
+    "name": "Midtone",
+    "role": null
+   },
+   {
+    "hex": "#785350",
+    "name": "Light",
+    "role": null
+   },
+   {
+    "hex": "#A97766",
+    "name": "Highlight",
+    "role": null
+   },
+   {
+    "hex": "#8B4865",
+    "name": "Blush",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#251D2D",
+    "#3B2837",
+    "#543744",
+    "#785350",
+    "#A97766"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "skin",
+   "portrait",
+   "cool",
+   "purple",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2129025463565639840",
+  "index": 1,
+  "title": "Deep Warm",
+  "code": null,
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#302023",
+    "name": "Deep Shadow",
+    "role": null
+   },
+   {
+    "hex": "#50302E",
+    "name": "Shadow",
+    "role": null
+   },
+   {
+    "hex": "#734236",
+    "name": "Midtone",
+    "role": null
+   },
+   {
+    "hex": "#9C634D",
+    "name": "Light",
+    "role": null
+   },
+   {
+    "hex": "#CB8B69",
+    "name": "Highlight",
+    "role": null
+   },
+   {
+    "hex": "#A34D4A",
+    "name": "Blush",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#302023",
+    "#50302E",
+    "#734236",
+    "#9C634D",
+    "#CB8B69"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "skin",
+   "portrait",
+   "warm",
+   "brown",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2129025463565639840",
+  "index": 2,
+  "title": "Neutral Brown",
+  "code": null,
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#3F2C35",
+    "name": "Deep Shadow",
+    "role": null
+   },
+   {
+    "hex": "#624340",
+    "name": "Shadow",
+    "role": null
+   },
+   {
+    "hex": "#89604D",
+    "name": "Midtone",
+    "role": null
+   },
+   {
+    "hex": "#AE8164",
+    "name": "Light",
+    "role": null
+   },
+   {
+    "hex": "#D7A986",
+    "name": "Highlight",
+    "role": null
+   },
+   {
+    "hex": "#AD6862",
+    "name": "Blush",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#3F2C35",
+    "#624340",
+    "#89604D",
+    "#AE8164",
+    "#D7A986"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "skin",
+   "portrait",
+   "brown",
+   "neutral",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2129025463565639840",
+  "index": 3,
+  "title": "Golden Tan",
+  "code": null,
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#533839",
+    "name": "Deep Shadow",
+    "role": null
+   },
+   {
+    "hex": "#7B503C",
+    "name": "Shadow",
+    "role": null
+   },
+   {
+    "hex": "#AE784D",
+    "name": "Midtone",
+    "role": null
+   },
+   {
+    "hex": "#D69E68",
+    "name": "Light",
+    "role": null
+   },
+   {
+    "hex": "#F3C591",
+    "name": "Highlight",
+    "role": null
+   },
+   {
+    "hex": "#CB7460",
+    "name": "Blush",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#533839",
+    "#7B503C",
+    "#AE784D",
+    "#D69E68",
+    "#F3C591"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "skin",
+   "portrait",
+   "warm",
+   "gold",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2129025463565639840",
+  "index": 4,
+  "title": "Medium Olive",
+  "code": null,
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#474044",
+    "name": "Deep Shadow",
+    "role": null
+   },
+   {
+    "hex": "#6B5A4D",
+    "name": "Shadow",
+    "role": null
+   },
+   {
+    "hex": "#968264",
+    "name": "Midtone",
+    "role": null
+   },
+   {
+    "hex": "#BBAB83",
+    "name": "Light",
+    "role": null
+   },
+   {
+    "hex": "#E1D0A8",
+    "name": "Highlight",
+    "role": null
+   },
+   {
+    "hex": "#BD7D6F",
+    "name": "Blush",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#474044",
+    "#6B5A4D",
+    "#968264",
+    "#BBAB83",
+    "#E1D0A8"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "skin",
+   "portrait",
+   "muted",
+   "earthy",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2129025463565639840",
+  "index": 5,
+  "title": "Light Peach",
+  "code": null,
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#794C56",
+    "name": "Deep Shadow",
+    "role": null
+   },
+   {
+    "hex": "#AE706D",
+    "name": "Shadow",
+    "role": null
+   },
+   {
+    "hex": "#D5987C",
+    "name": "Midtone",
+    "role": null
+   },
+   {
+    "hex": "#EFB99B",
+    "name": "Light",
+    "role": null
+   },
+   {
+    "hex": "#FFE0C2",
+    "name": "Highlight",
+    "role": null
+   },
+   {
+    "hex": "#D77F79",
+    "name": "Blush",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#794C56",
+    "#AE706D",
+    "#D5987C",
+    "#EFB99B",
+    "#FFE0C2"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "skin",
+   "portrait",
+   "warm",
+   "orange",
+   "soft"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/johnpricx/status/2129025463565639840",
+  "index": 6,
+  "title": "Fair Rosy",
+  "code": null,
+  "credit": "@johnpricx",
+  "colors": [
+   {
+    "hex": "#89687E",
+    "name": "Deep Shadow",
+    "role": null
+   },
+   {
+    "hex": "#BC8792",
+    "name": "Shadow",
+    "role": null
+   },
+   {
+    "hex": "#DCA7AB",
+    "name": "Midtone",
+    "role": null
+   },
+   {
+    "hex": "#F0C6C2",
+    "name": "Light",
+    "role": null
+   },
+   {
+    "hex": "#FBE6DC",
+    "name": "Highlight",
+    "role": null
+   },
+   {
+    "hex": "#DC8B99",
+    "name": "Blush",
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#89687E",
+    "#BC8792",
+    "#DCA7AB",
+    "#F0C6C2",
+    "#FBE6DC"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "skin",
+   "portrait",
+   "cool",
+   "pink",
+   "soft"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]

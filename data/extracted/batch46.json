@@ -1,0 +1,517 @@
+[
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 0,
+  "title": "Hibiscus",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#FDE6EE",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#EC85A8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#CC3565",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#9C1C47",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#45071D",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FDE6EE",
+    "#EC85A8",
+    "#CC3565",
+    "#9C1C47",
+    "#45071D"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "tea",
+   "pink",
+   "red"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 1,
+  "title": "Saffron",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#FFF1D6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFCF73",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F39C1E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D0630C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6E2A05",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFF1D6",
+    "#FFCF73",
+    "#F39C1E",
+    "#D0630C",
+    "#6E2A05"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "spice",
+   "orange",
+   "yellow",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 2,
+  "title": "Matcha Tea",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#F1F4DC",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#CFE09A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8DB54A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#557A2A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#26380F",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F1F4DC",
+    "#CFE09A",
+    "#8DB54A",
+    "#557A2A",
+    "#26380F"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "tea",
+   "green"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 3,
+  "title": "Earl Grey",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#EEF0F4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C3C9D6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8A93A8",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#545D73",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#22283A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#EEF0F4",
+    "#C3C9D6",
+    "#8A93A8",
+    "#545D73",
+    "#22283A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "tea",
+   "gray",
+   "cool",
+   "muted"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 4,
+  "title": "Paprika",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#FDE3D9",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F3A183",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#DF5A35",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A8301C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#4A120A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FDE3D9",
+    "#F3A183",
+    "#DF5A35",
+    "#A8301C",
+    "#4A120A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "spice",
+   "red",
+   "orange",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 5,
+  "title": "Turmeric",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#FFF6CF",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#FFE26E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#F4BE1C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C98B0A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#5E3C03",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#FFF6CF",
+    "#FFE26E",
+    "#F4BE1C",
+    "#C98B0A",
+    "#5E3C03"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "spice",
+   "yellow",
+   "gold",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 6,
+  "title": "Hojicha",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#F3E6D6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#D9B48C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#A8724A",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#6E4228",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2E1A0F",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F3E6D6",
+    "#D9B48C",
+    "#A8724A",
+    "#6E4228",
+    "#2E1A0F"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "tea",
+   "brown",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 7,
+  "title": "Chai",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#F7EBDD",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#E5C29C",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C2905E",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8A5A33",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3C2414",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F7EBDD",
+    "#E5C29C",
+    "#C2905E",
+    "#8A5A33",
+    "#3C2414"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "tea",
+   "brown",
+   "warm",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 8,
+  "title": "Rooibos",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#F9E3D6",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#EAA884",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#C8673D",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#8E3A1F",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#3F160A",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#F9E3D6",
+    "#EAA884",
+    "#C8673D",
+    "#8E3A1F",
+    "#3F160A"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "tea",
+   "terracotta",
+   "warm"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/augustasdesign/status/2129024466353062194",
+  "index": 9,
+  "title": "Cardamom",
+  "code": null,
+  "credit": "@augustasdesign",
+  "colors": [
+   {
+    "hex": "#EEF2E4",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#CBD8B0",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#94AB72",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#5F7547",
+    "name": null,
+    "role": null
+   },
+   {
+    "hex": "#2B3720",
+    "name": null,
+    "role": null
+   }
+  ],
+  "gradients": [
+   [
+    "#EEF2E4",
+    "#CBD8B0",
+    "#94AB72",
+    "#5F7547",
+    "#2B3720"
+   ]
+  ],
+  "tags": [
+   "gradient",
+   "spice",
+   "green",
+   "muted",
+   "earthy"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]
