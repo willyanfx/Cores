@@ -15083,6 +15083,84 @@
     "source": "x.com/augustasdesign/status/2129024466353062194"
   },
   {
+    "id": "pantry-pairs",
+    "title": "Pantry Pairs",
+    "code": null,
+    "credit": "@cozyycabin",
+    "origin": "palette",
+    "colors": [
+      {
+        "hex": "#6B6F2D",
+        "name": "Olive Green",
+        "role": null
+      },
+      {
+        "hex": "#9B0047",
+        "name": "Fuchsia Flame",
+        "role": null
+      },
+      {
+        "hex": "#E8DCC6",
+        "name": "Almond Beige",
+        "role": null
+      },
+      {
+        "hex": "#0B1F44",
+        "name": "Night Sky",
+        "role": null
+      },
+      {
+        "hex": "#66033C",
+        "name": "Tyrian Purple",
+        "role": null
+      },
+      {
+        "hex": "#FFF1B5",
+        "name": "Buttermilk",
+        "role": null
+      },
+      {
+        "hex": "#868B32",
+        "name": "Olive Grove",
+        "role": null
+      },
+      {
+        "hex": "#FFEB93",
+        "name": "Lemon Meringue",
+        "role": null
+      }
+    ],
+    "gradients": [
+      [
+        "#6B6F2D",
+        "#9B0047"
+      ],
+      [
+        "#E8DCC6",
+        "#0B1F44"
+      ],
+      [
+        "#66033C",
+        "#FFF1B5"
+      ],
+      [
+        "#868B32",
+        "#FFEB93"
+      ]
+    ],
+    "tags": [
+      "olive",
+      "green",
+      "purple",
+      "yellow",
+      "navy",
+      "bold",
+      "earthy"
+    ],
+    "confidence": "printed",
+    "source": "x.com/cozyycabin/status/2129091928851353637"
+  },
+  {
     "id": "signal-combo",
     "title": "Signal Combo",
     "code": null,
