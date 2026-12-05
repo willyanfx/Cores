@@ -1,0 +1,1413 @@
+---
+import App from '../layouts/App.astro';
+import UiBench from '../components/UiBench.astro';
+
+const METHOD_TABS = [
+  { id: 'harmony', label: 'Harmony' },
+  { id: 'scale', label: 'Scale' },
+  { id: 'path', label: 'Path' },
+  { id: 'cosine', label: 'Cosine' },
+];
+---
+
+<App title="Generate · Cores" description="Make palettes from hue rules, tonal scales, curved paths or cosine waves, and try them on interface parts.">
+  <main class="wrap gn">
+    <header class="gn-head">
+      <div class="gn-title">
+        <h1>Generate</h1>
+        <p>Four ways to make a palette. Lock the colors you like, reroll the rest, and see them on real interface parts.</p>
+      </div>
+
+      <div class="gn-bar" role="toolbar" aria-label="Method and actions">
+        <div class="gn-seg" id="gn-method" role="radiogroup" aria-label="Method">
+          {
+            METHOD_TABS.map((m, i) => (
+              <button type="button" role="radio" data-method={m.id} aria-checked={i === 0 ? 'true' : 'false'}>
+                {m.label}
+              </button>
+            ))
+          }
+        </div>
+        <button type="button" class="gn-btn" id="gn-reroll" title="Reroll (Space)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 7.5A6 6 0 1 0 16 11" /><path d="M16 3.5v4h-4" /></svg>
+          <span>Reroll</span>
+        </button>
+        <button type="button" class="gn-btn" id="gn-link">Copy link</button>
+        <button type="button" class="gn-btn gn-primary" id="gn-use">Use as working palette</button>
+      </div>
+    </header>
+
+    <section class="gn-stage" aria-label="Palette">
+      <div class="gn-out">
+        <ol class="gn-swatches" id="gn-swatches" aria-label="Generated colors"></ol>
+        <div class="gn-blend" id="gn-blend" aria-hidden="true"></div>
+        <div class="gn-maps">
+          <figure class="gn-map">
+            <svg id="gn-wheel" viewBox="-110 -110 220 220" role="img" aria-label="Colors on the hue wheel"></svg>
+            <figcaption>Hue around, chroma out</figcaption>
+          </figure>
+          <figure class="gn-map">
+            <svg id="gn-lights" viewBox="0 0 220 220" role="img" aria-label="Lightness of each color"></svg>
+            <figcaption>OKLCH lightness, in order</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <aside class="gn-panel">
+        <h2 id="gn-name">Harmony</h2>
+        <p class="gn-blurb" id="gn-blurb"></p>
+        <div class="gn-params" id="gn-params"></div>
+        <div class="gn-actions">
+          <button type="button" class="gn-btn" id="gn-from" title="Start from the working palette's colors">From working palette</button>
+          <button type="button" class="gn-btn" id="gn-defaults">Reset</button>
+          <button type="button" class="gn-btn" id="gn-unlock" hidden>Unlock all</button>
+        </div>
+        <p class="gn-note">Space rerolls. Locked colors stay put. The link keeps the method, its settings and the locks.</p>
+      </aside>
+    </section>
+
+    <section class="gn-section" aria-labelledby="gn-try" id="bench">
+      <div class="gn-section-head">
+        <h2 id="gn-try">Try it on</h2>
+        <p>Light and dark grounds, inks and the lead color are picked from the palette. The checks show what it gives, with nothing adjusted to pass.</p>
+      </div>
+      <UiBench />
+    </section>
+
+    <section class="gn-section" aria-labelledby="gn-export">
+      <div class="gn-section-head">
+        <h2 id="gn-export">Export</h2>
+        <div class="gn-seg" id="gn-format" role="radiogroup" aria-label="Format">
+          <button type="button" role="radio" data-format="css" aria-checked="true">CSS</button>
+          <button type="button" role="radio" data-format="tailwind" aria-checked="false">Tailwind v4</button>
+          <button type="button" role="radio" data-format="json" aria-checked="false">Tokens JSON</button>
+        </div>
+      </div>
+      <div class="gn-code">
+        <pre id="gn-code-text"></pre>
+        <button type="button" class="gn-btn" id="gn-copy" data-copy="" data-label="code">Copy</button>
+      </div>
+    </section>
+  </main>
+</App>
+
+<script>
+  import { bench } from '../lib/bench';
+  import { brandRoles } from '../lib/brand';
+  import { formatOklch, inkOn, oklch, oklchToHex } from '../lib/color';
+  import {
+    COSINE_PRESETS,
+    DEFAULTS,
+    EASES,
+    LIMITS,
+    METHODS,
+    RULES,
+    cosineGradient,
+    decode,
+    encode,
+    harmonyChroma,
+    randomize,
+    run,
+    sanitize,
+    scaleNames,
+    type Method,
+    type Params,
+  } from '../lib/generate';
+  import { getWorking, onWorking, setWorking } from '../lib/working';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  const INFO: Record<Method, { name: string; blurb: string }> = {
+    harmony: {
+      name: 'Harmony',
+      blurb: 'Hue rules turned around a base color in OKLCH, so the colors sit at the same lightness and only the hue changes. Extra colors step lighter and darker.',
+    },
+    scale: {
+      name: 'Scale',
+      blurb: 'One color stretched into a ramp. Hue and chroma drift toward each end, so the light steps can warm up and the shadows cool down.',
+    },
+    path: {
+      name: 'Path',
+      blurb: 'Anchors joined by curves through OKLCH. Lightness, chroma and hue each follow their own easing, so a path can arc instead of running straight.',
+    },
+    cosine: {
+      name: 'Cosine',
+      blurb: 'Each RGB channel is a cosine wave, a + b·cos(2π(c·t + d)). Bias, amplitude, frequency and phase shape the whole gradient, and the palette samples it.',
+    },
+  };
+
+  // ---- State -----------------------------------------------------------------
+
+  const KEY = 'cores-create';
+  type Locks = Record<number, string>;
+  interface Stored {
+    method: Method;
+    params: Params;
+    locks: Record<Method, Locks>;
+  }
+  const emptyLocks = (): Record<Method, Locks> => ({ harmony: {}, scale: {}, path: {}, cosine: {} });
+
+  function load(): Stored {
+    const fresh: Stored = { method: 'harmony', params: structuredClone(DEFAULTS), locks: emptyLocks() };
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+      if (raw && typeof raw === 'object') {
+        if (METHODS.includes(raw.method)) fresh.method = raw.method;
+        for (const m of METHODS) fresh.params[m] = sanitize(m, raw.params?.[m]) as never;
+        for (const m of METHODS) {
+          const l = raw.locks?.[m];
+          if (l && typeof l === 'object')
+            for (const [k, v] of Object.entries(l))
+              if (/^\d+$/.test(k) && typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) fresh.locks[m][+k] = v;
+        }
+      }
+    } catch {}
+    // A shared link wins over what this browser last had.
+    const token = new URLSearchParams(location.search).get('g');
+    const shared = token ? decode(token) : null;
+    if (shared) {
+      fresh.method = shared.method;
+      fresh.params[shared.method] = shared.params as never;
+      fresh.locks[shared.method] = shared.locks;
+    }
+    return fresh;
+  }
+
+  const state = load();
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set(
+      'g',
+      encode({ method: state.method, params: state.params[state.method], locks: state.locks[state.method] }),
+    );
+    history.replaceState(null, '', url);
+  }
+
+  /** The method's colors with locked ones in place. */
+  function colors(): string[] {
+    const locks = state.locks[state.method];
+    return run(state.method, state.params).map((h, i) => locks[i] ?? h);
+  }
+
+  function names(n: number): string[] {
+    return state.method === 'scale' ? scaleNames(n) : Array.from({ length: n }, (_, i) => String(i + 1));
+  }
+
+  // ---- Controls ----------------------------------------------------------------
+
+  type Control =
+    | { kind: 'color'; key: string; label: string }
+    | { kind: 'range'; key: string; label: string; min: number; max: number; step: number; fmt?: (v: number) => string }
+    | { kind: 'seg'; key: string; label: string; options: readonly string[]; labels?: string[] }
+    | { kind: 'toggle'; key: string; label: string }
+    | { kind: 'anchors' }
+    | { kind: 'vec'; key: 'a' | 'b' | 'c' | 'd'; label: string; max: number }
+    | { kind: 'presets' };
+
+  const deg = (v: number) => `${Math.round(v)}°`;
+  const pct = (v: number) => `${Math.round(v * 100)}%`;
+  const easeLabels = ['Linear', 'Sine', 'Quad', 'Cubic', 'Out', 'Expo'];
+
+  const CONTROLS: Record<Method, Control[]> = {
+    harmony: [
+      { kind: 'color', key: 'base', label: 'Base' },
+      {
+        kind: 'seg',
+        key: 'rule',
+        label: 'Rule',
+        options: RULES,
+        labels: ['Mono', 'Analogous', 'Complement', 'Split', 'Triad', 'Square', 'Compound'],
+      },
+      { kind: 'range', key: 'count', label: 'Colors', min: LIMITS.count[0], max: LIMITS.count[1], step: 1 },
+      { kind: 'range', key: 'spread', label: 'Spread', min: 10, max: 60, step: 1, fmt: deg },
+      { kind: 'range', key: 'range', label: 'Light and dark step', min: 0, max: 0.35, step: 0.01, fmt: pct },
+      {
+        kind: 'range',
+        key: 'chroma',
+        label: 'Chroma',
+        min: 0,
+        max: 0.32,
+        step: 0.005,
+        fmt: (v) => {
+          // With Even on, show the chroma the colors actually get when the cap is lower.
+          const used = harmonyChroma({ ...state.params.harmony, chroma: v });
+          return used < v - 0.0005 ? `${v.toFixed(3)} → ${used.toFixed(3)}` : v.toFixed(3);
+        },
+      },
+      { kind: 'toggle', key: 'even', label: 'Even chroma across hues' },
+    ],
+    scale: [
+      { kind: 'color', key: 'base', label: 'Base' },
+      { kind: 'range', key: 'lighter', label: 'Lighter steps', min: 0, max: 10, step: 1 },
+      { kind: 'range', key: 'darker', label: 'Darker steps', min: 0, max: 10, step: 1 },
+      { kind: 'range', key: 'lightL', label: 'Lightest', min: 0.5, max: 0.99, step: 0.01, fmt: pct },
+      { kind: 'range', key: 'darkL', label: 'Darkest', min: 0.05, max: 0.5, step: 0.01, fmt: pct },
+      { kind: 'range', key: 'lightHue', label: 'Hue drift, light end', min: -90, max: 90, step: 1, fmt: deg },
+      { kind: 'range', key: 'darkHue', label: 'Hue drift, dark end', min: -90, max: 90, step: 1, fmt: deg },
+      { kind: 'range', key: 'lightChroma', label: 'Chroma, light end', min: 0, max: 2, step: 0.05, fmt: pct },
+      { kind: 'range', key: 'darkChroma', label: 'Chroma, dark end', min: 0, max: 2, step: 0.05, fmt: pct },
+    ],
+    path: [
+      { kind: 'anchors' },
+      { kind: 'range', key: 'steps', label: 'Colors per segment', min: LIMITS.steps[0], max: LIMITS.steps[1], step: 1 },
+      { kind: 'seg', key: 'easeL', label: 'Lightness easing', options: EASES, labels: easeLabels },
+      { kind: 'seg', key: 'easeC', label: 'Chroma easing', options: EASES, labels: easeLabels },
+      { kind: 'seg', key: 'easeH', label: 'Hue easing', options: EASES, labels: easeLabels },
+      { kind: 'range', key: 'lift', label: 'Lift mid-segment', min: -0.3, max: 0.3, step: 0.01, fmt: pct },
+      { kind: 'range', key: 'boost', label: 'Chroma boost mid-segment', min: 0, max: 0.15, step: 0.005, fmt: (v) => v.toFixed(3) },
+      { kind: 'range', key: 'shift', label: 'Turn every hue', min: 0, max: 360, step: 1, fmt: deg },
+      { kind: 'toggle', key: 'long', label: 'Long way round the wheel' },
+      { kind: 'toggle', key: 'closed', label: 'Close the loop' },
+    ],
+    cosine: [
+      { kind: 'presets' },
+      { kind: 'range', key: 'count', label: 'Colors', min: LIMITS.cosineCount[0], max: LIMITS.cosineCount[1], step: 1 },
+      { kind: 'vec', key: 'a', label: 'Bias (a)', max: 1 },
+      { kind: 'vec', key: 'b', label: 'Amplitude (b)', max: 1 },
+      { kind: 'vec', key: 'c', label: 'Frequency (c)', max: 2 },
+      { kind: 'vec', key: 'd', label: 'Phase (d)', max: 1 },
+    ],
+  };
+
+  const paramsEl = $('gn-params');
+  let uid = 0;
+  const cur = () => state.params[state.method] as unknown as Record<string, unknown>;
+
+  function set(key: string, value: unknown) {
+    cur()[key] = value;
+    // Re-check through sanitize so a control can never push a value out of range.
+    state.params[state.method] = sanitize(state.method, cur()) as never;
+    changed();
+  }
+
+  function colorField(value: string, onChange: (hex: string) => void, extra?: HTMLElement) {
+    const wrap = document.createElement('div');
+    wrap.className = 'gn-color';
+    const pick = document.createElement('input');
+    pick.type = 'color';
+    pick.value = value.toLowerCase();
+    pick.setAttribute('aria-label', 'Pick a color');
+    const text = document.createElement('input');
+    text.type = 'text';
+    text.value = value.toUpperCase();
+    text.spellcheck = false;
+    text.setAttribute('aria-label', 'Hex value');
+    pick.addEventListener('input', () => {
+      text.value = pick.value.toUpperCase();
+      onChange(pick.value.toUpperCase());
+    });
+    text.addEventListener('change', () => {
+      let v = text.value.trim();
+      if (!v.startsWith('#')) v = '#' + v;
+      if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + [...v.slice(1)].map((c) => c + c).join('');
+      if (!/^#[0-9a-f]{6}$/i.test(v)) {
+        text.value = pick.value.toUpperCase();
+        return;
+      }
+      pick.value = v.toLowerCase();
+      text.value = v.toUpperCase();
+      onChange(v.toUpperCase());
+    });
+    wrap.append(pick, text);
+    if (extra) wrap.append(extra);
+    return wrap;
+  }
+
+  function rangeRow(label: string, value: number, min: number, max: number, step: number, fmt: (v: number) => string, onInput: (v: number) => void) {
+    const id = `gn-p${uid++}`;
+    const row = document.createElement('div');
+    row.className = 'gn-param';
+    row.innerHTML = `<label class="gn-label" for="${id}"><span></span><output></output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" />`;
+    row.querySelector('span')!.textContent = label;
+    const input = row.querySelector('input')!;
+    const out = row.querySelector('output')!;
+    input.value = String(value);
+    out.textContent = fmt(value);
+    readouts.push(() => (out.textContent = fmt(+input.value)));
+    input.addEventListener('input', () => {
+      out.textContent = fmt(+input.value);
+      onInput(+input.value);
+    });
+    return row;
+  }
+
+  /** Readouts that depend on other settings (Chroma under Even), refreshed on every change. */
+  let readouts: (() => void)[] = [];
+
+  function buildParams() {
+    paramsEl.replaceChildren();
+    readouts = [];
+    const p = cur();
+    for (const c of CONTROLS[state.method]) {
+      if (c.kind === 'color') {
+        const row = document.createElement('div');
+        row.className = 'gn-param';
+        row.innerHTML = `<p class="gn-label"><span></span></p>`;
+        row.querySelector('span')!.textContent = c.label;
+        row.append(colorField(p[c.key] as string, (hex) => set(c.key, hex)));
+        paramsEl.append(row);
+      } else if (c.kind === 'range') {
+        paramsEl.append(rangeRow(c.label, p[c.key] as number, c.min, c.max, c.step, c.fmt ?? String, (v) => set(c.key, v)));
+      } else if (c.kind === 'seg') {
+        const id = `gn-p${uid++}`;
+        const row = document.createElement('div');
+        row.className = 'gn-param';
+        row.innerHTML = `<p class="gn-label" id="${id}"><span></span></p><div class="gn-seg gn-seg-sm" role="radiogroup" aria-labelledby="${id}"></div>`;
+        row.querySelector('span')!.textContent = c.label;
+        const seg = row.querySelector('.gn-seg')!;
+        c.options.forEach((opt, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('role', 'radio');
+          b.textContent = c.labels?.[i] ?? opt;
+          b.setAttribute('aria-checked', String(p[c.key] === opt));
+          b.addEventListener('click', () => {
+            seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+            set(c.key, opt);
+            syncSpread();
+          });
+          seg.append(b);
+        });
+        paramsEl.append(row);
+      } else if (c.kind === 'toggle') {
+        const row = document.createElement('label');
+        row.className = 'gn-toggle';
+        row.innerHTML = `<input type="checkbox" /><span></span>`;
+        row.querySelector('span')!.textContent = c.label;
+        const box = row.querySelector('input')!;
+        box.checked = !!p[c.key];
+        box.addEventListener('change', () => set(c.key, box.checked));
+        paramsEl.append(row);
+      } else if (c.kind === 'anchors') {
+        paramsEl.append(anchorsRow());
+      } else if (c.kind === 'presets') {
+        const row = document.createElement('div');
+        row.className = 'gn-param';
+        row.innerHTML = `<p class="gn-label"><span>Starting points</span></p><div class="gn-presets"></div>`;
+        const list = row.querySelector('.gn-presets')!;
+        for (const pr of COSINE_PRESETS) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'gn-preset';
+          b.title = pr.name;
+          b.setAttribute('aria-label', pr.name);
+          b.style.background = cosineGradient({ ...pr, count: 2 }, 12);
+          b.addEventListener('click', () => {
+            const { name: _, ...rest } = pr;
+            state.params.cosine = { ...state.params.cosine, ...structuredClone(rest) };
+            buildParams();
+            changed();
+          });
+          list.append(b);
+        }
+        paramsEl.append(row);
+      } else if (c.kind === 'vec') {
+        const group = document.createElement('fieldset');
+        group.className = 'gn-vec';
+        const legend = document.createElement('legend');
+        legend.className = 'gn-label';
+        legend.textContent = c.label;
+        group.append(legend);
+        const v = p[c.key] as number[];
+        ['R', 'G', 'B'].forEach((ch, i) => {
+          const row = rangeRow(ch, v[i], 0, c.max, 0.01, (x) => x.toFixed(2), (x) => {
+            const next = [...(cur()[c.key] as number[])];
+            next[i] = x;
+            set(c.key, next);
+          });
+          row.dataset.channel = ch;
+          group.append(row);
+        });
+        paramsEl.append(group);
+      }
+    }
+    syncSpread();
+  }
+
+  /** Spread only matters for the rules with a gap to set. */
+  function syncSpread() {
+    if (state.method !== 'harmony') return;
+    const rule = state.params.harmony.rule;
+    const used = rule === 'analogous' || rule === 'split' || rule === 'compound';
+    const row = [...paramsEl.querySelectorAll<HTMLElement>('.gn-param')].find((r) => r.querySelector('span')?.textContent === 'Spread');
+    if (!row) return;
+    row.toggleAttribute('data-off', !used);
+    row.querySelector('input')!.disabled = !used;
+  }
+
+  function anchorsRow() {
+    const row = document.createElement('div');
+    row.className = 'gn-param';
+    row.innerHTML = `<p class="gn-label"><span>Anchors</span></p><div class="gn-anchors"></div>`;
+    const list = row.querySelector('.gn-anchors')!;
+    const anchors = state.params.path.anchors;
+    anchors.forEach((hex, i) => {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'gn-x';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', `Remove anchor ${i + 1}`);
+      remove.disabled = anchors.length <= LIMITS.anchors[0];
+      remove.addEventListener('click', () => {
+        // Read the live list: a slider since this row was built may have replaced the params object.
+        state.params.path.anchors = state.params.path.anchors.filter((_, j) => j !== i);
+        state.locks.path = {};
+        buildParams();
+        changed();
+      });
+      list.append(
+        colorField(hex, (v) => {
+          state.params.path.anchors[i] = v;
+          changed();
+        }, remove),
+      );
+    });
+    if (anchors.length < LIMITS.anchors[1]) {
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'gn-btn gn-add';
+      add.textContent = '+ Add anchor';
+      add.addEventListener('click', () => {
+        const live = state.params.path.anchors;
+        const last = oklch(live[live.length - 1]);
+        state.params.path.anchors = [...live, oklchToHex(Math.max(0.2, last.l - 0.15), last.c, (last.h + 40) % 360)];
+        state.locks.path = {};
+        buildParams();
+        changed();
+      });
+      list.append(add);
+    }
+    return row;
+  }
+
+  // ---- Output ------------------------------------------------------------------
+
+  const swatchesEl = $('gn-swatches');
+  const blendEl = $('gn-blend');
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const svg = (tag: string, attrs: Record<string, string | number>) => {
+    const el = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  };
+
+  function renderSwatches(list: string[]) {
+    const locks = state.locks[state.method];
+    const labels = names(list.length);
+    // Long palettes wrap into two rows so every chip keeps room for its lock.
+    swatchesEl.style.setProperty('--n', String(list.length > 14 ? Math.ceil(list.length / 2) : list.length));
+    // Past seven colors the labels won't fit under the chips, so the hex moves inside, running up.
+    swatchesEl.toggleAttribute('data-dense', list.length > 7);
+    swatchesEl.replaceChildren(
+      ...list.map((hex, i) => {
+        const li = document.createElement('li');
+        li.className = 'gn-swatch';
+        li.style.setProperty('--c', hex);
+        li.style.setProperty('--on', inkOn(hex));
+        const locked = i in locks;
+        li.innerHTML = `
+          <button type="button" class="gn-chip" data-copy="${hex}" data-swatch="${hex}" data-label="${hex}" aria-label="Copy ${hex}"><span class="gn-in hex">${hex}</span></button>
+          <button type="button" class="gn-lock" aria-pressed="${locked}" aria-label="${locked ? 'Unlock' : 'Lock'} ${hex}">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="${locked ? 'M7 9V6.5a3 3 0 0 1 6 0V9' : 'M7 9V6.5a3 3 0 0 1 5.8-1.1'}"/></svg>
+          </button>
+          <span class="gn-meta"><b class="hex">${hex}</b><small>${labels[i]} · ${formatOklch(hex).replace(/^oklch\(|\)$/g, '')}</small></span>`;
+        li.querySelector('.gn-lock')!.addEventListener('click', () => {
+          if (i in locks) delete locks[i];
+          else locks[i] = hex;
+          changed();
+        });
+        return li;
+      }),
+    );
+    $('gn-unlock').hidden = Object.keys(locks).length === 0;
+  }
+
+  function renderBlend(list: string[]) {
+    blendEl.style.background =
+      state.method === 'cosine'
+        ? cosineGradient(state.params.cosine)
+        : `linear-gradient(90deg in oklab, ${list.join(', ')})`;
+  }
+
+  // The wheel's rim, drawn once: 72 slices of hue at a middling lightness.
+  const wheel = $('gn-wheel') as unknown as SVGSVGElement;
+  const rim = svg('g', {});
+  for (let i = 0; i < 72; i++) {
+    const a0 = ((i * 5 - 90) * Math.PI) / 180;
+    const a1 = (((i + 1) * 5 - 90) * Math.PI) / 180;
+    const r0 = 98;
+    const r1 = 104;
+    rim.append(
+      svg('path', {
+        d: `M${r0 * Math.cos(a0)} ${r0 * Math.sin(a0)}L${r1 * Math.cos(a0)} ${r1 * Math.sin(a0)}A${r1} ${r1} 0 0 1 ${r1 * Math.cos(a1)} ${r1 * Math.sin(a1)}L${r0 * Math.cos(a1)} ${r0 * Math.sin(a1)}Z`,
+        fill: oklchToHex(0.72, 0.13, i * 5),
+      }),
+    );
+  }
+  const dots = svg('g', {});
+  wheel.append(
+    svg('circle', { r: 32, class: 'gn-grid' }),
+    svg('circle', { r: 64, class: 'gn-grid' }),
+    svg('line', { x1: -96, y1: 0, x2: 96, y2: 0, class: 'gn-grid' }),
+    svg('line', { x1: 0, y1: -96, x2: 0, y2: 96, class: 'gn-grid' }),
+    rim,
+    dots,
+  );
+  // Chroma 0.32 reaches the rim.
+  const point = (hex: string) => {
+    const { c, h } = oklch(hex);
+    const r = (Math.min(c, 0.32) / 0.32) * 94;
+    const a = ((h - 90) * Math.PI) / 180;
+    return [r * Math.cos(a), r * Math.sin(a)];
+  };
+
+  function renderWheel(list: string[]) {
+    const pts = list.map(point);
+    dots.replaceChildren(
+      svg('polyline', { points: pts.map((p) => p.join(',')).join(' '), class: 'gn-trail' }),
+      ...list.map((hex, i) => svg('circle', { cx: pts[i][0], cy: pts[i][1], r: 7, fill: hex, class: 'gn-dot' })),
+    );
+  }
+
+  const lights = $('gn-lights') as unknown as SVGSVGElement;
+  function renderLights(list: string[]) {
+    const w = 200 / list.length;
+    lights.replaceChildren(
+      ...[0.25, 0.5, 0.75].map((l) => svg('line', { x1: 10, x2: 210, y1: 210 - l * 200, y2: 210 - l * 200, class: 'gn-grid' })),
+      ...list.map((hex, i) => {
+        const l = oklch(hex).l;
+        return svg('rect', { x: 10 + i * w + 1.5, y: 210 - l * 200, width: Math.max(1, w - 3), height: l * 200, rx: 3, fill: hex, class: 'gn-bar' });
+      }),
+    );
+  }
+
+  // ---- Bench -------------------------------------------------------------------
+
+  function renderBench(list: string[]) {
+    for (const mode of ['light', 'dark'] as const) {
+      const panel = document.querySelector<HTMLElement>(`[data-bench="${mode}"]`);
+      if (!panel) continue;
+      const b = bench(list, mode);
+      for (const [k, v] of Object.entries(b.vars)) panel.style.setProperty(k, v);
+      panel.querySelector('[data-badges]')!.replaceChildren(
+        ...list.map((hex) => {
+          const i = document.createElement('i');
+          i.style.background = hex;
+          return i;
+        }),
+      );
+      const heights = [0.55, 0.8, 0.4, 0.95, 0.65, 0.75, 0.5, 0.85, 0.6, 0.7, 0.45, 0.9];
+      panel.querySelector('[data-chart]')!.replaceChildren(
+        ...b.series.slice(0, 12).map((hex, i) => {
+          const bar = document.createElement('i');
+          bar.style.background = hex;
+          bar.style.height = `${heights[i % heights.length] * 100}%`;
+          return bar;
+        }),
+      );
+      panel.querySelector('[data-checks]')!.replaceChildren(
+        ...b.checks.map((c) => {
+          const li = document.createElement('li');
+          li.innerHTML = '<span></span><b></b>';
+          li.querySelector('span')!.textContent = c.label;
+          li.querySelector('b')!.textContent = `${c.ratio.toFixed(1)}:1`;
+          li.title = `Needs ${c.need}:1`;
+          if (c.ratio < c.need) li.setAttribute('data-fail', '');
+          return li;
+        }),
+      );
+    }
+  }
+
+  // ---- Export ------------------------------------------------------------------
+
+  let format: 'css' | 'tailwind' | 'json' = 'css';
+
+  function exportText(list: string[]): string {
+    const labels = names(list.length);
+    const prefix = state.method === 'scale' ? 'brand' : 'palette';
+    const comment = `/* ${INFO[state.method].name} palette from Cores */`;
+    if (format === 'json') {
+      const tokens = Object.fromEntries(labels.map((n, i) => [n, { $type: 'color', $value: list[i].toLowerCase() }]));
+      return JSON.stringify({ [prefix]: tokens }, null, 2);
+    }
+    const lines = labels.map((n, i) => `  --${format === 'tailwind' ? 'color-' : ''}${prefix}-${n}: ${list[i].toLowerCase()}; /* ${formatOklch(list[i])} */`);
+    return [comment, format === 'tailwind' ? '@theme {' : ':root {', ...lines, '}'].join('\n');
+  }
+
+  function renderExport(list: string[]) {
+    const text = exportText(list);
+    $('gn-code-text').textContent = text;
+    $('gn-copy').dataset.copy = text;
+  }
+
+  // ---- Wiring ------------------------------------------------------------------
+
+  function renderHead() {
+    const info = INFO[state.method];
+    $('gn-name').textContent = info.name;
+    $('gn-blurb').textContent = info.blurb;
+    document.querySelectorAll<HTMLElement>('#gn-method [data-method]').forEach((b) =>
+      b.setAttribute('aria-checked', String(b.dataset.method === state.method)),
+    );
+    $('gn-from').hidden = state.method === 'cosine';
+  }
+
+  function changed() {
+    readouts.forEach((r) => r());
+    const list = colors();
+    renderSwatches(list);
+    renderBlend(list);
+    renderWheel(list);
+    renderLights(list);
+    renderBench(list);
+    renderExport(list);
+    save();
+  }
+
+  function setMethod(m: Method) {
+    state.method = m;
+    renderHead();
+    buildParams();
+    changed();
+  }
+
+  document.querySelectorAll<HTMLElement>('#gn-method [data-method]').forEach((b) =>
+    b.addEventListener('click', () => setMethod(b.dataset.method as Method)),
+  );
+
+  document.querySelectorAll<HTMLElement>('#gn-format [data-format]').forEach((b) =>
+    b.addEventListener('click', () => {
+      format = b.dataset.format as typeof format;
+      document.querySelectorAll('#gn-format [data-format]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      renderExport(colors());
+    }),
+  );
+
+  function reroll() {
+    state.params = randomize(state.method, state.params, (Math.random() * 2 ** 32) >>> 0);
+    buildParams();
+    changed();
+  }
+  $('gn-reroll').addEventListener('click', reroll);
+
+  // A control reached by keyboard keeps Space for itself. One last clicked with the pointer gives
+  // it up, so Space still rerolls right after picking a tab or dragging a slider. (:focus-visible
+  // can't tell them apart: Chrome turns it on for the focused element as soon as a key is pressed.)
+  const CONTROL = 'button, a, input, [role=radio], [role=switch]';
+  let clicked: Element | null = null;
+  document.addEventListener('pointerdown', (e) => (clicked = (e.target as Element).closest(CONTROL)), true);
+  document.addEventListener('focusin', (e) => {
+    if (e.target !== clicked) clicked = null;
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== ' ' || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const t = ev.target;
+    if (t instanceof Element) {
+      if (t.closest('input[type=text], input[type=email], textarea, select, [contenteditable]')) return;
+      const ctl = t.closest<HTMLElement>(CONTROL);
+      if (ctl && ctl !== clicked) return;
+      // Drop focus so the keyup doesn't press the clicked control too.
+      ctl?.blur();
+    }
+    ev.preventDefault();
+    reroll();
+  });
+
+  $('gn-defaults').addEventListener('click', () => {
+    state.params[state.method] = structuredClone(DEFAULTS[state.method]) as never;
+    state.locks[state.method] = {};
+    buildParams();
+    changed();
+  });
+
+  $('gn-unlock').addEventListener('click', () => {
+    state.locks[state.method] = {};
+    changed();
+  });
+
+  // Seed the method from the working palette: its lead color, or its colors as anchors.
+  $('gn-from').addEventListener('click', () => {
+    const w = getWorking();
+    if (!w) return toast('Pick a working palette in the library first');
+    const lead = brandRoles(w.colors.map((hex) => ({ hex }))).primary;
+    if (state.method === 'harmony') state.params.harmony.base = lead;
+    else if (state.method === 'scale') state.params.scale.base = lead;
+    else if (state.method === 'path') {
+      const picked = [...new Set(w.colors)].slice(0, LIMITS.anchors[1]);
+      state.params.path.anchors = picked.length >= 2 ? picked.sort((a, b) => oklch(b).l - oklch(a).l) : state.params.path.anchors;
+    }
+    state.locks[state.method] = {};
+    buildParams();
+    changed();
+    toast(`Started from ${w.title}`, lead);
+  });
+  onWorking((w) => {
+    $('gn-from').toggleAttribute('data-off', !w);
+  });
+
+  $('gn-use').addEventListener('click', () => {
+    const list = [...new Set(colors())];
+    // Same shape the brand lab writes, so the lab and the studio both pick it up.
+    setWorking({ id: '', title: `Generated ${INFO[state.method].name.toLowerCase()}`, colors: list, edited: true });
+    toast('Now your working palette', list[0]);
+  });
+
+  $('gn-link').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast('Link copied');
+    } catch {
+      toast('Copy failed');
+    }
+  });
+
+  let timer: number | undefined;
+  function toast(msg: string, hex?: string) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.querySelector('span')!.textContent = msg;
+    const sw = el.querySelector('i') as HTMLElement;
+    sw.style.display = hex ? '' : 'none';
+    if (hex) sw.style.background = hex;
+    el.setAttribute('data-show', '');
+    clearTimeout(timer);
+    timer = window.setTimeout(() => el.removeAttribute('data-show'), 1600);
+  }
+
+  // The bench switch flips like a real one.
+  document.querySelectorAll<HTMLElement>('.b-switch').forEach((s) => {
+    const flip = () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'));
+    s.addEventListener('click', flip);
+    s.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flip();
+      }
+    });
+  });
+  document.querySelectorAll<HTMLAnchorElement>('.b-link').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+
+  setMethod(state.method);
+</script>
+
+<style>
+  .gn {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    padding-block: 1.75rem 4rem;
+  }
+
+  .gn-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .gn-title h1 {
+    font-size: var(--step-3);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .gn-title p {
+    margin-top: 0.35rem;
+    max-width: 46ch;
+    color: var(--muted);
+  }
+
+  .gn-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .gn-seg,
+  .gn-params :global(.gn-seg) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 10px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .gn-params :global(.gn-seg) {
+    align-self: flex-start;
+    background: var(--ground);
+  }
+
+  .gn-seg button,
+  .gn-params :global(.gn-seg button) {
+    padding: 0.4rem 0.75rem;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .gn-params :global(.gn-seg button) {
+    padding: 0.3rem 0.6rem;
+  }
+
+  .gn-seg button:hover,
+  .gn-params :global(.gn-seg button:hover) {
+    color: var(--ink);
+  }
+
+  .gn-seg button[aria-checked='true'],
+  .gn-params :global(.gn-seg button[aria-checked='true']) {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .gn-btn,
+  .gn-params :global(.gn-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    border-radius: 9px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    font-size: var(--step--1);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .gn-btn:hover,
+  .gn-params :global(.gn-btn:hover) {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  .gn-btn[hidden] {
+    display: none;
+  }
+
+  .gn-btn[data-off] {
+    opacity: 0.5;
+  }
+
+  .gn-btn svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gn-primary {
+    background: var(--ink);
+    color: var(--ground);
+    box-shadow: none;
+  }
+
+  .gn-primary:hover {
+    box-shadow: 0 0 0 2px var(--rule);
+  }
+
+  /* Stage */
+  .gn-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .gn-out {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .gn-swatches {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gn-swatches :global(.gn-swatch) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .gn-swatches :global(.gn-chip) {
+    height: clamp(9rem, 26vw, 17rem);
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+    cursor: copy;
+    transition: transform 120ms ease;
+  }
+
+  .gn-swatches :global(.gn-chip) {
+    position: relative;
+  }
+
+  .gn-swatches :global(.gn-in) {
+    display: none;
+  }
+
+  .gn-swatches[data-dense] :global(.gn-in) {
+    position: absolute;
+    bottom: 0.6rem;
+    left: 50%;
+    display: block;
+    color: var(--on);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transform: translateX(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+  }
+
+  .gn-swatches[data-dense] :global(.gn-meta) {
+    display: none;
+  }
+
+  .gn-swatches[data-dense] :global(.gn-lock) {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .gn-swatches :global(.gn-chip:hover) {
+    transform: translateY(-2px);
+  }
+
+  .gn-swatches :global(.gn-lock) {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--on);
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity 120ms ease,
+      background-color 120ms ease;
+  }
+
+  .gn-swatches :global(.gn-swatch:hover .gn-lock),
+  .gn-swatches :global(.gn-lock:focus-visible),
+  .gn-swatches :global(.gn-lock[aria-pressed='true']) {
+    opacity: 1;
+  }
+
+  .gn-swatches :global(.gn-lock[aria-pressed='true']) {
+    background: var(--on);
+    color: var(--c);
+  }
+
+  .gn-swatches :global(.gn-lock svg) {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gn-swatches :global(.gn-meta) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .gn-swatches :global(.gn-meta b) {
+    overflow: hidden;
+    font-size: var(--step--1);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gn-swatches :global(.gn-meta small) {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gn-blend {
+    height: 2.75rem;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+
+  .gn-maps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+  }
+
+  .gn-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1rem;
+    border-radius: 18px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .gn-map svg {
+    width: min(100%, 15rem);
+    height: auto;
+    overflow: visible;
+  }
+
+  .gn-map figcaption {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .gn-map :global(.gn-grid) {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .gn-map :global(.gn-trail) {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.25;
+    stroke-dasharray: 3 3;
+  }
+
+  .gn-map :global(.gn-dot) {
+    stroke: var(--raised);
+    stroke-width: 2.5;
+  }
+
+  .gn-map :global(.gn-bar) {
+    stroke: rgb(0 0 0 / 0.08);
+  }
+
+  /* Panel */
+  .gn-panel {
+    position: sticky;
+    top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    padding: 1.25rem;
+    border-radius: 18px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .gn-panel h2 {
+    font-size: var(--step-2);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .gn-blurb {
+    margin-top: -0.6rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .gn-params {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--rule);
+  }
+
+  .gn-params :global(.gn-param) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .gn-params :global(.gn-param[data-off]) {
+    opacity: 0.45;
+  }
+
+  .gn-params :global(.gn-label) {
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .gn-params :global(output) {
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gn-params :global(input[type='range']) {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--ink);
+  }
+
+  .gn-params :global(.gn-color) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .gn-params :global(input[type='color']) {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    cursor: pointer;
+  }
+
+  .gn-params :global(input[type='color']::-webkit-color-swatch-wrapper) {
+    padding: 0;
+  }
+
+  .gn-params :global(input[type='color']::-webkit-color-swatch) {
+    border: 0;
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  }
+
+  .gn-params :global(input[type='text']) {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.6rem;
+    border: 0;
+    border-radius: 9px;
+    background: var(--ground);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+  }
+
+  .gn-params :global(.gn-anchors) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .gn-params :global(.gn-x) {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .gn-params :global(.gn-x:hover:not(:disabled)) {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .gn-params :global(.gn-x:disabled) {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .gn-params :global(.gn-add) {
+    align-self: flex-start;
+  }
+
+  .gn-params :global(.gn-toggle) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+
+  .gn-params :global(.gn-toggle input) {
+    margin: 0;
+    accent-color: var(--ink);
+  }
+
+  .gn-params :global(.gn-vec) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .gn-params :global(.gn-vec .gn-param) {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .gn-params :global(.gn-vec .gn-param .gn-label) {
+    font-size: 0.75rem;
+  }
+
+  .gn-params :global(.gn-vec [data-channel='R'] input) {
+    accent-color: #d83a3a;
+  }
+
+  .gn-params :global(.gn-vec [data-channel='G'] input) {
+    accent-color: #2f9e4f;
+  }
+
+  .gn-params :global(.gn-vec [data-channel='B'] input) {
+    accent-color: #3a6fd8;
+  }
+
+  .gn-params :global(.gn-presets) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr));
+    gap: 0.35rem;
+  }
+
+  .gn-params :global(.gn-preset) {
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  }
+
+  .gn-params :global(.gn-preset:hover) {
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  .gn-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .gn-note {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  /* Sections */
+  .gn-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .gn-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+  }
+
+  .gn-section-head h2 {
+    font-size: var(--step-2);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .gn-section-head p {
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .gn-code {
+    position: relative;
+  }
+
+  .gn-code pre {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    border-radius: 14px;
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .gn-code .gn-btn {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+
+  @media (max-width: 860px) {
+    .gn-stage {
+      grid-template-columns: 1fr;
+    }
+
+    .gn-panel {
+      position: static;
+      max-height: none;
+    }
+
+    .gn-swatches {
+      grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    }
+
+    .gn-swatches :global(.gn-chip) {
+      height: 6.5rem;
+    }
+  }
+
+  /* No hover on touch screens, so the lock is always there. */
+  @media (hover: none) {
+    .gn-swatches :global(.gn-lock) {
+      opacity: 1;
+    }
+  }
+</style>

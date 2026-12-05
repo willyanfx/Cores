@@ -134,6 +134,33 @@ export function oklchToHex(l: number, c: number, h: number): string {
   }
 }
 
+/** Whether an OKLCH color fits in sRGB without clipping. */
+export function inGamut(l: number, c: number, h: number): boolean {
+  const rad = (h * Math.PI) / 180;
+  const A = c * Math.cos(rad);
+  const B = c * Math.sin(rad);
+  const l_ = (l + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+  const m_ = (l - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+  const s_ = (l - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  return [
+    4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
+    -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
+    -0.0041960863 * l_ - 0.7034186147 * m_ + 1.707614701 * s_,
+  ].every((v) => v >= -0.0005 && v <= 1.0005);
+}
+
+/** The most chroma sRGB holds at this lightness and hue. */
+export function maxChroma(l: number, h: number): number {
+  let lo = 0;
+  let hi = 0.4;
+  for (let i = 0; i < 16; i++) {
+    const mid = (lo + hi) / 2;
+    if (inGamut(l, mid, h)) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
+
 /** Mix two colors in OKLab, t = 0 gives `a`, 1 gives `b`. */
 export function mix(a: string, b: string, t: number): string {
   const x = oklch(a);
