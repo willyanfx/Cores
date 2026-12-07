@@ -334,7 +334,7 @@ const GROUPS: { label: string; items: { key: keyof typeof ICONS; label: string; 
   .app-group-label {
     padding: 0 0.6rem 0.35rem;
     color: var(--muted);
-    font-size: 0.6875rem;
+    font-size: var(--step--2);
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -348,7 +348,7 @@ const GROUPS: { label: string; items: { key: keyof typeof ICONS; label: string; 
     padding: 0.35rem 0.6rem;
     border-radius: 8px;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: var(--step-0);
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
@@ -421,7 +421,7 @@ const GROUPS: { label: string; items: { key: keyof typeof ICONS; label: string; 
 
   .app-working-title {
     font-weight: 700;
-    font-size: 0.9375rem;
+    font-size: var(--step-0);
     line-height: 1.25;
   }
 
@@ -514,13 +514,18 @@ const GROUPS: { label: string; items: { key: keyof typeof ICONS; label: string; 
       grid-template-columns: minmax(0, 1fr);
     }
 
+    /* Two rows: the mark and working palette on top, every destination below.
+       Six links and the strip don't fit one row at 375px, and a hidden
+       sideways scroll left Brand studio and Design system out of sight. */
     .app-side {
       position: relative;
       height: auto;
       flex-direction: row;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.6rem 1rem;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      padding: 0.6rem 1rem 0.5rem;
       overflow: visible;
       border-right: 0;
       border-bottom: 1px solid var(--rule);
@@ -534,12 +539,11 @@ const GROUPS: { label: string; items: { key: keyof typeof ICONS; label: string; 
     }
 
     .app-nav {
-      flex: 1;
-      min-width: 0;
+      order: 3;
+      flex: 1 1 100%;
       flex-direction: row;
-      gap: 2px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .app-nav ul {
@@ -551,12 +555,19 @@ const GROUPS: { label: string; items: { key: keyof typeof ICONS; label: string; 
       padding: 0.35rem 0.55rem;
     }
 
+    /* Icons only: the filled pill marks the current page, and its heading names it.
+       Labels stay in the accessibility tree; the count badge goes. */
     .app-link .app-label {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
-    .app-link[aria-current='page'] .app-label:not(.app-badge) {
-      display: inline;
+    .app-link .app-badge {
+      display: none;
     }
 
     .app-working {

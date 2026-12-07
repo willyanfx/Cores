@@ -9,6 +9,7 @@
   --font: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale: 1.25 (major third) from a 16px base */
+  --step--2: 0.64rem;
   --step--1: 0.8125rem;
   --step-0: 1rem;
   --step-1: 1.25rem;

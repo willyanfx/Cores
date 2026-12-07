@@ -739,7 +739,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
   .fx-pal-text small {
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: var(--step--1);
   }
 
   /* Stage */
@@ -801,7 +801,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     gap: 1rem;
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 0.75rem;
+    font-size: var(--step--1);
   }
 
   .fx-panel h2 {
@@ -814,7 +814,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .fx-blurb {
     margin-top: -0.6rem;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: var(--step-0);
   }
 
   .fx-params {
@@ -875,7 +875,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .fx-params :global(output) {
     color: var(--ink);
     font-family: var(--mono);
-    font-size: 0.75rem;
+    font-size: var(--step--1);
     font-variant-numeric: tabular-nums;
   }
 
@@ -927,7 +927,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .fx-note {
     margin-top: -0.4rem;
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: var(--step--1);
   }
 
   /* Gallery: tall instrument cards, dark in both themes */
@@ -978,13 +978,13 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     display: flex;
     justify-content: space-between;
     color: #8a8a90;
-    font-size: 0.625rem;
+    font-size: var(--step--2);
   }
 
   .fx-card-name {
     margin-top: 0.35rem;
     font-family: var(--font);
-    font-size: 1.375rem;
+    font-size: var(--step-1);
     font-weight: 500;
     letter-spacing: -0.03em;
     line-height: 1.1;
@@ -992,7 +992,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
   .fx-card-tag {
     color: #8a8a90;
-    font-size: 0.625rem;
+    font-size: var(--step--2);
   }
 
   .fx-thumb {
@@ -1007,7 +1007,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
   .fx-card-label {
     color: #6c6c72;
-    font-size: 0.5625rem;
+    font-size: var(--step--2);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -1016,7 +1016,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     display: flex;
     flex-direction: column;
     gap: 0.1rem;
-    font-size: 0.6875rem;
+    font-size: var(--step--2);
   }
 
   .fx-card-params > span {
