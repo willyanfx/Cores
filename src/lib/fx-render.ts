@@ -1,11 +1,12 @@
-import { EFFECTS, GLYPHS, VERTEX, fragmentSource, rgb01, type Effect, type Inks } from './effects';
+import { BLEND_FRAGMENT, EFFECTS, GLYPHS, VERTEX, fragmentSource, rgb01, type Effect, type Inks } from './effects';
 import { BANDS, SHAPE, SIZE, logoRamp } from './logo';
 import { oklch } from './color';
 
 /**
  * Browser-side runner for the effects page. One WebGL context draws every effect;
- * each view copies its frame out to its own 2D canvas, so ten live thumbnails cost
- * one context, not ten. Client-side only.
+ * each view copies its frame out to its own 2D canvas, so a gallery of live
+ * thumbnails costs one context, not one each. Layers render to textures and feed
+ * the next layer, with the last pass drawn to screen. Client-side only.
  */
 
 /** Source frames are drawn at this size (4:5), the same shape as every view. */
@@ -20,6 +21,35 @@ interface Program {
 }
 
 const UNIFORMS = ['uTex', 'uGlyphs', 'uRes', 'uTime', 'uInk', 'uN', 'uPaper', 'uInkA', 'uInkB', 'uP'];
+const BLEND_UNIFORMS = ['uBase', 'uTop', 'uRes', 'uMix', 'uMode'];
+
+interface Target {
+  tex: WebGLTexture;
+  fb: WebGLFramebuffer;
+}
+
+/** One layer as the renderer needs it. `blend` indexes BLENDS; `mix` is 0–1. */
+export interface RenderLayer {
+  effect: Effect;
+  values: number[];
+  mix: number;
+  blend: number;
+}
+
+function link(gl: WebGLRenderingContext, vs: WebGLShader, fs: WebGLShader, label: string, uniforms: string[]): Program | null {
+  const prog = gl.createProgram()!;
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.bindAttribLocation(prog, 0, 'aPos');
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.error(`[effects] ${label} failed to link:\n${gl.getProgramInfoLog(prog)}`);
+    return null;
+  }
+  const loc: Program['loc'] = {};
+  for (const u of uniforms) loc[u] = gl.getUniformLocation(prog, u === 'uInk' ? 'uInk[0]' : u);
+  return { prog, loc };
+}
 
 function compile(gl: WebGLRenderingContext, type: number, source: string, label: string): WebGLShader | null {
   const sh = gl.createShader(type)!;
@@ -74,6 +104,8 @@ export class FxRenderer {
   readonly canvas: HTMLCanvasElement;
   private gl: WebGLRenderingContext;
   private programs = new Map<string, Program>();
+  private blendProg: Program | null = null;
+  private targets = new Map<string, Target[]>();
   private srcTex: WebGLTexture;
   private glyphTex: WebGLTexture;
   private inks: Inks | null = null;
@@ -92,20 +124,11 @@ export class FxRenderer {
     const vs = compile(gl, gl.VERTEX_SHADER, VERTEX, 'vertex shader');
     for (const e of EFFECTS) {
       const fs = compile(gl, gl.FRAGMENT_SHADER, fragmentSource(e), e.name);
-      if (!vs || !fs) continue;
-      const prog = gl.createProgram()!;
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.bindAttribLocation(prog, 0, 'aPos');
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        console.error(`[effects] ${e.name} failed to link:\n${gl.getProgramInfoLog(prog)}`);
-        continue;
-      }
-      const loc: Program['loc'] = {};
-      for (const u of UNIFORMS) loc[u] = gl.getUniformLocation(prog, u === 'uInk' ? 'uInk[0]' : u);
-      this.programs.set(e.id, { prog, loc });
+      const prog = vs && fs ? link(gl, vs, fs, e.name, UNIFORMS) : null;
+      if (prog) this.programs.set(e.id, prog);
     }
+    const bfs = compile(gl, gl.FRAGMENT_SHADER, BLEND_FRAGMENT, 'layer blend');
+    this.blendProg = vs && bfs ? link(gl, vs, bfs, 'layer blend', BLEND_UNIFORMS) : null;
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
@@ -123,7 +146,7 @@ export class FxRenderer {
   }
 
   get ready() {
-    return this.programs.size === EFFECTS.length;
+    return this.programs.size === EFFECTS.length && !!this.blendProg;
   }
 
   setInks(inks: Inks) {
@@ -145,18 +168,111 @@ export class FxRenderer {
     }
   }
 
-  /** Renders `effect` at w×h and copies it onto `out` (sized to match). */
+  /**
+   * Three w×h render targets per size: two to ping-pong layer outputs and one for an
+   * effect's raw output while it is blended. Kept per size, so the stage, the cards
+   * and a PNG export each reuse their own; the oldest size is dropped past four.
+   */
+  private targetsFor(w: number, h: number): Target[] {
+    const key = `${w}x${h}`;
+    const hit = this.targets.get(key);
+    if (hit) {
+      this.targets.delete(key);
+      this.targets.set(key, hit);
+      return hit;
+    }
+    const gl = this.gl;
+    const made = Array.from({ length: 3 }, () => {
+      const tex = texture(gl);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      const fb = gl.createFramebuffer()!;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      return { tex, fb };
+    });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    this.targets.set(key, made);
+    while (this.targets.size > 4) {
+      const [oldest, list] = this.targets.entries().next().value!;
+      for (const t of list) {
+        gl.deleteFramebuffer(t.fb);
+        gl.deleteTexture(t.tex);
+      }
+      this.targets.delete(oldest);
+    }
+    return made;
+  }
+
+  /** Renders `effect` alone at w×h and copies it onto `out` (sized to match). */
   draw(effect: Effect, values: number[], w: number, h: number, time: number, out: CanvasRenderingContext2D) {
-    const prog = this.programs.get(effect.id);
-    if (!prog || !this.inks) return;
+    this.drawStack([{ effect, values, mix: 1, blend: 0 }], w, h, time, out);
+  }
+
+  /**
+   * Renders a stack of layers at w×h, top to bottom: each effect reads the result of
+   * the one before (the first reads the source), is blended over it, and the last
+   * pass lands on screen to be copied onto `out`. An empty stack shows the source.
+   */
+  drawStack(layers: RenderLayer[], w: number, h: number, time: number, out: CanvasRenderingContext2D) {
+    if (!this.inks || !this.blendProg) return;
     const gl = this.gl;
     this.fit(w, h);
     gl.viewport(0, 0, w, h);
+    const live = layers.filter((l) => this.programs.has(l.effect.id) && l.mix > 0);
+    if (!live.length) {
+      this.blend(this.srcTex, this.srcTex, 0, 0, w, h, null);
+      out.drawImage(this.canvas, 0, this.canvas.height - h, w, h, 0, 0, w, h);
+      return;
+    }
+    const [a, b, tmp] = this.targetsFor(w, h);
+    let input = this.srcTex;
+    let next = a;
+
+    live.forEach((l, i) => {
+      const last = i === live.length - 1;
+      const dest = last ? null : next;
+      if (l.blend === 0 && l.mix >= 1) this.pass(l, input, w, h, time, dest);
+      else {
+        this.pass(l, input, w, h, time, tmp);
+        this.blend(input, tmp.tex, l.mix, l.blend, w, h, dest);
+      }
+      if (dest) {
+        input = dest.tex;
+        next = dest === a ? b : a;
+      }
+    });
+    // The view sits in the bottom-left of the drawing buffer, which is the bottom of the image.
+    out.drawImage(this.canvas, 0, this.canvas.height - h, w, h, 0, 0, w, h);
+  }
+
+  private blend(base: WebGLTexture, top: WebGLTexture, mixAmt: number, mode: number, w: number, h: number, dest: Target | null) {
+    const gl = this.gl;
+    const { prog, loc } = this.blendProg!;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, dest?.fb ?? null);
+    gl.useProgram(prog);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, base);
+    gl.uniform1i(loc.uBase, 0);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, top);
+    gl.uniform1i(loc.uTop, 1);
+    gl.uniform2f(loc.uRes, w, h);
+    gl.uniform1f(loc.uMix, mixAmt);
+    gl.uniform1f(loc.uMode, mode);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /** One effect, reading `input`, drawn into `dest` (or the screen). */
+  private pass(layer: RenderLayer, input: WebGLTexture, w: number, h: number, time: number, dest: Target | null) {
+    const prog = this.programs.get(layer.effect.id)!;
+    const gl = this.gl;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, dest?.fb ?? null);
     gl.useProgram(prog.prog);
     const { loc } = prog;
-    const inks = this.inks;
+    const inks = this.inks!;
+    const values = layer.values;
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, this.srcTex);
+    gl.bindTexture(gl.TEXTURE_2D, input);
     gl.uniform1i(loc.uTex, 0);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, this.glyphTex);
@@ -171,8 +287,6 @@ export class FxRenderer {
     const v = [...values, 0, 0, 0, 0].slice(0, 4);
     gl.uniform4f(loc.uP, v[0], v[1], v[2], v[3]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    // The view sits in the bottom-left of the drawing buffer, which is the bottom of the image.
-    out.drawImage(this.canvas, 0, this.canvas.height - h, w, h, 0, 0, w, h);
   }
 }
 
