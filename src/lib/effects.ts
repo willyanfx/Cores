@@ -294,6 +294,151 @@ void main() {
 }`,
   },
   {
+    id: 'materials',
+    name: 'Materials',
+    tag: 'glass & metal panes',
+    blurb:
+      'A pane laid over the image in one of ten CSS materials, from clear glass to brushed aluminium: backdrop blur, tint, border and inset light. Recipes after @volkanakielle.',
+    inks: 'source',
+    params: [
+      p('material', 'Material', 0, 9, 1, 1, ['Clear', 'Frosted', 'Liquid', 'Satin', 'Smoked', 'Amber', 'Pearl', 'Obsidian', 'Chrome', 'Aluminium']),
+      p('size', 'Size', 0.3, 0.9, 0.01, 0.56),
+      p('radius', 'Radius', 0, 160, 1, 56),
+      p('ink', 'Ink', 0, 1, 0.01, 0),
+    ],
+    // Each material is its CSS recipe: backdrop blur and saturate, a background (flat or a
+    // gradient, kept premultiplied like CSS), inset box-shadows, then a 1px border. Lengths are
+    // reference pixels, so a 24px blur is 24px on a 900px-tall frame.
+    body: /* glsl */ `
+vec4 mSt[5];
+float mPos[5];
+float mBlur, mSat, mAng, mBorder, mHiA, mHiY, mHiB, mLoA, mLoY, mLoB, mGlowA, mGlowB, mOpaque, mBrushed;
+
+vec4 hx(float r, float g, float b, float a) { return vec4(vec3(r, g, b) * (a / 255.0) / 255.0, a / 255.0); }
+void solid(vec4 c) { for (int k = 0; k < 5; k++) { mSt[k] = c; mPos[k] = float(k) / 4.0; } }
+void three(vec4 a, vec4 b, float pb, vec4 c) {
+  mSt[0] = a; mPos[0] = 0.0; mSt[1] = b; mPos[1] = pb;
+  mSt[2] = c; mPos[2] = 1.0; mSt[3] = c; mPos[3] = 1.0; mSt[4] = c; mPos[4] = 1.0;
+}
+
+void setMaterial(float m) {
+  mBlur = 0.0; mSat = 1.0; mAng = 180.0; mBorder = 0.0;
+  mHiA = 0.0; mHiY = 0.0; mHiB = 0.0; mLoA = 0.0; mLoY = 0.0; mLoB = 0.0;
+  mGlowA = 0.0; mGlowB = 0.0; mOpaque = 0.0; mBrushed = 0.0;
+  if (m < 0.5) {        // Clear
+    solid(hx(255.0, 255.0, 255.0, 10.0)); mBlur = 2.0; mBorder = 179.0 / 255.0; mHiA = 1.0; mHiY = 1.0;
+  } else if (m < 1.5) { // Frosted
+    solid(hx(255.0, 255.0, 255.0, 89.0)); mBlur = 24.0; mSat = 1.4; mBorder = 140.0 / 255.0;
+  } else if (m < 2.5) { // Liquid
+    solid(hx(255.0, 255.0, 255.0, 15.0)); mBlur = 4.0; mSat = 1.8;
+    mHiA = 230.0 / 255.0; mHiY = 2.0; mHiB = 1.0;
+    mLoA = 89.0 / 255.0; mLoY = -2.0; mLoB = 1.0;
+    mGlowA = 89.0 / 255.0; mGlowB = 28.0;
+  } else if (m < 3.5) { // Satin
+    solid(hx(250.0, 249.0, 246.0, 140.0)); mBlur = 48.0; mBorder = 102.0 / 255.0;
+  } else if (m < 4.5) { // Smoked
+    solid(hx(20.0, 20.0, 19.0, 115.0)); mBlur = 16.0; mSat = 1.2; mBorder = 36.0 / 255.0;
+  } else if (m < 5.5) { // Amber
+    solid(hx(229.0, 82.0, 40.0, 56.0)); mBlur = 18.0; mSat = 1.6; mBorder = 89.0 / 255.0;
+  } else if (m < 6.5) { // Pearl
+    three(hx(255.0, 255.0, 255.0, 166.0), hx(236.0, 232.0, 244.0, 89.0), 0.45, hx(232.0, 242.0, 238.0, 115.0));
+    mAng = 140.0; mBlur = 28.0;
+  } else if (m < 7.5) { // Obsidian
+    three(hx(255.0, 255.0, 255.0, 41.0), hx(10.0, 10.0, 10.0, 184.0), 0.4, hx(10.0, 10.0, 10.0, 184.0));
+    mAng = 165.0; mBlur = 10.0; mHiA = 89.0 / 255.0; mHiY = 1.0;
+  } else if (m < 8.5) { // Chrome
+    mSt[0] = hx(247.0, 247.0, 245.0, 255.0); mPos[0] = 0.0;
+    mSt[1] = hx(156.0, 152.0, 151.0, 255.0); mPos[1] = 0.36;
+    mSt[2] = hx(237.0, 237.0, 234.0, 255.0); mPos[2] = 0.5;
+    mSt[3] = hx(85.0, 84.0, 79.0, 255.0); mPos[3] = 0.64;
+    mSt[4] = hx(212.0, 211.0, 207.0, 255.0); mPos[4] = 1.0;
+    mOpaque = 1.0; mHiA = 1.0; mHiY = 1.0;
+  } else {              // Aluminium
+    three(hx(217.0, 217.0, 214.0, 255.0), hx(183.0, 182.0, 178.0, 255.0), 0.55, hx(207.0, 206.0, 202.0, 255.0));
+    mOpaque = 1.0; mBrushed = 1.0;
+  }
+}
+
+vec4 grad(float t) {
+  vec4 c = mSt[0];
+  for (int k = 1; k < 5; k++) {
+    if (t > mPos[k - 1]) c = mix(mSt[k - 1], mSt[k], clamp((t - mPos[k - 1]) / max(mPos[k] - mPos[k - 1], 1e-4), 0.0, 1.0));
+  }
+  return c;
+}
+
+float box(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - b + r;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+// A gaussian backdrop blur (CSS blur(n) is a deviation of n), sampled on a golden-angle disc.
+vec3 backdrop(vec2 uv, float sig) {
+  if (sig < 0.5) return src(uv);
+  vec3 acc = vec3(0.0);
+  float wsum = 0.0;
+  float spin = hash(gl_FragCoord.xy) * TAU;
+  for (int i = 0; i < 64; i++) {
+    float fi = float(i);
+    float r = sqrt((fi + 0.5) / 64.0) * 2.5 * sig;
+    float a = fi * 2.39996 + spin;
+    float w = exp(-0.5 * r * r / (sig * sig));
+    acc += src(uv + vec2(cos(a), sin(a)) * r / uRes) * w;
+    wsum += w;
+  }
+  return acc / wsum;
+}
+
+// Ink pulls a tint toward the palette's lead ink at the same lightness.
+vec4 inked(vec4 c) {
+  if (c.a < 0.001 || uP.w < 0.001) return c;
+  vec3 u = c.rgb / c.a;
+  vec3 t = clamp(uInkA * luma(u) / max(luma(uInkA), 0.05), 0.0, 1.0);
+  return vec4(mix(u, t, uP.w) * c.a, c.a);
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  setMaterial(floor(uP.x + 0.5));
+  float hp = max(1.0, S);
+  vec2 hs = vec2(uP.y * uRes.x * 0.5, 0.0);
+  hs.y = min(hs.x * 1.3, uRes.y * 0.46);
+  float r = min(uP.z * S, min(hs.x, hs.y));
+  vec2 p = gl_FragCoord.xy - uRes * 0.5;
+  float d = box(p, hs, r);
+
+  // Outside: the image, with a soft shadow under the pane in the darkest ink.
+  vec3 c = src(uv);
+  float drop = 1.0 - smoothstep(-24.0 * S, 48.0 * S, box(p + vec2(0.0, 18.0 * S), hs, r));
+  c = mix(c, uInk[0], 0.28 * drop);
+  float inside = clamp(0.5 - d, 0.0, 1.0);
+  if (inside <= 0.0) { gl_FragColor = vec4(c, 1.0); return; }
+
+  vec3 g = mOpaque > 0.5 ? vec3(0.0) : backdrop(uv, mBlur * S);
+  g = clamp(mix(vec3(luma(g)), g, mSat), 0.0, 1.0);
+
+  float ang = radians(mAng);
+  vec2 dir = vec2(sin(ang), cos(ang));
+  float len = 2.0 * (abs(hs.x * dir.x) + abs(hs.y * dir.y));
+  vec4 bg = inked(grad(dot(p, dir) / len + 0.5));
+  g = g * (1.0 - bg.a) + bg.rgb;
+
+  if (mBrushed > 0.5 && fract((p.x + hs.x) / (3.0 * hp)) < 1.0 / 3.0) g = mix(g, vec3(1.0), 20.0 / 255.0);
+
+  float hi = mHiA * smoothstep(-mHiB * S - 0.5, mHiB * S + 0.5, box(p + vec2(0.0, mHiY * hp), hs, r));
+  float lo = mLoA * smoothstep(-mLoB * S - 0.5, mLoB * S + 0.5, box(p + vec2(0.0, mLoY * hp), hs, r));
+  float glow = mGlowB > 0.0 ? mGlowA * smoothstep(-mGlowB * S, mGlowB * S, d) : 0.0;
+  g = mix(g, vec3(1.0), clamp(glow, 0.0, 1.0));
+  g = mix(g, vec3(1.0), clamp(lo, 0.0, 1.0));
+  g = mix(g, vec3(1.0), clamp(hi, 0.0, 1.0));
+
+  float ring = inside - clamp(0.5 - (d + hp), 0.0, 1.0);
+  g = mix(g, vec3(1.0), mBorder * ring);
+
+  gl_FragColor = vec4(mix(c, g, inside), 1.0);
+}`,
+  },
+  {
     id: 'pixel-sort',
     name: 'Pixel sort',
     tag: 'threshold streaks',

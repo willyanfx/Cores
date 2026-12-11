@@ -1,0 +1,303 @@
+[
+ {
+  "source": "x.com/AlexCristache/status/2130941790807290084",
+  "index": 0,
+  "title": "Santorini",
+  "code": null,
+  "credit": "@AlexCristache",
+  "colors": [
+   {
+    "hex": "#F7EEE3",
+    "name": "Magnolia Petal",
+    "role": "background"
+   },
+   {
+    "hex": "#1A6A9F",
+    "name": "Jazz Blue",
+    "role": "primary"
+   },
+   {
+    "hex": "#2D1962",
+    "name": "Night Fog",
+    "role": "accent"
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "blue",
+   "purple",
+   "cool",
+   "ocean",
+   "minimal"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/AlexCristache/status/2130941790807290084",
+  "index": 1,
+  "title": "Night Fog Ramp",
+  "code": null,
+  "credit": "@AlexCristache",
+  "colors": [
+   {
+    "hex": "#FBFAFF",
+    "name": "Night Fog 1",
+    "role": null
+   },
+   {
+    "hex": "#F4F2FF",
+    "name": "Night Fog 2",
+    "role": null
+   },
+   {
+    "hex": "#EAE6FF",
+    "name": "Night Fog 3",
+    "role": null
+   },
+   {
+    "hex": "#DAD4FF",
+    "name": "Night Fog 4",
+    "role": null
+   },
+   {
+    "hex": "#C5BDFF",
+    "name": "Night Fog 5",
+    "role": null
+   },
+   {
+    "hex": "#ACA1F5",
+    "name": "Night Fog 6",
+    "role": null
+   },
+   {
+    "hex": "#8C81D0",
+    "name": "Night Fog 7",
+    "role": null
+   },
+   {
+    "hex": "#7063B3",
+    "name": "Night Fog 8",
+    "role": null
+   },
+   {
+    "hex": "#5B4E9B",
+    "name": "Night Fog 9",
+    "role": null
+   },
+   {
+    "hex": "#483883",
+    "name": "Night Fog 10",
+    "role": null
+   },
+   {
+    "hex": "#34236B",
+    "name": "Night Fog 11",
+    "role": null
+   },
+   {
+    "hex": "#29145C",
+    "name": "Night Fog 12",
+    "role": null
+   },
+   {
+    "hex": "#1C004A",
+    "name": "Night Fog 13",
+    "role": null
+   },
+   {
+    "hex": "#0A002C",
+    "name": "Night Fog 14",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "purple",
+   "lavender",
+   "cool",
+   "dark"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/AlexCristache/status/2130941790807290084",
+  "index": 2,
+  "title": "Jazz Blue Ramp",
+  "code": null,
+  "credit": "@AlexCristache",
+  "colors": [
+   {
+    "hex": "#EFFDFF",
+    "name": "Jazz Blue 1",
+    "role": null
+   },
+   {
+    "hex": "#E0F8FF",
+    "name": "Jazz Blue 2",
+    "role": null
+   },
+   {
+    "hex": "#C9EEFF",
+    "name": "Jazz Blue 3",
+    "role": null
+   },
+   {
+    "hex": "#ACDFFF",
+    "name": "Jazz Blue 4",
+    "role": null
+   },
+   {
+    "hex": "#8AC8FE",
+    "name": "Jazz Blue 5",
+    "role": null
+   },
+   {
+    "hex": "#69B2EA",
+    "name": "Jazz Blue 6",
+    "role": null
+   },
+   {
+    "hex": "#4991C7",
+    "name": "Jazz Blue 7",
+    "role": null
+   },
+   {
+    "hex": "#2572A8",
+    "name": "Jazz Blue 8",
+    "role": null
+   },
+   {
+    "hex": "#025C90",
+    "name": "Jazz Blue 9",
+    "role": null
+   },
+   {
+    "hex": "#004679",
+    "name": "Jazz Blue 10",
+    "role": null
+   },
+   {
+    "hex": "#003060",
+    "name": "Jazz Blue 11",
+    "role": null
+   },
+   {
+    "hex": "#002252",
+    "name": "Jazz Blue 12",
+    "role": null
+   },
+   {
+    "hex": "#001544",
+    "name": "Jazz Blue 13",
+    "role": null
+   },
+   {
+    "hex": "#00002E",
+    "name": "Jazz Blue 14",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "blue",
+   "sky",
+   "ocean",
+   "cool"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ },
+ {
+  "source": "x.com/AlexCristache/status/2130941790807290084",
+  "index": 3,
+  "title": "Magnolia Petal Ramp",
+  "code": null,
+  "credit": "@AlexCristache",
+  "colors": [
+   {
+    "hex": "#FBFAF7",
+    "name": "Magnolia Petal 1",
+    "role": null
+   },
+   {
+    "hex": "#F5F3EF",
+    "name": "Magnolia Petal 2",
+    "role": null
+   },
+   {
+    "hex": "#ECE8E2",
+    "name": "Magnolia Petal 3",
+    "role": null
+   },
+   {
+    "hex": "#DED8D0",
+    "name": "Magnolia Petal 4",
+    "role": null
+   },
+   {
+    "hex": "#CBC3BA",
+    "name": "Magnolia Petal 5",
+    "role": null
+   },
+   {
+    "hex": "#B3ABA0",
+    "name": "Magnolia Petal 6",
+    "role": null
+   },
+   {
+    "hex": "#918A80",
+    "name": "Magnolia Petal 7",
+    "role": null
+   },
+   {
+    "hex": "#756D64",
+    "name": "Magnolia Petal 8",
+    "role": null
+   },
+   {
+    "hex": "#60584F",
+    "name": "Magnolia Petal 9",
+    "role": null
+   },
+   {
+    "hex": "#4C443C",
+    "name": "Magnolia Petal 10",
+    "role": null
+   },
+   {
+    "hex": "#373128",
+    "name": "Magnolia Petal 11",
+    "role": null
+   },
+   {
+    "hex": "#2C251D",
+    "name": "Magnolia Petal 12",
+    "role": null
+   },
+   {
+    "hex": "#211A13",
+    "name": "Magnolia Petal 13",
+    "role": null
+   },
+   {
+    "hex": "#140E07",
+    "name": "Magnolia Petal 14",
+    "role": null
+   }
+  ],
+  "gradients": [],
+  "tags": [
+   "scale",
+   "neutral",
+   "warm",
+   "earthy",
+   "brown"
+  ],
+  "duplicate_of": null,
+  "confidence": "printed"
+ }
+]
