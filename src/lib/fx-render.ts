@@ -1,6 +1,7 @@
 import { BLEND_FRAGMENT, EFFECTS, GLYPHS, VERTEX, fragmentSource, rgb01, type Effect, type Inks } from './effects';
 import { BANDS, SHAPE, SIZE, logoRamp } from './logo';
 import { oklch } from './color';
+import { DEFAULT_LOOK, builtInLut, identityLut, type PackedLut } from './lut';
 
 /**
  * Browser-side runner for the effects page. One WebGL context draws every effect;
@@ -20,7 +21,7 @@ interface Program {
   loc: Record<string, WebGLUniformLocation | null>;
 }
 
-const UNIFORMS = ['uTex', 'uGlyphs', 'uRes', 'uTime', 'uInk', 'uN', 'uPaper', 'uInkA', 'uInkB', 'uP'];
+const UNIFORMS = ['uTex', 'uGlyphs', 'uRes', 'uTime', 'uInk', 'uN', 'uPaper', 'uInkA', 'uInkB', 'uP', 'uLut', 'uLutN'];
 const BLEND_UNIFORMS = ['uBase', 'uTop', 'uRes', 'uMix', 'uMode'];
 
 interface Target {
@@ -34,7 +35,12 @@ export interface RenderLayer {
   values: number[];
   mix: number;
   blend: number;
+  /** The LUT effect's table id. */
+  lut?: string;
 }
+
+/** Finds a loaded LUT's table by id; built-in looks are found without it. */
+export type LutSource = (id: string) => PackedLut | null;
 
 function link(gl: WebGLRenderingContext, vs: WebGLShader, fs: WebGLShader, label: string, uniforms: string[]): Program | null {
   const prog = gl.createProgram()!;
@@ -109,6 +115,9 @@ export class FxRenderer {
   private srcTex: WebGLTexture;
   private glyphTex: WebGLTexture;
   private inks: Inks | null = null;
+  private lutSource: LutSource = () => null;
+  /** One texture per table in use, keyed by id, remembering which table it holds. */
+  private lutTex = new Map<string, { tex: WebGLTexture; lut: PackedLut }>();
 
   /** Throws when WebGL is unavailable. */
   constructor() {
@@ -151,6 +160,40 @@ export class FxRenderer {
 
   setInks(inks: Inks) {
     this.inks = inks;
+  }
+
+  setLutSource(source: LutSource) {
+    this.lutSource = source;
+  }
+
+  /**
+   * The texture for a LUT id: a built-in look, a loaded table, or the identity when the
+   * id isn't in this browser (a shared link, a table since removed), so the layer
+   * passes its input through instead of failing.
+   */
+  private lutFor(id = DEFAULT_LOOK): { tex: WebGLTexture; n: number } {
+    const lut = builtInLut(id) ?? this.lutSource(id) ?? identityLut();
+    const key = lut === identityLut() ? '' : id;
+    let hit = this.lutTex.get(key);
+    if (!hit || hit.lut !== lut) {
+      const gl = this.gl;
+      const tex = hit?.tex ?? texture(gl);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      // Typed-array rows go up as written: the global flip is for images and canvases.
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, lut.n * lut.n, lut.n, 0, gl.RGBA, gl.UNSIGNED_BYTE, lut.rgba);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      hit = { tex, lut };
+      this.lutTex.set(key, hit);
+    }
+    return { tex: hit.tex, n: hit.lut.n };
+  }
+
+  /** Frees a loaded table's texture, after it is removed or replaced. */
+  forgetLut(id: string) {
+    const hit = this.lutTex.get(id);
+    if (hit) this.gl.deleteTexture(hit.tex);
+    this.lutTex.delete(id);
   }
 
   /** Uploads the current source frame. */
@@ -286,6 +329,13 @@ export class FxRenderer {
     gl.uniform3fv(loc.uInkB, rgb01(inks.b));
     const v = [...values, 0, 0, 0, 0].slice(0, 4);
     gl.uniform4f(loc.uP, v[0], v[1], v[2], v[3]);
+    if (layer.effect.id === 'lut') {
+      gl.activeTexture(gl.TEXTURE2);
+      const { tex, n } = this.lutFor(layer.lut);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(loc.uLut, 2);
+      gl.uniform1f(loc.uLutN, n);
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 }

@@ -598,6 +598,38 @@ void main() {
   gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }`,
   },
+  {
+    id: 'lut',
+    name: 'LUT',
+    tag: '3D color lookup',
+    blurb:
+      'Grades what it is given through a color lookup table: one of ours, or .cube and .3dl files you load. Loaded LUTs stay in this browser.',
+    inks: 'source',
+    params: [p('strength', 'Strength', 0, 1, 0.01, 1), p('exposure', 'Exposure in', -1, 1, 0.01, 0)],
+    // The table is a 3D grid laid out as uLutN slices side by side (x = red + blue·n,
+    // y = green). WebGL 1 has no 3D textures, so read the two blue slices around the
+    // color, each bilinear in red and green, and mix them.
+    body: /* glsl */ `
+uniform sampler2D uLut;
+uniform float uLutN;
+
+vec3 look(vec3 c) {
+  float n = uLutN;
+  vec3 x = clamp(c, 0.0, 1.0) * (n - 1.0);
+  float b0 = floor(x.b);
+  float b1 = min(b0 + 1.0, n - 1.0);
+  float y = (x.g + 0.5) / n;
+  vec3 lo = texture2D(uLut, vec2((x.r + 0.5 + b0 * n) / (n * n), y)).rgb;
+  vec3 hi = texture2D(uLut, vec2((x.r + 0.5 + b1 * n) / (n * n), y)).rgb;
+  return mix(lo, hi, x.b - b0);
+}
+
+void main() {
+  vec3 c = src(gl_FragCoord.xy / uRes);
+  vec3 g = look(c * exp2(uP.y));
+  gl_FragColor = vec4(mix(c, g, uP.x), 1.0);
+}`,
+  },
 ];
 
 export const fragmentSource = (e: Effect) => PRELUDE + e.body;
