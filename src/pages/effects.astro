@@ -1,6 +1,7 @@
 ---
 import App from '../layouts/App.astro';
-import { EFFECTS } from '../lib/effects';
+import { BLENDS, EFFECTS, effectById } from '../lib/effects';
+import { STYLES } from '../lib/stack';
 import { getPalettes } from '../lib/palettes';
 
 const infos = await getPalettes();
@@ -9,10 +10,14 @@ const library = Object.fromEntries(infos.map(({ palette }) => [palette.id, [pale
 // Shown until a working palette is picked: the first library palette with enough colors to show off a ramp.
 const fallback = infos.find(({ palette }) => palette.data.colors.length >= 5)?.palette ?? infos[0].palette;
 const total = String(EFFECTS.length).padStart(2, '0');
+const styleTotal = String(STYLES.length).padStart(2, '0');
 const pad = (i: number) => String(i + 1).padStart(2, '0');
+const fxName = (id: string) => effectById(id)?.name ?? id;
+const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
+  p.options ? p.options[p.value] : p.value === p.min && p.zero ? p.zero : p.value;
 ---
 
-<App title="Effects · Cores" description="Eleven image shaders, from dither to film grain, printed in your working palette.">
+<App title="Effects · Cores" description="Image shaders, from dither to film grain, stacked as layers and printed in your working palette.">
   <link
     slot="head"
     rel="stylesheet"
@@ -23,7 +28,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     <header class="fx-head">
       <div class="fx-title">
         <h1>Effects</h1>
-        <p>Eleven shaders, each printed in the inks of your palette. Pick one, push the sliders, save a frame.</p>
+        <p>Shaders printed in the inks of your palette. Stack them as layers, blend each one over the last, save a frame.</p>
       </div>
 
       <div class="fx-bar" role="toolbar" aria-label="Source and palette">
@@ -51,7 +56,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       </div>
     </header>
 
-    <section class="fx-stage" aria-label="Selected effect">
+    <section class="fx-stage" aria-label="Effect stack">
       <div class="fx-view">
         <canvas id="fx-stage" width="720" height="900" aria-label="Effect preview"></canvas>
         <p class="fx-fallback" id="fx-fallback" hidden>
@@ -61,32 +66,104 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
       <aside class="fx-panel">
         <div class="fx-meta">
-          <span id="fx-index">01/{total}</span>
+          <span id="fx-index">Effect</span>
           <span id="fx-tag"></span>
         </div>
         <h2 id="fx-name">{EFFECTS[0].name}</h2>
         <p class="fx-blurb" id="fx-blurb">{EFFECTS[0].blurb}</p>
 
-        <div class="fx-params" id="fx-params"></div>
+        <div class="fx-stack">
+          <div class="fx-stack-head">
+            <p class="fx-label" id="fx-layers-label">Layers <small>run top to bottom</small></p>
+            <div class="fx-tools">
+              <button type="button" class="fx-icon" id="fx-undo" disabled aria-label="Undo" aria-keyshortcuts="Meta+Z Control+Z">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 4 8.5 7.5 12" /><path d="M4.5 8.5h7a4 4 0 0 1 0 8H9" /></svg>
+              </button>
+              <button type="button" class="fx-icon" id="fx-redo" disabled aria-label="Redo" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 16 8.5 12.5 12" /><path d="M15.5 8.5h-7a4 4 0 0 0 0 8H11" /></svg>
+              </button>
+              <label class="fx-add">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
+                <span>Add</span>
+                <select id="fx-add" aria-label="Add a layer">
+                  <option value="">Add a layer…</option>
+                  {EFFECTS.map((e) => <option value={e.id}>{e.name}</option>)}
+                </select>
+              </label>
+            </div>
+          </div>
+          <ol class="fx-layers" id="fx-layers" aria-labelledby="fx-layers-label"></ol>
+        </div>
 
-        <div class="fx-inks">
-          <p class="fx-label">Inks</p>
-          <div class="fx-ink-row" id="fx-inks"></div>
+        <div class="fx-edit" id="fx-edit">
+          <div class="fx-meta">
+            <span id="fx-layer-index">Layer 01</span>
+            <span id="fx-layer-tag"></span>
+          </div>
+          <h3 id="fx-layer-name">{EFFECTS[0].name}</h3>
+          <div class="fx-params" id="fx-params"></div>
+
+          <div class="fx-inks">
+            <p class="fx-label">Inks</p>
+            <div class="fx-ink-row" id="fx-inks"></div>
+          </div>
         </div>
 
         <div class="fx-actions">
-          <button type="button" class="fx-btn" id="fx-prev" aria-label="Previous effect">←</button>
-          <button type="button" class="fx-btn" id="fx-next" aria-label="Next effect">→</button>
-          <button type="button" class="fx-btn" id="fx-defaults">Reset</button>
+          <button type="button" class="fx-btn" id="fx-prev" aria-label="Previous effect on this layer">←</button>
+          <button type="button" class="fx-btn" id="fx-next" aria-label="Next effect on this layer">→</button>
+          <button type="button" class="fx-btn" id="fx-defaults">Reset layer</button>
           <button type="button" class="fx-btn" id="fx-glsl">Copy GLSL</button>
+          <button type="button" class="fx-btn" id="fx-link">Copy link</button>
           <button type="button" class="fx-btn fx-primary" id="fx-download">Save PNG</button>
         </div>
-        <p class="fx-note">PNG is 1080 × 1350. ← and → step through the effects.</p>
+        <p class="fx-note">PNG is 1080 × 1350. ← and → swap the selected layer's effect. ⌘Z undoes.</p>
       </aside>
     </section>
 
+    <section class="fx-gallery" aria-labelledby="fx-styles">
+      <div class="fx-gallery-head">
+        <h2 id="fx-styles">Styles</h2>
+        <p>Stacks to start from. Pick one to load its layers, then change anything.</p>
+      </div>
+      <ol class="fx-cards">
+        {
+          STYLES.map((s, i) => (
+            <li>
+              <button type="button" class="fx-card" data-style={s.id} aria-pressed="false">
+                <span class="fx-card-top">
+                  <span>{pad(i)}/{styleTotal}</span>
+                  <span>
+                    {s.layers.length} layers
+                  </span>
+                </span>
+                <span class="fx-card-name">{s.name}</span>
+                <span class="fx-card-tag">{s.layers.map((l) => fxName(l.fx)).join(' → ')}</span>
+                <canvas class="fx-thumb" width="240" height="300" aria-hidden="true" />
+                <span class="fx-card-label">Layers</span>
+                <span class="fx-card-params">
+                  {s.layers.map((l) => (
+                    <span>
+                      <span>{fxName(l.fx)}</span>
+                      <span>
+                        {l.blend ? `${BLENDS[l.blend]} ` : ''}
+                        {Math.round(l.mix * 100)}%
+                      </span>
+                    </span>
+                  ))}
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
     <section class="fx-gallery" aria-labelledby="fx-all">
-      <h2 id="fx-all">All ten</h2>
+      <div class="fx-gallery-head">
+        <h2 id="fx-all">Effects</h2>
+        <p>All {EFFECTS.length}, at their defaults. Pick one to put it on the selected layer.</p>
+      </div>
       <ol class="fx-cards" id="fx-cards">
         {
           EFFECTS.map((e, i) => (
@@ -100,11 +177,11 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
                 <span class="fx-card-tag">{e.tag}</span>
                 <canvas class="fx-thumb" width="240" height="300" aria-hidden="true" />
                 <span class="fx-card-label">Params</span>
-                <span class="fx-card-params" data-values>
+                <span class="fx-card-params">
                   {e.params.map((p) => (
                     <span>
                       <span>{p.label}</span>
-                      <span data-v={p.key}>{p.options ? p.options[p.value] : p.value}</span>
+                      <span>{fmtParam(p)}</span>
                     </span>
                   ))}
                 </span>
@@ -127,8 +204,32 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 </App>
 
 <script>
-  import { EFFECTS, effectById, fragmentSource, inksFor, inksFrom, type Effect, type Inks } from '../lib/effects';
-  import { FxRenderer, LOOP, SRC_H, SRC_W, drawCover, drawMark, drawScene, type SourceKind } from '../lib/fx-render';
+  import { BLENDS, EFFECTS, effectById, fragmentSource, inksFor, inksFrom, type Effect, type Inks } from '../lib/effects';
+  import {
+    FxRenderer,
+    LOOP,
+    SRC_H,
+    SRC_W,
+    drawCover,
+    drawMark,
+    drawScene,
+    type RenderLayer,
+    type SourceKind,
+  } from '../lib/fx-render';
+  import {
+    MAX_LAYERS,
+    STYLES,
+    cloneStack,
+    decodeStack,
+    encodeStack,
+    layer,
+    sanitizeLayer,
+    sanitizeStack,
+    single,
+    styleById,
+    styleOf,
+    type Layer,
+  } from '../lib/stack';
   import { onWorking } from '../lib/working';
 
   type Pal = { id: string; title: string; colors: string[] };
@@ -138,35 +239,98 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   };
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const pad = (i: number) => String(i + 1).padStart(2, '0');
-  const total = String(EFFECTS.length).padStart(2, '0');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
   /* ---------------------------------------------------------------- state */
+  // The stack runs top to bottom; `sel` is the layer the panel edits.
+  interface State {
+    stack: Layer[];
+    sel: number;
+  }
   const STORE = 'cores-effects';
   const defaults = (e: Effect) => e.params.map((p) => p.value);
-  const values = new Map<string, number[]>(EFFECTS.map((e) => [e.id, defaults(e)]));
-  let saved: { fx?: string; values?: Record<string, number[]> } = {};
+  const fxOf = (l: Layer) => effectById(l.fx)!;
+
+  let saved: { stack?: unknown; sel?: unknown; fx?: unknown; values?: Record<string, unknown> } = {};
   try {
     saved = JSON.parse(localStorage.getItem(STORE) ?? '{}') ?? {};
   } catch {}
-  for (const e of EFFECTS) {
-    const v = saved.values?.[e.id];
-    if (Array.isArray(v) && v.length === e.params.length && v.every((n) => typeof n === 'number' && isFinite(n)))
-      values.set(e.id, v.map((n, i) => Math.min(e.params[i].max, Math.max(e.params[i].min, n))));
+  const params = new URLSearchParams(location.search);
+  const clampSel = (sel: unknown, stack: Layer[]) =>
+    Math.max(0, Math.min(stack.length - 1, typeof sel === 'number' && Number.isInteger(sel) ? sel : 0));
+
+  function initial(): State {
+    const token = params.get('s');
+    const shared = token ? decodeStack(token) : null;
+    if (shared) return { stack: shared, sel: 0 };
+    const style = styleById(params.get('style'));
+    if (style) return { stack: cloneStack(style.layers), sel: 0 };
+    const fx = params.get('fx');
+    if (fx && effectById(fx)) return { stack: single(fx), sel: 0 };
+    if (Array.isArray(saved.stack)) {
+      const stack = sanitizeStack(saved.stack);
+      return { stack, sel: clampSel(saved.sel, stack) };
+    }
+    // Saves from before layers kept one effect and each effect's own values.
+    if (typeof saved.fx === 'string') {
+      const l = sanitizeLayer({ fx: saved.fx, values: saved.values?.[saved.fx] });
+      if (l) return { stack: [l], sel: 0 };
+    }
+    return { stack: single(EFFECTS[0].id), sel: 0 };
   }
+
+  let state: State = initial();
+  const selLayer = (): Layer | null => state.stack[state.sel] ?? null;
+
   const persist = () => {
     try {
-      localStorage.setItem(STORE, JSON.stringify({ fx: current.id, values: Object.fromEntries(values) }));
+      localStorage.setItem(STORE, JSON.stringify(state));
     } catch {}
   };
 
-  const params = new URLSearchParams(location.search);
-  let current: Effect = effectById(params.get('fx')) ?? effectById(saved.fx ?? null) ?? EFFECTS[0];
+  function writeUrl() {
+    const url = new URL(location.href);
+    url.searchParams.delete('fx');
+    url.searchParams.delete('style');
+    url.searchParams.set('s', encodeStack(state.stack));
+    history.replaceState(null, '', url);
+  }
+
+  /* -------------------------------------------------------------- history */
+  // `base` is the last committed state. Sliders change `state` live and commit on
+  // release, so one drag is one undo step.
+  const snap = (): State => ({ stack: cloneStack(state.stack), sel: state.sel });
+  const past: State[] = [];
+  const future: State[] = [];
+  let base = snap();
+
+  function commit() {
+    past.push(base);
+    if (past.length > 60) past.shift();
+    future.length = 0;
+    base = snap();
+    renderAll();
+  }
+
+  function travel(from: State[], to: State[]) {
+    const s = from.pop();
+    if (!s) return;
+    to.push(snap());
+    state = s;
+    state.sel = clampSel(state.sel, state.stack);
+    base = snap();
+    renderAll();
+  }
+  const undo = () => travel(past, future);
+  const redo = () => travel(future, past);
+  $('fx-undo').addEventListener('click', undo);
+  $('fx-redo').addEventListener('click', redo);
+
+  // Palette: ?p=<id> (or Shuffle) overrides the working palette on this page only.
   let source: SourceKind = 'scene';
   let playing = !reduced.matches;
   let time = 2;
-
-  // Palette: ?p=<id> (or Shuffle) overrides the working palette on this page only.
   let working: Pal | null = null;
   let override: Pal | null = null;
   const fromLib = (id: string | null): Pal | null => {
@@ -209,20 +373,31 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     fx?.setSource(srcCanvas);
   }
 
+  const toRender = (stack: Layer[]): RenderLayer[] =>
+    stack.filter((l) => l.on).map((l) => ({ effect: fxOf(l), values: l.values, mix: l.mix, blend: l.blend }));
+
   /* ---------------------------------------------------------------- views */
   interface View {
     canvas: HTMLCanvasElement;
     ctx: CanvasRenderingContext2D;
-    effect: () => Effect;
+    layers: () => RenderLayer[];
     visible: boolean;
   }
   const stage = $<HTMLCanvasElement>('fx-stage');
+  const card = (el: HTMLButtonElement, layers: () => RenderLayer[]): View => {
+    const canvas = el.querySelector('canvas')!;
+    return { canvas, ctx: canvas.getContext('2d')!, layers, visible: false };
+  };
   const views: View[] = [
-    { canvas: stage, ctx: stage.getContext('2d')!, effect: () => current, visible: true },
-    ...[...document.querySelectorAll<HTMLButtonElement>('.fx-card')].map((card) => {
-      const canvas = card.querySelector('canvas')!;
-      const e = effectById(card.dataset.fx!)!;
-      return { canvas, ctx: canvas.getContext('2d')!, effect: () => e, visible: false };
+    { canvas: stage, ctx: stage.getContext('2d')!, layers: () => toRender(state.stack), visible: true },
+    ...[...document.querySelectorAll<HTMLButtonElement>('.fx-card[data-style]')].map((el) => {
+      const r = toRender(styleById(el.dataset.style!)!.layers);
+      return card(el, () => r);
+    }),
+    ...[...document.querySelectorAll<HTMLButtonElement>('.fx-card[data-fx]')].map((el) => {
+      const e = effectById(el.dataset.fx!)!;
+      const r = [{ effect: e, values: defaults(e), mix: 1, blend: 0 }];
+      return card(el, () => r);
     }),
   ];
 
@@ -265,7 +440,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     for (const v of views) {
       if (!v.visible || !v.canvas.width) continue;
       v.ctx.imageSmoothingEnabled = false;
-      fx.draw(v.effect(), values.get(v.effect().id)!, v.canvas.width, v.canvas.height, time, v.ctx);
+      fx.drawStack(v.layers(), v.canvas.width, v.canvas.height, time, v.ctx);
     }
   }
 
@@ -302,71 +477,274 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   document.addEventListener('visibilitychange', loop);
 
   /* ---------------------------------------------------------------- panel */
-  const paramsEl = $('fx-params');
-
-  function fmt(e: Effect, i: number, v: number) {
+  const fmt = (e: Effect, i: number, v: number) => {
     const p = e.params[i];
     if (p.options) return p.options[v] ?? String(v);
+    if (v === p.min && p.zero) return p.zero;
     return v.toFixed(p.step >= 1 ? 0 : p.step >= 0.1 ? 1 : 2);
+  };
+  const summary = (l: Layer) => `${BLENDS[l.blend]} · ${Math.round(l.mix * 100)}%`;
+
+  function renderHead() {
+    const st = styleOf(state.stack);
+    const n = state.stack.length;
+    const only = n === 1 ? fxOf(state.stack[0]) : null;
+    $('fx-index').textContent = st
+      ? `Style ${pad(STYLES.indexOf(st))}/${String(STYLES.length).padStart(2, '0')}`
+      : only
+        ? `Effect ${pad(EFFECTS.indexOf(only))}/${String(EFFECTS.length).padStart(2, '0')}`
+        : 'Your stack';
+    $('fx-tag').textContent = `${n} layer${n === 1 ? '' : 's'}`;
+    $('fx-name').textContent = st?.name ?? only?.name ?? (n ? 'Custom stack' : 'No layers');
+    $('fx-blurb').textContent =
+      st?.blurb ??
+      only?.blurb ??
+      (n ? 'Your own stack. Copy the link to share it or come back to it.' : 'The source as it is. Add a layer to start.');
+    stage.setAttribute('aria-label', `${$('fx-name').textContent} preview`);
   }
 
-  function syncCard(e: Effect) {
-    const card = document.querySelector<HTMLElement>(`.fx-card[data-fx="${e.id}"]`)!;
-    const v = values.get(e.id)!;
-    e.params.forEach((p, i) => {
-      card.querySelector(`[data-v="${p.key}"]`)!.textContent = fmt(e, i, v[i]);
-    });
-  }
+  const EYE =
+    '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="2.2"/><path class="fx-eye-off" d="M4 16 16 4"/></svg>';
+  const listEl = $('fx-layers');
 
-  function buildParams() {
-    const e = current;
-    const v = values.get(e.id)!;
-    paramsEl.replaceChildren(
-      ...e.params.map((p, i) => {
-        const row = document.createElement('div');
-        row.className = 'fx-param';
-        const id = `fx-p-${e.id}-${p.key}`;
-        if (p.options) {
-          row.innerHTML = `<p class="fx-label" id="${id}">${p.label}</p><div class="fx-seg fx-seg-sm" role="radiogroup" aria-labelledby="${id}"></div>`;
-          const seg = row.querySelector('.fx-seg')!;
-          p.options.forEach((opt, k) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('role', 'radio');
-            b.setAttribute('aria-checked', String(v[i] === k));
-            b.textContent = opt;
-            b.addEventListener('click', () => {
-              v[i] = k;
-              seg.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-checked', String(j === k)));
-              changed(e);
-            });
-            seg.append(b);
-          });
-        } else {
-          row.innerHTML = `<label class="fx-label" for="${id}">${p.label}<output></output></label><input type="range" id="${id}" min="${p.min}" max="${p.max}" step="${p.step}" value="${v[i]}" />`;
-          const input = row.querySelector('input')!;
-          const out = row.querySelector('output')!;
-          out.textContent = fmt(e, i, v[i]);
-          input.addEventListener('input', () => {
-            v[i] = +input.value;
-            out.textContent = fmt(e, i, v[i]);
-            changed(e);
-          });
-        }
-        return row;
+  function renderLayers() {
+    const n = state.stack.length;
+    if (!n) {
+      const li = document.createElement('li');
+      li.className = 'fx-layers-empty';
+      li.textContent = 'No layers. Add one, or pick a style or an effect below.';
+      listEl.replaceChildren(li);
+      return;
+    }
+    listEl.replaceChildren(
+      ...state.stack.map((l, i) => {
+        const e = fxOf(l);
+        const li = document.createElement('li');
+        li.className = 'fx-layer';
+        li.draggable = true;
+        li.dataset.i = String(i);
+        if (i === state.sel) li.setAttribute('aria-current', 'true');
+        if (!l.on) li.dataset.off = '';
+        li.innerHTML = `
+          <span class="fx-grip" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.5 5h.01M12.5 5h.01M7.5 10h.01M12.5 10h.01M7.5 15h.01M12.5 15h.01"/></svg></span>
+          <button type="button" class="fx-icon fx-eye" data-act="eye" aria-pressed="${!l.on}" aria-label="${l.on ? 'Hide' : 'Show'} ${esc(e.name)}">${EYE}</button>
+          <button type="button" class="fx-pick" data-act="pick" aria-pressed="${i === state.sel}" title="${esc(e.blurb)}">
+            <span class="fx-pick-n">${pad(i)}</span><span class="fx-pick-text"><b>${esc(e.name)}</b><small>${summary(l)}</small></span>
+          </button>
+          <button type="button" class="fx-icon" data-act="up" aria-label="Move ${esc(e.name)} up" ${i === 0 ? 'disabled' : ''}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button>
+          <button type="button" class="fx-icon" data-act="down" aria-label="Move ${esc(e.name)} down" ${i === n - 1 ? 'disabled' : ''}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5v10M5.5 10.5 10 15l4.5-4.5"/></svg></button>
+          <button type="button" class="fx-icon" data-act="remove" aria-label="Remove ${esc(e.name)}">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg></button>`;
+        return li;
       }),
     );
   }
 
-  function changed(e: Effect) {
-    syncCard(e);
-    persist();
+  /** Refreshes the selected row's blend and mix line while a slider moves. */
+  function renderSummary() {
+    const l = selLayer();
+    const row = listEl.querySelector(`[data-i="${state.sel}"] small`);
+    if (l && row) row.textContent = summary(l);
+  }
+
+  function move(from: number, to: number) {
+    if (from === to || to < 0 || to >= state.stack.length) return;
+    const [l] = state.stack.splice(from, 1);
+    state.stack.splice(to, 0, l);
+    state.sel = to;
+    commit();
+  }
+
+  listEl.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-act]');
+    const row = b?.closest<HTMLElement>('[data-i]');
+    if (!b || !row) return;
+    const i = +row.dataset.i!;
+    const act = b.dataset.act;
+    if (act === 'pick') {
+      state.sel = i;
+      base.sel = i;
+      persist();
+      renderLayers();
+      renderEditor();
+      syncCards();
+      listEl.querySelector<HTMLElement>(`[data-i="${i}"] [data-act="pick"]`)?.focus();
+      return;
+    }
+    if (act === 'eye') state.stack[i].on = !state.stack[i].on;
+    else if (act === 'up') return move(i, i - 1);
+    else if (act === 'down') return move(i, i + 1);
+    else if (act === 'remove') {
+      state.stack.splice(i, 1);
+      state.sel = clampSel(state.sel > i ? state.sel - 1 : state.sel, state.stack);
+    }
+    commit();
+    // Keep focus in the list after it is rebuilt.
+    const again = listEl.querySelector<HTMLElement>(`[data-i="${Math.min(i, state.stack.length - 1)}"] [data-act="${act === 'remove' ? 'pick' : act}"]`);
+    again?.focus();
+  });
+
+  // Drag a row onto another to move it there.
+  let dragFrom = -1;
+  listEl.addEventListener('dragstart', (ev) => {
+    const row = (ev.target as HTMLElement).closest<HTMLElement>('[data-i]');
+    if (!row) return;
+    dragFrom = +row.dataset.i!;
+    row.dataset.drag = '';
+    ev.dataTransfer?.setData('text/plain', row.dataset.i!);
+    if (ev.dataTransfer) ev.dataTransfer.effectAllowed = 'move';
+  });
+  listEl.addEventListener('dragover', (ev) => {
+    const row = (ev.target as HTMLElement).closest<HTMLElement>('[data-i]');
+    if (!row || dragFrom < 0) return;
+    ev.preventDefault();
+    listEl.querySelectorAll('[data-over]').forEach((r) => r.removeAttribute('data-over'));
+    if (+row.dataset.i! !== dragFrom) row.dataset.over = +row.dataset.i! < dragFrom ? 'above' : 'below';
+  });
+  listEl.addEventListener('drop', (ev) => {
+    const row = (ev.target as HTMLElement).closest<HTMLElement>('[data-i]');
+    if (!row || dragFrom < 0) return;
+    ev.preventDefault();
+    const from = dragFrom;
+    dragFrom = -1;
+    move(from, +row.dataset.i!);
+  });
+  listEl.addEventListener('dragend', () => {
+    dragFrom = -1;
+    listEl.querySelectorAll('[data-over], [data-drag]').forEach((r) => {
+      r.removeAttribute('data-over');
+      r.removeAttribute('data-drag');
+    });
+  });
+
+  const addEl = $<HTMLSelectElement>('fx-add');
+  addEl.addEventListener('change', () => {
+    const id = addEl.value;
+    addEl.value = '';
+    if (!id) return;
+    addLayer(id);
+  });
+
+  function addLayer(id: string) {
+    if (state.stack.length >= MAX_LAYERS) {
+      toast(`${MAX_LAYERS} layers is the most`);
+      return;
+    }
+    const at = state.stack.length ? state.sel + 1 : 0;
+    state.stack.splice(at, 0, layer(id));
+    state.sel = at;
+    commit();
+  }
+
+  /** Puts effect `id` on the selected layer at its defaults, keeping the layer's blend and mix. */
+  function setEffect(id: string) {
+    const cur = selLayer();
+    if (!cur) return addLayer(id);
+    if (cur.fx === id) return;
+    state.stack[state.sel] = { ...layer(id), on: cur.on, mix: cur.mix, blend: cur.blend };
+    commit();
+  }
+
+  const paramsEl = $('fx-params');
+
+  function renderEditor() {
+    const l = selLayer();
+    $('fx-edit').hidden = !l;
+    for (const id of ['fx-prev', 'fx-next', 'fx-defaults', 'fx-glsl']) $<HTMLButtonElement>(id).disabled = !l;
+    if (!l) return;
+    const e = fxOf(l);
+    $('fx-layer-index').textContent = `Layer ${pad(state.sel)}/${String(state.stack.length).padStart(2, '0')}`;
+    $('fx-layer-tag').textContent = e.tag;
+    $('fx-layer-name').textContent = e.name;
+    const v = l.values;
+    const rows = e.params.map((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'fx-param';
+      const id = `fx-p-${e.id}-${p.key}`;
+      if (p.options) {
+        row.innerHTML = `<p class="fx-label" id="${id}">${p.label}</p><div class="fx-seg fx-seg-sm" role="radiogroup" aria-labelledby="${id}"></div>`;
+        const seg = row.querySelector('.fx-seg')!;
+        p.options.forEach((opt, k) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('role', 'radio');
+          b.setAttribute('aria-checked', String(v[i] === k));
+          b.textContent = opt;
+          b.addEventListener('click', () => {
+            if (v[i] === k) return;
+            v[i] = k;
+            commit();
+          });
+          seg.append(b);
+        });
+      } else {
+        row.append(slider(id, p.label, p.min, p.max, p.step, v[i], (x) => fmt(e, i, x), (x) => (v[i] = x)));
+      }
+      return row;
+    });
+
+    // Blend and mix: how this layer lands on the ones above it.
+    const lay = document.createElement('div');
+    lay.className = 'fx-param fx-blend';
+    const bid = `fx-blend-${state.sel}`;
+    lay.innerHTML = `<label class="fx-label" for="${bid}">Blend</label><select id="${bid}">${BLENDS.map(
+      (b, k) => `<option value="${k}"${k === l.blend ? ' selected' : ''}>${b}</option>`,
+    ).join('')}</select>`;
+    lay.querySelector('select')!.addEventListener('change', (ev) => {
+      l.blend = +(ev.target as HTMLSelectElement).value;
+      commit();
+    });
+    const mixRow = document.createElement('div');
+    mixRow.className = 'fx-param';
+    mixRow.append(
+      slider(`fx-mix-${state.sel}`, 'Mix', 0, 100, 1, Math.round(l.mix * 100), (x) => `${x}%`, (x) => (l.mix = x / 100)),
+    );
+    paramsEl.replaceChildren(...rows, lay, mixRow);
+  }
+
+  /** A labelled range input that edits live and commits on release. */
+  function slider(id: string, label: string, min: number, max: number, step: number, value: number, show: (v: number) => string, set: (v: number) => void) {
+    const wrap = document.createDocumentFragment();
+    const lab = document.createElement('label');
+    lab.className = 'fx-label';
+    lab.htmlFor = id;
+    lab.textContent = label;
+    const out = document.createElement('output');
+    out.textContent = show(value);
+    lab.append(out);
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.id = id;
+    Object.assign(input, { min: String(min), max: String(max), step: String(step), value: String(value) });
+    input.addEventListener('input', () => {
+      set(+input.value);
+      out.textContent = show(+input.value);
+      live();
+    });
+    input.addEventListener('change', commit);
+    wrap.append(lab, input);
+    return wrap;
+  }
+
+  /** A change still in progress: redraw and relabel, but no undo step yet. */
+  function live() {
+    renderHead();
+    renderSummary();
+    syncCards();
     requestDraw();
   }
 
   function renderInks() {
+    const l = selLayer();
+    if (!l) {
+      $('fx-inks').replaceChildren();
+      return;
+    }
+    const e = fxOf(l);
     $('fx-inks').replaceChildren(
-      ...inksFor(current, inks).map((hex) => {
+      ...inksFor(e, inks).map((hex) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'fx-ink';
@@ -377,41 +755,83 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
         return b;
       }),
     );
-    if (current.inks === 'source') {
+    if (e.inks === 'source') {
       const note = document.createElement('span');
       note.className = 'fx-ink-note';
-      note.textContent = 'Keeps the source colors';
+      note.textContent = 'Keeps the colors it is given';
       $('fx-inks').append(note);
     }
   }
 
-  function select(e: Effect, scroll = false) {
-    current = e;
-    const i = EFFECTS.indexOf(e);
-    $('fx-index').textContent = `${pad(i)}/${total}`;
-    $('fx-tag').textContent = e.tag;
-    $('fx-name').textContent = e.name;
-    $('fx-blurb').textContent = e.blurb;
-    stage.setAttribute('aria-label', `${e.name} effect preview`);
-    document.querySelectorAll<HTMLElement>('.fx-card').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.fx === e.id)));
-    buildParams();
-    renderInks();
-    const url = new URL(location.href);
-    url.searchParams.set('fx', e.id);
-    history.replaceState(null, '', url);
-    persist();
-    requestDraw();
-    if (scroll) document.querySelector('.fx-stage')!.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+  function syncCards() {
+    const st = styleOf(state.stack);
+    const fxId = selLayer()?.fx;
+    document.querySelectorAll<HTMLElement>('.fx-card[data-style]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.style === st?.id)));
+    document.querySelectorAll<HTMLElement>('.fx-card[data-fx]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.fx === fxId)));
   }
 
-  document.querySelectorAll<HTMLButtonElement>('.fx-card').forEach((card) =>
-    card.addEventListener('click', () => select(effectById(card.dataset.fx!)!, true)),
+  function syncHistory() {
+    const u = $<HTMLButtonElement>('fx-undo');
+    const r = $<HTMLButtonElement>('fx-redo');
+    u.disabled = !past.length;
+    r.disabled = !future.length;
+    u.title = past.length ? 'Undo (⌘Z)' : 'Nothing to undo';
+    r.title = future.length ? 'Redo (⇧⌘Z)' : 'Nothing to redo';
+    addEl.disabled = state.stack.length >= MAX_LAYERS;
+    addEl.title = addEl.disabled ? `${MAX_LAYERS} layers is the most` : 'Add a layer under the selected one';
+  }
+
+  function renderAll() {
+    renderHead();
+    renderLayers();
+    renderEditor();
+    renderInks();
+    syncCards();
+    syncHistory();
+    persist();
+    writeUrl();
+    requestDraw();
+  }
+
+  const scrollToStage = () =>
+    document.querySelector('.fx-stage')!.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+
+  document.querySelectorAll<HTMLButtonElement>('.fx-card[data-fx]').forEach((c) =>
+    c.addEventListener('click', () => {
+      setEffect(c.dataset.fx!);
+      scrollToStage();
+    }),
   );
-  const step = (d: number) => select(EFFECTS[(EFFECTS.indexOf(current) + d + EFFECTS.length) % EFFECTS.length]);
+  document.querySelectorAll<HTMLButtonElement>('.fx-card[data-style]').forEach((c) =>
+    c.addEventListener('click', () => {
+      const st = styleById(c.dataset.style!)!;
+      if (styleOf(state.stack) !== st) {
+        state = { stack: cloneStack(st.layers), sel: 0 };
+        commit();
+      }
+      scrollToStage();
+    }),
+  );
+
+  const step = (d: number) => {
+    const l = selLayer();
+    if (!l) return;
+    const i = EFFECTS.findIndex((e) => e.id === l.fx);
+    setEffect(EFFECTS[(i + d + EFFECTS.length) % EFFECTS.length].id);
+  };
   $('fx-prev').addEventListener('click', () => step(-1));
   $('fx-next').addEventListener('click', () => step(1));
+
+  const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
   document.addEventListener('keydown', (ev) => {
     const t = ev.target;
+    const typing = t instanceof Element && t.closest('input:not([type=range]), textarea, select, [contenteditable]');
+    if ((MAC ? ev.metaKey : ev.ctrlKey) && !ev.altKey && ev.key.toLowerCase() === 'z' && !typing) {
+      ev.preventDefault();
+      if (ev.shiftKey) redo();
+      else undo();
+      return;
+    }
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
     if (t instanceof Element && t.closest('input, textarea, select, [contenteditable], [role=radio]')) return;
     if (ev.key === 'ArrowLeft') step(-1);
@@ -421,9 +841,12 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   });
 
   $('fx-defaults').addEventListener('click', () => {
-    values.set(current.id, defaults(current));
-    buildParams();
-    changed(current);
+    const l = selLayer();
+    if (!l) return;
+    const d = defaults(fxOf(l));
+    if (l.values.every((x, i) => x === d[i])) return;
+    l.values = d;
+    commit();
   });
 
   const toast = (msg: string, hex?: string) => {
@@ -436,9 +859,20 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   };
 
   $('fx-glsl').addEventListener('click', async () => {
+    const l = selLayer();
+    if (!l) return;
     try {
-      await navigator.clipboard.writeText(fragmentSource(current));
-      toast(`${current.name} shader copied`, inks.a);
+      await navigator.clipboard.writeText(fragmentSource(fxOf(l)));
+      toast(`${fxOf(l).name} shader copied`, inks.a);
+    } catch {
+      toast('Copy failed');
+    }
+  });
+
+  $('fx-link').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast('Link to this stack copied', inks.a);
     } catch {
       toast('Copy failed');
     }
@@ -450,12 +884,13 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     out.width = 1080;
     out.height = 1350;
     drawSource();
-    fx.draw(current, values.get(current.id)!, out.width, out.height, time, out.getContext('2d')!);
+    fx.drawStack(toRender(state.stack), out.width, out.height, time, out.getContext('2d')!);
+    const name = styleOf(state.stack)?.id ?? (state.stack.length === 1 ? state.stack[0].fx : 'stack');
     out.toBlob((blob) => {
       if (!blob) return;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `cores-${current.id}-${palette().id || 'palette'}.png`;
+      a.download = `cores-${name}-${palette().id || 'palette'}.png`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }, 'image/png');
@@ -571,10 +1006,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
   /* ------------------------------------------------------------------ start */
   sizeViews();
-  EFFECTS.forEach(syncCard);
-  select(current);
+  renderAll();
   loop();
-  requestDraw();
 </script>
 
 <style>
@@ -739,7 +1172,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
   .fx-pal-text small {
     color: var(--muted);
-    font-size: var(--step--1);
+    font-size: 0.75rem;
   }
 
   /* Stage */
@@ -789,6 +1222,9 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     display: flex;
     flex-direction: column;
     gap: 1.1rem;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 1.25rem;
     border-radius: 18px;
     background: var(--raised);
@@ -801,7 +1237,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     gap: 1rem;
     color: var(--muted);
     font-family: var(--mono);
-    font-size: var(--step--1);
+    font-size: 0.75rem;
   }
 
   .fx-panel h2 {
@@ -814,7 +1250,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .fx-blurb {
     margin-top: -0.6rem;
     color: var(--muted);
-    font-size: var(--step-0);
+    font-size: 0.9375rem;
   }
 
   .fx-params {
@@ -875,7 +1311,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .fx-params :global(output) {
     color: var(--ink);
     font-family: var(--mono);
-    font-size: var(--step--1);
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
   }
 
@@ -927,13 +1363,289 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .fx-note {
     margin-top: -0.4rem;
     color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  /* Layers */
+  .fx-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .fx-stack-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .fx-stack-head .fx-label {
+    gap: 0.4rem;
+    align-items: baseline;
+    justify-content: flex-start;
+    color: var(--ink);
+  }
+
+  .fx-stack-head small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .fx-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .fx-icon,
+  .fx-layers :global(.fx-icon) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.875rem;
+    height: 1.875rem;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .fx-icon:hover:not(:disabled),
+  .fx-layers :global(.fx-icon:hover:not(:disabled)) {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .fx-icon:disabled,
+  .fx-layers :global(.fx-icon:disabled) {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .fx-icon svg,
+  .fx-add svg,
+  .fx-layers :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* A real select laid invisibly over a button-looking label, so it stays native. */
+  .fx-add {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.875rem;
+    margin-left: 0.25rem;
+    padding: 0 0.7rem 0 0.5rem;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--ground);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .fx-add select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .fx-add:has(select:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .fx-add:has(select:disabled) {
+    opacity: 0.4;
+  }
+
+  .fx-add:has(select:disabled) select {
+    cursor: default;
+  }
+
+  .fx-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--ground);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    list-style: none;
+  }
+
+  .fx-layers :global(.fx-layer) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.15rem 0.2rem 0.15rem 0.1rem;
+    border-radius: 8px;
+  }
+
+  .fx-layers :global(.fx-layer[aria-current='true']) {
+    background: var(--raised);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .fx-layers :global(.fx-layer[data-off] .fx-pick) {
+    opacity: 0.45;
+  }
+
+  .fx-layers :global(.fx-layer[data-drag]) {
+    opacity: 0.4;
+  }
+
+  .fx-layers :global(.fx-layer[data-over='above'])::before,
+  .fx-layers :global(.fx-layer[data-over='below'])::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ink);
+  }
+
+  .fx-layers :global(.fx-layer[data-over='above'])::before {
+    top: -2px;
+  }
+
+  .fx-layers :global(.fx-layer[data-over='below'])::after {
+    bottom: -2px;
+  }
+
+  .fx-layers :global(.fx-grip) {
+    display: grid;
+    place-items: center;
+    width: 1rem;
+    color: var(--muted);
+    cursor: grab;
+  }
+
+  .fx-layers :global(.fx-eye .fx-eye-off) {
+    display: none;
+  }
+
+  .fx-layers :global(.fx-eye[aria-pressed='true'] .fx-eye-off) {
+    display: inline;
+  }
+
+  .fx-layers :global(.fx-pick) {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 1.875rem;
+    padding: 0.25rem 0.35rem;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--ink);
+    font-size: var(--step--1);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .fx-layers :global(.fx-pick-text) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .fx-layers :global(.fx-pick b) {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fx-layers :global(.fx-pick-n),
+  .fx-layers :global(.fx-pick small) {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+
+  /* The row's tools show on hover and focus, and always on the selected row. */
+  @media (hover: hover) {
+    .fx-layers :global(.fx-layer:not([aria-current='true']):not(:hover):not(:focus-within) [data-act='up']),
+    .fx-layers :global(.fx-layer:not([aria-current='true']):not(:hover):not(:focus-within) [data-act='down']),
+    .fx-layers :global(.fx-layer:not([aria-current='true']):not(:hover):not(:focus-within) [data-act='remove']) {
+      opacity: 0;
+    }
+  }
+
+  .fx-layers :global(.fx-layers-empty) {
+    padding: 0.6rem 0.7rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .fx-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .fx-edit[hidden] {
+    display: none;
+  }
+
+  .fx-edit h3 {
+    margin-top: -0.6rem;
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .fx-params :global(select) {
+    width: 100%;
+    min-height: 2.1rem;
+    padding: 0.3rem 0.6rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--ground);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    color: var(--ink);
+    font: inherit;
     font-size: var(--step--1);
   }
 
   /* Gallery: tall instrument cards, dark in both themes */
-  .fx-gallery h2 {
+  .fx-gallery-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
     margin-bottom: 0.9rem;
+  }
+
+  .fx-gallery-head h2 {
     font-size: var(--step-1);
+  }
+
+  .fx-gallery-head p {
+    color: var(--muted);
+    font-size: var(--step--1);
   }
 
   .fx-cards {
@@ -978,13 +1690,13 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     display: flex;
     justify-content: space-between;
     color: #8a8a90;
-    font-size: var(--step--2);
+    font-size: 0.625rem;
   }
 
   .fx-card-name {
     margin-top: 0.35rem;
     font-family: var(--font);
-    font-size: var(--step-1);
+    font-size: 1.375rem;
     font-weight: 500;
     letter-spacing: -0.03em;
     line-height: 1.1;
@@ -992,7 +1704,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
   .fx-card-tag {
     color: #8a8a90;
-    font-size: var(--step--2);
+    font-size: 0.625rem;
   }
 
   .fx-thumb {
@@ -1007,7 +1719,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 
   .fx-card-label {
     color: #6c6c72;
-    font-size: var(--step--2);
+    font-size: 0.5625rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -1016,7 +1728,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     display: flex;
     flex-direction: column;
     gap: 0.1rem;
-    font-size: var(--step--2);
+    font-size: 0.6875rem;
   }
 
   .fx-card-params > span {

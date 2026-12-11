@@ -1,9 +1,10 @@
 import { hexToRgb, mix, oklch } from './color';
 
 /**
- * Eleven image effects, each a WebGL fragment shader that reads a source texture and
- * prints it in the working palette's inks. The registry is plain data so the page can
- * build its controls from it; the shaders share one prelude (uniforms and helpers).
+ * Image effects, each a WebGL fragment shader that reads a source texture and prints
+ * it in the working palette's inks. The registry is plain data so the page can build
+ * its controls from it; the shaders share one prelude (uniforms and helpers). On the
+ * page they stack as layers (`src/lib/stack.ts`), each one reading the layer above.
  *
  * Sizes are in reference pixels: 1 means 1px on a 900px-tall frame, so a thumbnail
  * and the full stage show the same pattern at different scales.
@@ -18,6 +19,8 @@ export interface Param {
   value: number;
   /** Named choices instead of a slider; value is the index. */
   options?: string[];
+  /** What the lowest value reads as, when it means "off" rather than a number. */
+  zero?: string;
 }
 
 export interface Effect {
@@ -84,6 +87,35 @@ const p = (key: string, label: string, min: number, max: number, step: number, v
   value,
   options,
 });
+
+/**
+ * The layer blend: draws one effect's output (uTop) over what it was given (uBase)
+ * in one of BLENDS, then mixes the result back over the base by uMix.
+ */
+export const BLENDS = ['Normal', 'Multiply', 'Screen', 'Overlay', 'Soft light', 'Difference', 'Lighten', 'Darken'];
+
+export const BLEND_FRAGMENT = /* glsl */ `precision highp float;
+uniform sampler2D uBase;
+uniform sampler2D uTop;
+uniform vec2 uRes;
+uniform float uMix;
+uniform float uMode;
+vec3 blend(vec3 b, vec3 t) {
+  if (uMode < 0.5) return t;
+  if (uMode < 1.5) return b * t;
+  if (uMode < 2.5) return 1.0 - (1.0 - b) * (1.0 - t);
+  if (uMode < 3.5) return mix(2.0 * b * t, 1.0 - 2.0 * (1.0 - b) * (1.0 - t), step(0.5, b));
+  if (uMode < 4.5) return (1.0 - 2.0 * t) * b * b + 2.0 * t * b;
+  if (uMode < 5.5) return abs(b - t);
+  if (uMode < 6.5) return max(b, t);
+  return min(b, t);
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec3 b = texture2D(uBase, uv).rgb;
+  vec3 t = texture2D(uTop, uv).rgb;
+  gl_FragColor = vec4(mix(b, clamp(blend(b, t), 0.0, 1.0), uMix), 1.0);
+}`;
 
 export const EFFECTS: Effect[] = [
   {
@@ -501,6 +533,69 @@ void main() {
   c += n * uP.x * 0.3 * (1.0 - 0.5 * l);
   c *= 1.0 - uP.z * 0.8 * smoothstep(0.35, 1.0, length(uv - 0.5) * 1.3);
   gl_FragColor = vec4(c, 1.0);
+}`,
+  },
+  {
+    id: 'gradient-map',
+    name: 'Gradient map',
+    tag: 'tone to palette ramp',
+    blurb: 'Every tone is replaced by the palette ramp at the same lightness, smooth or in flat steps.',
+    inks: 'ramp',
+    params: [
+      p('contrast', 'Contrast', 0.5, 2, 0.05, 1.1),
+      { ...p('steps', 'Steps', 1, 8, 1, 1), zero: 'Smooth' },
+      p('direction', 'Direction', 0, 1, 1, 0, ['Dark to light', 'Light to dark']),
+    ],
+    body: /* glsl */ `
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float l = clamp((luma(src(uv)) - 0.5) * uP.x + 0.5, 0.0, 1.0);
+  if (uP.z > 0.5) l = 1.0 - l;
+  if (uP.y >= 2.0) l = min(floor(l * uP.y), uP.y - 1.0) / (uP.y - 1.0);
+  gl_FragColor = vec4(ramp(l), 1.0);
+}`,
+  },
+  {
+    id: 'blur',
+    name: 'Blur',
+    tag: '32-tap disc blur',
+    blurb: 'Softens what it is given, round or streaked one way. Under a print it rounds off hard pixels; on Screen it glows.',
+    inks: 'source',
+    params: [p('radius', 'Radius', 0, 40, 0.5, 8), p('shape', 'Shape', 0, 2, 1, 0, ['Round', 'Across', 'Down'])],
+    body: /* glsl */ `
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float rad = uP.x * S;
+  if (rad < 0.5) { gl_FragColor = vec4(src(uv), 1.0); return; }
+  vec2 dir = uP.y < 0.5 ? vec2(1.0) : uP.y < 1.5 ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  float spin = hash(gl_FragCoord.xy) * TAU;
+  vec3 acc = vec3(0.0);
+  for (int i = 0; i < 32; i++) {
+    float a = float(i) * 2.39996 + spin;
+    float r = sqrt((float(i) + 0.5) / 32.0) * rad;
+    vec2 o = uP.y < 0.5 ? vec2(cos(a), sin(a)) : vec2(cos(a) * 1.4, cos(a) * 1.4);
+    acc += src(uv + o * dir * r / uRes);
+  }
+  gl_FragColor = vec4(acc / 32.0, 1.0);
+}`,
+  },
+  {
+    id: 'adjust',
+    name: 'Adjust',
+    tag: 'exposure, contrast, saturation',
+    blurb: 'Plain tone controls, for setting up what the next layer prints from.',
+    inks: 'source',
+    params: [
+      p('exposure', 'Exposure', -1, 1, 0.01, 0),
+      p('contrast', 'Contrast', 0.5, 2, 0.01, 1.2),
+      p('saturation', 'Saturation', 0, 2, 0.01, 1),
+    ],
+    body: /* glsl */ `
+void main() {
+  vec3 c = src(gl_FragCoord.xy / uRes) * exp2(uP.x);
+  c = (c - 0.5) * uP.y + 0.5;
+  c = mix(vec3(luma(c)), c, uP.z);
+  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }`,
   },
 ];
