@@ -102,6 +102,8 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
           </div>
           <h3 id="fx-layer-name">{EFFECTS[0].name}</h3>
           <div class="fx-params" id="fx-params"></div>
+          <input type="file" id="fx-lut-files" accept=".cube,.3dl" multiple hidden />
+          <input type="file" id="fx-lut-folder" webkitdirectory multiple hidden />
 
           <div class="fx-inks">
             <p class="fx-label">Inks</p>
@@ -231,6 +233,8 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
     type Layer,
   } from '../lib/stack';
   import { onWorking } from '../lib/working';
+  import { DEFAULT_LOOK, LOOKS, cleanName, pack, parseLut } from '../lib/lut';
+  import { allLuts, deleteLut, newLutId, putLuts, type StoredLut } from '../lib/lut-store';
 
   type Pal = { id: string; title: string; colors: string[] };
   const { library, fallback } = JSON.parse(document.getElementById('fx-data')!.textContent!) as {
@@ -352,6 +356,26 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
     $('fx-fallback').hidden = false;
   }
   fx?.setInks(inks);
+
+  /* ----------------------------------------------------------------- LUTs */
+  // Built-in looks come with the page; loaded ones live in this browser's IndexedDB.
+  let userLuts: StoredLut[] = [];
+  let lutMap = new Map<string, StoredLut>();
+  const setUserLuts = (list: StoredLut[]) => {
+    userLuts = list;
+    lutMap = new Map(list.map((u) => [u.id, u]));
+  };
+  fx?.setLutSource((id) => lutMap.get(id)?.lut ?? null);
+  const lookName = (id = DEFAULT_LOOK) => LOOKS.find((x) => x.id === id)?.name ?? lutMap.get(id)?.name ?? null;
+  allLuts()
+    .then((list) => {
+      setUserLuts(list);
+      renderLayers();
+      renderEditor();
+      requestDraw();
+    })
+    .catch((err) => console.warn('[effects] LUT library unavailable', err));
+
   document.fonts?.load('600 40px "IBM Plex Mono"').then(() => {
     fx?.refreshGlyphs();
     requestDraw();
@@ -374,7 +398,7 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
   }
 
   const toRender = (stack: Layer[]): RenderLayer[] =>
-    stack.filter((l) => l.on).map((l) => ({ effect: fxOf(l), values: l.values, mix: l.mix, blend: l.blend }));
+    stack.filter((l) => l.on).map((l) => ({ effect: fxOf(l), values: l.values, mix: l.mix, blend: l.blend, lut: l.lut }));
 
   /* ---------------------------------------------------------------- views */
   interface View {
@@ -519,6 +543,7 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
     listEl.replaceChildren(
       ...state.stack.map((l, i) => {
         const e = fxOf(l);
+        const title = e.id === 'lut' ? `LUT · ${lookName(l.lut) ?? 'Missing'}` : e.name;
         const li = document.createElement('li');
         li.className = 'fx-layer';
         li.draggable = true;
@@ -529,7 +554,7 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
           <span class="fx-grip" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7.5 5h.01M12.5 5h.01M7.5 10h.01M12.5 10h.01M7.5 15h.01M12.5 15h.01"/></svg></span>
           <button type="button" class="fx-icon fx-eye" data-act="eye" aria-pressed="${!l.on}" aria-label="${l.on ? 'Hide' : 'Show'} ${esc(e.name)}">${EYE}</button>
           <button type="button" class="fx-pick" data-act="pick" aria-pressed="${i === state.sel}" title="${esc(e.blurb)}">
-            <span class="fx-pick-n">${pad(i)}</span><span class="fx-pick-text"><b>${esc(e.name)}</b><small>${summary(l)}</small></span>
+            <span class="fx-pick-n">${pad(i)}</span><span class="fx-pick-text"><b>${esc(title)}</b><small>${summary(l)}</small></span>
           </button>
           <button type="button" class="fx-icon" data-act="up" aria-label="Move ${esc(e.name)} up" ${i === 0 ? 'disabled' : ''}>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5 10 5l4.5 4.5"/></svg></button>
@@ -701,7 +726,166 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
     mixRow.append(
       slider(`fx-mix-${state.sel}`, 'Mix', 0, 100, 1, Math.round(l.mix * 100), (x) => `${x}%`, (x) => (l.mix = x / 100)),
     );
-    paramsEl.replaceChildren(...rows, lay, mixRow);
+    paramsEl.replaceChildren(...(e.id === 'lut' ? [lutPanel(l)] : []), ...rows, lay, mixRow);
+  }
+
+  /** The LUT layer's own controls: pick a look, load tables, rename or remove one. */
+  function lutPanel(l: Layer): HTMLElement {
+    const cur = l.lut ?? DEFAULT_LOOK;
+    const mine = lutMap.get(cur);
+    const known = !!mine || LOOKS.some((x) => x.id === cur);
+    const groups = new Map<string, { id: string; name: string }[]>([['Cores looks', LOOKS]]);
+    for (const u of userLuts) groups.set(u.group, [...(groups.get(u.group) ?? []), u]);
+    const order = [...groups.values()].flat().map((x) => x.id);
+    const opt = (x: { id: string; name: string }) =>
+      `<option value="${esc(x.id)}"${x.id === cur ? ' selected' : ''}>${esc(x.name)}</option>`;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'fx-param fx-lut';
+    wrap.innerHTML = `
+      <label class="fx-label" for="fx-look">Look <output>${userLuts.length ? `${userLuts.length} loaded` : 'built-in only'}</output></label>
+      <div class="fx-look-row">
+        <button type="button" class="fx-icon" data-lut="prev" aria-label="Previous look"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5 7 10l5 5"/></svg></button>
+        <select id="fx-look">${known ? '' : `<option value="${esc(cur)}" selected>Not in this browser</option>`}${[...groups]
+          .map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(opt).join('')}</optgroup>`)
+          .join('')}</select>
+        <button type="button" class="fx-icon" data-lut="next" aria-label="Next look"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+      </div>
+      <div class="fx-lut-tools">
+        <button type="button" class="fx-btn" data-lut="files">Load LUTs…</button>
+        <button type="button" class="fx-btn" data-lut="folder">Load a folder…</button>
+        ${mine ? '<button type="button" class="fx-btn" data-lut="remove">Remove</button>' : ''}
+      </div>
+      ${
+        mine
+          ? `<div class="fx-lut-name">
+        <label class="fx-label" for="fx-lut-name">Name</label><input id="fx-lut-name" type="text" maxlength="60" autocomplete="off" spellcheck="false" value="${esc(mine.name)}" />
+        <label class="fx-label" for="fx-lut-group">Group</label><input id="fx-lut-group" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(mine.group)}" />
+      </div>`
+          : ''
+      }
+      <p class="fx-lut-note">${
+        !known
+          ? 'This layer’s LUT isn’t in this browser (removed, or loaded somewhere else), so the image passes through. Pick a look, or load the file again.'
+          : mine
+            ? `From ${esc(mine.file)}. Loaded LUTs stay in this browser.`
+            : '.cube or .3dl files. Loaded LUTs stay in this browser, never on the site.'
+      }</p>`;
+
+    const select = wrap.querySelector<HTMLSelectElement>('#fx-look')!;
+    const pick = (id: string, refocus: string) => {
+      if (id === l.lut) return;
+      l.lut = id;
+      commit();
+      paramsEl.querySelector<HTMLElement>(refocus)?.focus();
+    };
+    select.addEventListener('change', () => pick(select.value, '#fx-look'));
+    wrap.addEventListener('click', (ev) => {
+      const act = (ev.target as HTMLElement).closest<HTMLElement>('[data-lut]')?.dataset.lut;
+      if (act === 'prev' || act === 'next') {
+        const i = order.indexOf(cur);
+        const id = i < 0 ? order[0] : order[(i + (act === 'next' ? 1 : -1) + order.length) % order.length];
+        pick(id, `[data-lut="${act}"]`);
+      } else if (act === 'files') $<HTMLInputElement>('fx-lut-files').click();
+      else if (act === 'folder') $<HTMLInputElement>('fx-lut-folder').click();
+      else if (act === 'remove' && mine) removeLut(mine);
+    });
+
+    if (mine) {
+      const name = wrap.querySelector<HTMLInputElement>('#fx-lut-name')!;
+      const group = wrap.querySelector<HTMLInputElement>('#fx-lut-group')!;
+      const save = async () => {
+        const n = name.value.trim() || mine.name;
+        const g = group.value.trim() || 'Loaded';
+        name.value = n;
+        group.value = g;
+        if (n === mine.name && g === mine.group) return;
+        try {
+          await putLuts([{ ...mine, name: n, group: g }]);
+        } catch {
+          toast('Could not rename it');
+          return;
+        }
+        setUserLuts(await allLuts());
+        // Relabel in place rather than rebuilding, so focus can move on to the next field.
+        const o = select.querySelector<HTMLOptionElement>(`option[value="${CSS.escape(mine.id)}"]`);
+        if (o) o.textContent = n;
+        renderLayers();
+      };
+      name.addEventListener('change', save);
+      group.addEventListener('change', save);
+    }
+    return wrap;
+  }
+
+  /** Reads .cube and .3dl files into the library; loading a file again replaces it. */
+  async function importLuts(files: File[]) {
+    const picked = files.filter((f) => /\.(cube|3dl)$/i.test(f.name));
+    if (!picked.length) {
+      toast('No .cube or .3dl files there');
+      return;
+    }
+    if (picked.length > 4) toast(`Reading ${picked.length} LUTs…`);
+    const byFile = new Map(userLuts.map((u) => [u.file, u]));
+    const done: StoredLut[] = [];
+    let failed = 0;
+    for (const f of picked) {
+      try {
+        const lut = pack(parseLut(f.name, await f.text()));
+        const prev = byFile.get(f.name);
+        const { name, group } = cleanName(f.webkitRelativePath || f.name);
+        done.push(prev ? { ...prev, lut } : { id: newLutId(), name, group, file: f.name, added: Date.now(), lut });
+      } catch (err) {
+        failed++;
+        console.warn(`[effects] ${f.name}: ${(err as Error).message}`);
+      }
+      await new Promise((r) => setTimeout(r)); // stay responsive through a big folder
+    }
+    if (done.length) {
+      try {
+        await putLuts(done);
+      } catch (err) {
+        console.error('[effects] could not save LUTs', err);
+        toast('Could not save those LUTs in this browser');
+        return;
+      }
+      done.forEach((d) => fx?.forgetLut(d.id));
+      setUserLuts(await allLuts());
+    }
+    const many = (n: number) => `${n} LUT${n === 1 ? '' : 's'}`;
+    toast(
+      done.length
+        ? `Loaded ${many(done.length)}${failed ? `, ${failed} unreadable` : ''}`
+        : `Couldn’t read ${failed === 1 ? 'that file' : 'those files'}`,
+    );
+    const l = selLayer();
+    if (done.length && l?.fx === 'lut' && l.lut !== done[0].id) {
+      l.lut = done[0].id;
+      commit();
+    } else renderAll();
+  }
+
+  async function removeLut(u: StoredLut) {
+    if (!confirm(`Remove “${u.name}” from this browser? Layers using it will pass the image through until you load it again.`)) return;
+    try {
+      await deleteLut(u.id);
+    } catch {
+      toast('Could not remove it');
+      return;
+    }
+    fx?.forgetLut(u.id);
+    setUserLuts(userLuts.filter((x) => x.id !== u.id));
+    toast(`Removed ${u.name}`);
+    renderAll();
+  }
+
+  for (const id of ['fx-lut-files', 'fx-lut-folder']) {
+    const input = $<HTMLInputElement>(id);
+    input.addEventListener('change', () => {
+      const files = [...(input.files ?? [])];
+      input.value = '';
+      if (files.length) importLuts(files);
+    });
   }
 
   /** A labelled range input that edits live and commits on release. */
@@ -1077,7 +1261,8 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
     color: var(--ground);
   }
 
-  .fx-btn {
+  .fx-btn,
+  .fx-params :global(.fx-btn) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1094,7 +1279,8 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
     white-space: nowrap;
   }
 
-  .fx-btn:hover {
+  .fx-btn:hover,
+  .fx-params :global(.fx-btn:hover) {
     box-shadow: inset 0 0 0 1px var(--ink);
   }
 
@@ -1402,7 +1588,8 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
   }
 
   .fx-icon,
-  .fx-layers :global(.fx-icon) {
+  .fx-layers :global(.fx-icon),
+  .fx-params :global(.fx-icon) {
     display: inline-grid;
     place-items: center;
     flex: none;
@@ -1417,7 +1604,8 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
   }
 
   .fx-icon:hover:not(:disabled),
-  .fx-layers :global(.fx-icon:hover:not(:disabled)) {
+  .fx-layers :global(.fx-icon:hover:not(:disabled)),
+  .fx-params :global(.fx-icon:hover) {
     background: var(--ground);
     color: var(--ink);
   }
@@ -1430,7 +1618,8 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
 
   .fx-icon svg,
   .fx-add svg,
-  .fx-layers :global(svg) {
+  .fx-layers :global(svg),
+  .fx-params :global(.fx-icon svg) {
     width: 1rem;
     height: 1rem;
     fill: none;
@@ -1615,6 +1804,54 @@ const fmtParam = (p: (typeof EFFECTS)[number]['params'][number]) =>
     font-size: var(--step-1);
     font-weight: 700;
     letter-spacing: -0.025em;
+  }
+
+  .fx-params :global(.fx-look-row) {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .fx-params :global(.fx-look-row select) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fx-params :global(.fx-lut-tools) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .fx-params :global(.fx-lut-name) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .fx-params :global(.fx-lut-name input) {
+    min-width: 0;
+    min-height: 2.1rem;
+    padding: 0.3rem 0.6rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--ground);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step--1);
+  }
+
+  .fx-params :global(.fx-lut-name input:focus-visible) {
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+
+  .fx-params :global(.fx-lut-note) {
+    color: var(--muted);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
   }
 
   .fx-params :global(select) {

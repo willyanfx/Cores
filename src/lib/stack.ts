@@ -1,4 +1,5 @@
 import { BLENDS, EFFECTS, effectById } from './effects';
+import { DEFAULT_LOOK } from './lut';
 
 /**
  * Effect layers for the effects page. A stack runs top to bottom: the first layer
@@ -22,6 +23,8 @@ export interface Layer {
   blend: number;
   /** One per param of the effect, in order. */
   values: number[];
+  /** The LUT effect's table: a built-in look's id or a loaded one's. */
+  lut?: string;
 }
 
 export interface Style {
@@ -37,7 +40,9 @@ const BLEND = Object.fromEntries(BLENDS.map((b, i) => [b.toLowerCase(), i]));
 export function layer(fx: string, set: Record<string, number> = {}, mix = 1, blend = 'normal'): Layer {
   const e = effectById(fx);
   if (!e) throw new Error(`Unknown effect ${fx}`);
-  return { fx, on: true, mix, blend: BLEND[blend] ?? 0, values: e.params.map((p) => set[p.key] ?? p.value) };
+  const l: Layer = { fx, on: true, mix, blend: BLEND[blend] ?? 0, values: e.params.map((p) => set[p.key] ?? p.value) };
+  if (fx === 'lut') l.lut = DEFAULT_LOOK;
+  return l;
 }
 
 export const STYLES: Style[] = [
@@ -112,8 +117,12 @@ export function sanitizeLayer(raw: unknown): Layer | null {
       const v = num(vals[i], p.min, p.max, p.value);
       return p.options || p.step >= 1 ? Math.round(v) : v;
     }),
+    ...(e.id === 'lut' ? { lut: lutId(o.lut) } : {}),
   };
 }
+
+/** A LUT id as stored: short and plain, or the default look. */
+const lutId = (v: unknown) => (typeof v === 'string' && /^[\w-]{1,40}$/.test(v) ? v : DEFAULT_LOOK);
 
 export function sanitizeStack(raw: unknown): Layer[] {
   if (!Array.isArray(raw)) return [];
@@ -134,6 +143,7 @@ export function sameStack(a: Layer[], b: Layer[]) {
         l.fx === b[i].fx &&
         l.on === b[i].on &&
         l.blend === b[i].blend &&
+        l.lut === b[i].lut &&
         close(l.mix, b[i].mix) &&
         l.values.every((v, k) => close(v, b[i].values[k])),
     )
@@ -147,13 +157,18 @@ export const cloneStack = (stack: Layer[]): Layer[] => stack.map((l) => ({ ...l,
 
 /* ------------------------------------------------------------------ URL token */
 
-// Compact JSON, one array per layer: [fx, values, mix, blend, on?], then base64url.
+// Compact JSON, one array per layer: [fx, values, mix, blend, on?, lut?], then base64url.
+// `on` is written whenever a LUT follows it, so the positions stay unambiguous.
 const b64 = (s: string) => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = (s: string) => atob(s.replace(/-/g, '+').replace(/_/g, '/'));
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
 export function encodeStack(stack: Layer[]): string {
-  return b64(JSON.stringify(stack.map((l) => [l.fx, l.values.map(round), round(l.mix), l.blend, ...(l.on ? [] : [0])])));
+  return b64(
+    JSON.stringify(
+      stack.map((l) => [l.fx, l.values.map(round), round(l.mix), l.blend, ...(l.lut ? [l.on ? 1 : 0, l.lut] : l.on ? [] : [0])]),
+    ),
+  );
 }
 
 /** The inverse of encodeStack, or null when the token isn't one. Never throws. */
@@ -162,7 +177,7 @@ export function decodeStack(token: string): Layer[] | null {
     const arr = JSON.parse(unb64(token));
     if (!Array.isArray(arr)) return null;
     const stack = sanitizeStack(
-      arr.map((x) => (Array.isArray(x) ? { fx: x[0], values: x[1], mix: x[2], blend: x[3], on: x[4] !== 0 } : null)),
+      arr.map((x) => (Array.isArray(x) ? { fx: x[0], values: x[1], mix: x[2], blend: x[3], on: x[4] !== 0, lut: x[5] } : null)),
     );
     return stack.length || !arr.length ? stack : null;
   } catch {
